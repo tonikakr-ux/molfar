@@ -1085,7 +1085,7 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 #v2-blog .bl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:48px}
 #v2-blog .bl-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start}
 #v2-blog .bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.mo .mo .mo .mo .mo .mo .bl-ghost{display:inline-grid;grid-auto-flow:column;color:#272727;text-decoration:none}
+.bl-ghost{display:inline-grid;grid-auto-flow:column;color:#272727;text-decoration:none}
 .bl-ghost__text{display:flex;align-items:center;padding:16px 24px;background:#e4e4e4;font-size:16px;line-height:120%;white-space:nowrap;transition:background-color var(--mo-micro,.25s) var(--mo-ease,ease)}
 .bl-ghost__icon{display:grid;place-items:center;padding:0 16px;background:#d6d6d6;transition:background-color var(--mo-micro,.25s) var(--mo-ease,ease)}
 .bl-ghost:hover .bl-ghost__text{background:#d6d6d6}.bl-ghost:hover .bl-ghost__icon{background:#c9c9c9}
@@ -1102,8 +1102,6 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 .bl-card__link{color:#272727;text-decoration:none}
 .bl-card__link::after{content:"";position:absolute;inset:0;z-index:1}
 .bl-card__link:focus-visible{outline:none}.bl-card__link:focus-visible::after{outline:2px solid #272727;outline-offset:2px}
-.bl-card__link span{background:linear-gradient(#272727,#272727) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.7,0,.2,1)}
-.bl-card:hover .bl-card__link span{background-size:100% 1px}
 .bl-card__text{margin:12px 0 0;font-size:16px;font-weight:300;line-height:150%;color:#57575f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bl-card__foot{margin-top:auto;padding-top:24px;display:grid}
 .bl-btn{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;background:#eeeeee;color:#272727}
@@ -1126,7 +1124,7 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
   #v2-blog .bl-grid{grid-auto-columns:minmax(260px,84%)}
   .bl-card__body{padding:20px}
 }
-@media (prefers-reduced-motion:reduce){.bl-card,.bl-card__line,.bl-card__link span,.bl-btn::before,.bl-btn__text,.bl-ghost__text,.bl-ghost__icon{transition:none}}
+@media (prefers-reduced-motion:reduce){.bl-card,.bl-card__line,.bl-btn::before,.bl-btn__text,.bl-ghost__text,.bl-ghost__icon{transition:none}}
 </style>
 <section id="v2-blog" aria-labelledby="v2-blog-title" style="order: 131; padding-top: 120px; padding-bottom: 0">
 <div class="wrap bl-wrap">
