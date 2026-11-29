@@ -1085,26 +1085,7 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 #v2-blog .bl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:48px}
 #v2-blog .bl-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start}
 #v2-blog .bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.bl-ey{position:relative;display:inline-grid;align-items:center;padding:0 16px;font-size:12px;font-weight:500;line-height:120%;letter-spacing:.04em;text-transform:uppercase;color:#272727}
-.bl-ey__brk{position:absolute;inset:0;container-type:inline-size;pointer-events:none}
-.bl-br{position:absolute;top:50%;width:4px;height:16px;margin-top:-8px;box-sizing:border-box;border:2px solid #272727}
-.bl-br--l{left:0;border-right:0}.bl-br--r{right:0;border-left:0}
-.bl-br__red{position:absolute;inset:-2px;border:2px solid #e22121;opacity:0}
-.bl-br--l .bl-br__red{border-right:0}.bl-br--r .bl-br__red{border-left:0}
-.bl-br__red::after{content:"";position:absolute;inset:-2px;background:#e22121;transform:scaleX(0);transform-origin:left}
-.bl-br--r .bl-br__red::after{transform-origin:right}
-@keyframes blBrL{from{transform:translateX(calc(50cqw - 4px));clip-path:inset(4px 0 4px 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
-@keyframes blBrR{from{transform:translateX(calc(4px - 50cqw));clip-path:inset(4px 0 4px 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
-@keyframes blFill{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-@keyframes blOut{from{opacity:1}to{opacity:0}}
-@keyframes blMid{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
-.mo .bl-ey .bl-br--l{animation:blBrL var(--mo-el) var(--mo-ease) .3s both paused}
-.mo .bl-ey .bl-br--r{animation:blBrR var(--mo-el) var(--mo-ease) .3s both paused}
-.mo .bl-ey .bl-br__red{animation:blOut var(--mo-micro) var(--mo-out) .75s both paused}
-.mo .bl-ey .bl-br__red::after{animation:blFill var(--mo-micro) var(--mo-ease) .45s both paused}
-.mo .bl-ey .bl-ey__text{animation:blMid var(--mo-el) var(--mo-ease) .5s both paused}
-.mo .bl-ey.in .bl-br,.mo .bl-ey.in .bl-br__red,.mo .bl-ey.in .bl-br__red::after,.mo .bl-ey.in .bl-ey__text{animation-play-state:running}
-.bl-ghost{display:inline-grid;grid-auto-flow:column;color:#272727;text-decoration:none}
+.mo .mo .mo .mo .mo .mo .bl-ghost{display:inline-grid;grid-auto-flow:column;color:#272727;text-decoration:none}
 .bl-ghost__text{display:flex;align-items:center;padding:16px 24px;background:#e4e4e4;font-size:16px;line-height:120%;white-space:nowrap;transition:background-color var(--mo-micro,.25s) var(--mo-ease,ease)}
 .bl-ghost__icon{display:grid;place-items:center;padding:0 16px;background:#d6d6d6;transition:background-color var(--mo-micro,.25s) var(--mo-ease,ease)}
 .bl-ghost:hover .bl-ghost__text{background:#d6d6d6}.bl-ghost:hover .bl-ghost__icon{background:#c9c9c9}
@@ -1149,7 +1130,7 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 </style>
 <section id="v2-blog" aria-labelledby="v2-blog-title" style="order: 131; padding-top: 120px; padding-bottom: 0">
 <div class="wrap bl-wrap">
-<div class="bl-side"><span class="bl-ey" data-mo="brk"><span class="bl-ey__text">Блог</span><span class="bl-ey__brk" aria-hidden="true"><span class="bl-br bl-br--l"><span class="bl-br__red"></span></span><span class="bl-br bl-br--r"><span class="bl-br__red"></span></span></span></span></div>
+<div class="bl-side"><span class="ey">Блог</span></div>
 <div class="bl-main">
 <div class="bl-head">
 <h2 id="v2-blog-title" class="up" style="margin: 0; font-size: 32px; line-height: 120%; letter-spacing: -.5px;">Корисні статті про розробку сайтів. <span style="color: #57575f">Свіже від команди.</span></h2>

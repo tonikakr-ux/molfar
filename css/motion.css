@@ -83,3 +83,30 @@ summary:hover svg.c path{stroke-dashoffset:24}
   svg.c path,.mo-plus,.fl input,.fl textarea,.qf input,.dd-btn{transition:none!important}
   .tk-grid.mo-swap .tl-tile{animation:none}
 }
+
+/* ---- мітки секцій: квадрат → дужки ----
+   0–300 мс червоний квадрат; 300–750 половинки розходяться до країв і витягуються в дужки;
+   450–700 заливка втягується до зовнішніх країв; 500–950 текст проявляється від центру;
+   750–1000 червоне обведення гасне, лишаються дужки кольору тексту. Без .mo (немає JS або
+   «менше руху») — одразу кінцевий стан. */
+.ey.ey--brk::before{display:none}
+.mo .ey.ey--brk{clip-path:none;animation:none}
+.ey-b{position:relative;display:inline-grid;align-items:center;padding:0 16px}
+.ey-b__k{position:absolute;inset:0;container-type:inline-size;pointer-events:none}
+.ey-br{position:absolute;top:50%;width:4px;height:16px;margin-top:-8px;box-sizing:border-box;border:2px solid currentColor}
+.ey-br--l{left:0;border-right:0}.ey-br--r{right:0;border-left:0}
+.ey-br__r{position:absolute;inset:-2px;border:2px solid #e22121;opacity:0}
+.ey-br--l .ey-br__r{border-right:0}.ey-br--r .ey-br__r{border-left:0}
+.ey-br__r::after{content:"";position:absolute;inset:-2px;background:#e22121;transform:scaleX(0);transform-origin:left}
+.ey-br--r .ey-br__r::after{transform-origin:right}
+@keyframes moBrL{from{transform:translateX(calc(50cqw - 4px));clip-path:inset(4px 0 4px 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes moBrR{from{transform:translateX(calc(4px - 50cqw));clip-path:inset(4px 0 4px 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes moBrFill{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes moBrOut{from{opacity:1}to{opacity:0}}
+@keyframes moBrMid{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+.mo .ey--brk .ey-br--l{animation:moBrL var(--mo-el) var(--mo-ease) .3s both paused}
+.mo .ey--brk .ey-br--r{animation:moBrR var(--mo-el) var(--mo-ease) .3s both paused}
+.mo .ey--brk .ey-br__r{animation:moBrOut var(--mo-micro) var(--mo-out) .75s both paused}
+.mo .ey--brk .ey-br__r::after{animation:moBrFill var(--mo-micro) var(--mo-ease) .45s both paused}
+.mo .ey--brk .ey-b__t{animation:moBrMid var(--mo-el) var(--mo-ease) .5s both paused}
+.mo .ey--brk.in .ey-br,.mo .ey--brk.in .ey-br__r,.mo .ey--brk.in .ey-br__r::after,.mo .ey--brk.in .ey-b__t{animation-play-state:running}

@@ -6,6 +6,19 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   root.classList.add('mo-ready');
 
+  /* --- мітки секцій: квадрат → дужки. Текст мітки обгортається, поверх кладуться дві дужки,
+     які на появі розходяться з червоного квадрата до країв мітки. Без JS лишається звичайний квадрат. --- */
+  $$('.ey').forEach(function (ey) {
+    if (ey.querySelector('.ey-b')) return;
+    var box = document.createElement('span'); box.className = 'ey-b';
+    var txt = document.createElement('span'); txt.className = 'ey-b__t';
+    while (ey.firstChild) txt.appendChild(ey.firstChild);
+    var brk = document.createElement('span'); brk.className = 'ey-b__k'; brk.setAttribute('aria-hidden', 'true');
+    brk.innerHTML = '<span class="ey-br ey-br--l"><span class="ey-br__r"></span></span><span class="ey-br ey-br--r"><span class="ey-br__r"></span></span>';
+    box.appendChild(txt); box.appendChild(brk); ey.appendChild(box);
+    ey.classList.add('ey--brk');
+  });
+
   /* --- дужки: розбити рамку на 4 кути, щоб кожен креслився окремо --- */
   var NS = 'http://www.w3.org/2000/svg', D = ['M1 7V1h6', 'M33 1h6v6', 'M39 33v6h-6', 'M7 39H1v-6'];
   function frame() {
