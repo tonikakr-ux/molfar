@@ -49,30 +49,44 @@
 .srv-ttl{margin:0;font-size:var(--srv-ttl);line-height:120%}
 .srv-ttl a{-webkit-text-stroke:.5px currentColor}
 .srv-ttl a{display:inline-block;white-space:nowrap;color:#272727;text-decoration:none;transition:color .25s cubic-bezier(.7,0,.2,1),transform .45s cubic-bezier(.7,0,.2,1)}
+@media (hover:hover) and (pointer:fine){
 .srv-row:hover .srv-ttl a{transform:translateX(8px)}
 .srv-ttl a:hover{color:#e22121}
+}
 
 /* підпослуги тегами; до 6 видно всі, далі «+N» */
 .srv-chips{display:flex;flex-wrap:wrap;gap:4px;max-width:520px;
   /* теги починаються під смужкою, на одній лінії з фото */
   margin-top:calc(var(--srv-step) - var(--srv-pt) - var(--srv-ttl) * 1.2 + 8px)}
 .srv-chip{display:inline-flex;align-items:center;padding:8px 12px;background:#ffffff;color:#272727;font-size:14px;line-height:120%;text-decoration:none;transition:background .2s,color .2s}
+@media (hover:hover) and (pointer:fine){
 .srv-chip:hover{background:#141414;color:#ffffff}
+}
 .srv-chip--more{color:#57575f}
 .srv-on .srv-chip{background:#f1f1f1}
+@media (hover:hover) and (pointer:fine){
 .srv-on .srv-chip:hover{background:#141414;color:#ffffff}
+}
 
 /* фото кейсу: починається нижче смужки, щоб не виглядати у складеному стані */
 .srv-mid{display:flex;flex-direction:column;gap:16px;padding-top:calc(var(--srv-step) - var(--srv-pt) + 8px)}
 .srv-media{position:relative;display:block;overflow:hidden;aspect-ratio:2 / 1;background:#272727}
 .srv-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+@media (hover:hover) and (pointer:fine){
 .srv-media:hover img{transform:scale(1.04)}
+}
 .srv-case{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;color:#272727;font-size:14px;line-height:120%;transform:translateY(100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
-.srv-case>span{display:flex;align-items:center;padding:12px 16px;background:#e4e4e4;transition:background-color .25s cubic-bezier(.7,0,.2,1)}
-.srv-case i{display:grid;place-items:center;padding:0 12px;background:#d6d6d6;color:#ffffff;transition:background-color .25s cubic-bezier(.7,0,.2,1)}
-.srv-case:hover>span,.srv-media:focus-visible .srv-case>span{background:#d6d6d6}
-.srv-case:hover i,.srv-media:focus-visible .srv-case i{background:#c9c9c9}
+.srv-case>span{display:flex;align-items:center;min-height:40px;padding:0 16px;background:#e4e4e4;white-space:nowrap;transition:background-color .25s cubic-bezier(.7,0,.2,1),color .25s cubic-bezier(.7,0,.2,1)}
+.srv-case i{display:grid;place-items:center;width:40px;background:#d6d6d6;color:#ffffff;transition:background-color .25s cubic-bezier(.7,0,.2,1)}
+.srv-media:focus-visible .srv-case>span{background:#e22121;color:#ffffff}
+@media (hover:hover) and (pointer:fine){
+.srv-media:hover .srv-case>span{background:#e22121;color:#ffffff}
+}
+.srv-media:focus-visible .srv-case i{background:#c01b1b}
+@media (hover:hover) and (pointer:fine){
+.srv-media:hover .srv-case i{background:#c01b1b}
 .srv-media:hover .srv-case{transform:none}
+}
 .srv-desc{margin:0;font-size:14px;font-weight:300;line-height:150%;color:#57575f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* ноутбуки: нижчі смужки й фото, щоб відкрита картка вміщалася під стопкою */
@@ -116,3 +130,7 @@
 @media (prefers-reduced-motion:reduce){
   #v2-services *{transition:none!important}
 }
+
+/* тач-екрани: ховера немає, тож кнопка «Дивитись кейс» видна завжди (сіра) */
+@media (hover:none),(pointer:coarse){.srv-case{transform:none}}
+.srv-media:focus-visible .srv-case{transform:none}
