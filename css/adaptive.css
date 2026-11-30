@@ -25,7 +25,7 @@ img{max-width:100%}
 /* ===== Кнопки: одна система (див. claude/ADAPTIVE_HOME_NOTES.md) =====
    Primary L  .split                         60px (≥768) / 56px (<768)
    Primary M  .bl-btn, .ind-btn              48px, у картках
-   Secondary  .pf-more, .bl-ghost, .srv-case 40px, #e4e4e4 + квадрат #d6d6d6
+   Secondary  .pf-more, .bl-ghost          40px, #e4e4e4 + квадрат #d6d6d6
    Ховер будь-якої кнопки — червоний (primary: заливка #e22121; secondary: #e22121 + квадрат #c01b1b).
    Текст у кнопці ніколи не переноситься. */
 .split .l,.pf-more,.pf-more>span{white-space:nowrap!important;min-width:0}
