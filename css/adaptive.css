@@ -322,22 +322,6 @@ img{max-width:100%}
   .ft-bot > div{flex-wrap:wrap;row-gap:12px}
 }
 
-/* дуже вузькі телефони (≤359): кнопка компактніша, щоб текст лишався в один рядок */
-@media (max-width:359px){
-  .split .l{padding:0 16px!important}
-  .split .l,.split .l *{font-size:14px!important}
-  .split .t{width:48px!important}
-}
-
-/* адаптив: заголовок «Створюємо цифрові продукти, які…» без примусового переносу */
-@media (max-width:1279px){.pf-h2 br{display:none}}
-
-/* адаптив: мітка секції ближче до заголовка — 16px скрізь */
-@media (max-width:1023px){
-  div:has(> .ey){row-gap:16px!important}
-  #v2-partners > div:first-child{row-gap:16px!important}
-}
-
 /* =====================================================================
    Правки мобайлу 30.11.2026
    Зверху лого + мала кнопка «Обговорити проєкт», знизу плаваюча панель:
@@ -479,4 +463,20 @@ img{max-width:100%}
 @media (prefers-reduced-motion:reduce){
   .ind-track.m-a .ind-card,.ind-prog i{transition:none}
   .ind-track.m-b .ind-card.on .ind-body > *,#v2-tech .tx__more svg{animation:none}
+}
+
+/* дуже вузькі телефони (≤359): кнопка компактніша, щоб текст лишався в один рядок */
+@media (max-width:359px){
+  .split .l{padding:0 16px!important}
+  .split .l,.split .l *{font-size:14px!important}
+  .split .t{width:48px!important}
+}
+
+/* адаптив: заголовок «Створюємо цифрові продукти, які…» без примусового переносу */
+@media (max-width:1279px){.pf-h2 br{display:none}}
+
+/* адаптив: мітка секції ближче до заголовка — 16px скрізь */
+@media (max-width:1023px){
+  div:has(> .ey){row-gap:16px!important}
+  #v2-partners > div:first-child{row-gap:16px!important}
 }
