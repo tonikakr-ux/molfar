@@ -669,6 +669,7 @@ h1,h1 *,h2,h2 *,h3,h3 *,.up,.up *,.ey,.mono,.h6-mono,.lb,.num,.tnum,.ttl,.sa-t,.
 /* футер */
 .ft{background:#141414;color:#ffffff;position:relative;overflow:hidden}
 .ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ft ul a{font-weight:300}
 .ft .lb{color:#727272}
 .ft-big{font-size:32px;line-height:120%;font-weight:500;color:#ffffff;text-decoration:none}
 .ft-big:hover{color:#e22121}
@@ -1167,11 +1168,10 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 .bl-card:hover .bl-card__line,.bl-card:focus-within .bl-card__line{transform:scaleX(1)}
 .bl-card__body{display:flex;flex-direction:column;flex-grow:1;padding:24px}
 .bl-card__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:16px;border-bottom:1px solid #e6e6e9;font-size:12px;font-weight:300;line-height:120%;letter-spacing:.04em;text-transform:uppercase;color:#57575f}
-.bl-card__title{margin:16px 0 0;font-size:20px;line-height:120%;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bl-card__title{margin:16px 0 0;font-size:20px;line-height:120%;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bl-card__link{color:#272727;text-decoration:none}
 .bl-card__link::after{content:"";position:absolute;inset:0;z-index:1}
 .bl-card__link:focus-visible{outline:none}.bl-card__link:focus-visible::after{outline:2px solid #272727;outline-offset:2px}
-.bl-card__text{margin:12px 0 0;font-size:16px;font-weight:300;line-height:150%;color:#57575f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bl-card__foot{margin-top:auto;padding-top:24px;display:grid}
 .bl-btn{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;background:#eeeeee;color:#272727}
 .bl-btn::before{content:"";position:absolute;inset:0;background:#e22121;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
@@ -1208,9 +1208,8 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 <span class="bl-card__line" aria-hidden="true"></span>
 <div class="bl-card__img" data-mo="photo"><img src="img/blog/estimate.webp" alt="Двоє колег обговорюють кошторис проєкту на планшеті" width="880" height="660" loading="lazy" decoding="async"></div>
 <div class="bl-card__body">
-<div class="bl-card__meta"><time datetime="2026-11-24">24.11.2026</time><span aria-hidden="true">·</span><span>8 хв читання</span></div>
-<h3 class="bl-card__title"><a href="#" class="bl-card__link"><span>Скільки коштує інтернет-магазин: з чого складається кошторис</span></a></h3>
-<p class="bl-card__text">Розбираємо, які етапи впливають на ціну: аналітика, дизайн, інтеграції з CRM і платіжними системами.</p>
+<div class="bl-card__meta"><time datetime="2026-11-24">24.11.2026</time><span aria-hidden="true">·</span><span>8 хв</span></div>
+<h3 class="bl-card__title"><a href="#" class="bl-card__link"><span>Скільки коштує інтернет-магазин</span></a></h3>
 <div class="bl-card__foot"><span class="bl-btn" aria-hidden="true"><span class="bl-btn__text">Читати статтю</span><span class="bl-btn__icon"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></span></div>
 </div>
 </article>
@@ -1218,9 +1217,8 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 <span class="bl-card__line" aria-hidden="true"></span>
 <div class="bl-card__img" data-mo="photo"><img src="img/blog/stack.webp" alt="Код вебпроєкту в редакторі на екрані ноутбука" width="880" height="660" loading="lazy" decoding="async"></div>
 <div class="bl-card__body">
-<div class="bl-card__meta"><time datetime="2026-11-17">17.11.2026</time><span aria-hidden="true">·</span><span>6 хв читання</span></div>
-<h3 class="bl-card__title"><a href="#" class="bl-card__link"><span>Next.js чи WordPress: що обрати для корпоративного сайту</span></a></h3>
-<p class="bl-card__text">Порівнюємо швидкість, вартість підтримки і свободу дизайну, щоб ви обрали стек під задачу, а не під моду.</p>
+<div class="bl-card__meta"><time datetime="2026-11-17">17.11.2026</time><span aria-hidden="true">·</span><span>6 хв</span></div>
+<h3 class="bl-card__title"><a href="#" class="bl-card__link"><span>Next.js чи WordPress для бізнесу</span></a></h3>
 <div class="bl-card__foot"><span class="bl-btn" aria-hidden="true"><span class="bl-btn__text">Читати статтю</span><span class="bl-btn__icon"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></span></div>
 </div>
 </article>
@@ -1228,9 +1226,8 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 <span class="bl-card__line" aria-hidden="true"></span>
 <div class="bl-card__img" data-mo="photo"><img src="img/blog/speed.webp" alt="Рука тримає смартфон на світлому фоні" width="880" height="660" loading="lazy" decoding="async"></div>
 <div class="bl-card__body">
-<div class="bl-card__meta"><time datetime="2026-11-10">10.11.2026</time><span aria-hidden="true">·</span><span>5 хв читання</span></div>
-<h3 class="bl-card__title"><a href="#" class="bl-card__link"><span>Core Web Vitals: як швидкість сайту впливає на SEO</span></a></h3>
-<p class="bl-card__text">Що означають LCP, INP і CLS, як їх виміряти і що виправити в першу чергу.</p>
+<div class="bl-card__meta"><time datetime="2026-11-10">10.11.2026</time><span aria-hidden="true">·</span><span>5 хв</span></div>
+<h3 class="bl-card__title"><a href="#" class="bl-card__link"><span>Core Web Vitals: швидкість і SEO</span></a></h3>
 <div class="bl-card__foot"><span class="bl-btn" aria-hidden="true"><span class="bl-btn__text">Читати статтю</span><span class="bl-btn__icon"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></span></div>
 </div>
 </article>
