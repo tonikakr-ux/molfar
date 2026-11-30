@@ -10,12 +10,44 @@
   if (track) {
     var cards = $$('.ind-card', track), hovered = false, timer;
     track.classList.add('js');
-    var open = function (c) { cards.forEach(function (x) { x.classList.toggle('on', x === c); }); };
-    if (!cards.some(function (c) { return c.classList.contains('on'); })) open(cards[0]);
+    var mobile = window.matchMedia('(max-width: 767px)');
+    /* мобайл: відкрита картка + смуга наступної, стрілки й лічильник (клас m-b) */
+    var ctrl = $('.ind-ctrl'), cnt = ctrl && $('.ind-cnt b', ctrl), prog = ctrl && $('.ind-prog i', ctrl);
+    var idx = function () { return cards.findIndex(function (x) { return x.classList.contains('on'); }); };
+    var open = function (c) {
+      cards.forEach(function (x) { x.classList.toggle('on', x === c); });
+      var i = cards.indexOf(c), n = cards.length;
+      cards.forEach(function (x, j) { x.classList.toggle('nx', j === (i + 1) % n); });
+      if (cnt) cnt.textContent = (i < 9 ? '0' : '') + (i + 1);
+      if (prog) prog.style.width = ((i + 1) / n * 100) + '%';
+    };
+    var step = function (d) { open(cards[(idx() + d + cards.length) % cards.length]); };
+    open(cards[Math.max(idx(), 0)]);
+    var applyMode = function () {
+      track.classList.toggle('m-b', mobile.matches);
+    };
+    applyMode();
+    if (mobile.addEventListener) mobile.addEventListener('change', applyMode);
     cards.forEach(function (c) {
       c.addEventListener('mouseenter', function () { if (desktop.matches) open(c); });
-      c.addEventListener('focus', function () { open(c); });
+      c.addEventListener('focus', function () { if (desktop.matches || c.matches(':focus-visible')) open(c); });
+      /* на мобайлі перший тап по закритій галузі відкриває її, а не переходить за посиланням */
+      c.addEventListener('click', function (e) {
+        if (mobile.matches && !c.classList.contains('on')) { e.preventDefault(); open(c); }
+      });
     });
+    if (ctrl) {
+      $('.ind-prev', ctrl).addEventListener('click', function () { step(-1); });
+      $('.ind-next', ctrl).addEventListener('click', function () { step(1); });
+    }
+    /* свайп у варіанті B */
+    var x0 = null, y0 = 0;
+    track.addEventListener('touchstart', function (e) { if (!track.classList.contains('m-b')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    track.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
     track.addEventListener('mouseenter', function () { hovered = true; track.classList.add('hovering'); });
     track.addEventListener('mouseleave', function () { hovered = false; track.classList.remove('hovering'); });
     /* червона лінія зверху — таймлайн: коли дійшла до кінця, показуємо наступну галузь */
@@ -51,6 +83,63 @@
     var o = seoBox.classList.toggle('open');
     seoBtn.textContent = o ? 'Згорнути −' : 'Читати більше +';
     seoBtn.setAttribute('aria-expanded', o);
+  });
+
+  /* Меню (мобайл): дії з бокової панелі, яких немає на нижній (усі, крім «Швидкої»), — рядком іконок */
+  var dockNav = $('.rb-stack > nav'), navExtra = $('.nav-extra');
+  if (dockNav && navExtra) {
+    var social = document.createElement('div');
+    social.className = 'nav-social';
+    $$('a', dockNav).forEach(function (a, i) {
+      var c = a.cloneNode(true);
+      c.removeAttribute('style'); c.className = 'nav-soc nav-soc--' + (i + 1);
+      var l = $('.hub-l', c); if (l) l.remove();
+      social.appendChild(c);
+    });
+    navExtra.insertAdjacentElement('afterend', social);
+  }
+
+  /* Меню: бургер у хедері (планшет) і кнопка «Меню» в нижній панелі (мобайл) */
+  var toggles = $$('.nav-burger, .dock-menu');
+  var setNav = function (o) {
+    document.body.classList.toggle('nav-open', o);
+    toggles.forEach(function (b) { b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Закрити меню' : 'Меню'); });
+  };
+  toggles.forEach(function (b) {
+    b.removeAttribute('onclick');
+    b.addEventListener('click', function (e) { e.stopPropagation(); setNav(!document.body.classList.contains('nav-open')); });
+  });
+  var mainNav = $('.st-hd header nav');
+  if (mainNav) mainNav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
+  document.addEventListener('click', function (e) {
+    if (document.body.classList.contains('nav-open') && mainNav && !mainNav.contains(e.target)) setNav(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
+
+  /* Технології (мобайл): таби гортаються, наступна вкладка обрізана краєм екрана; вибрана вкладка їде до центру */
+  var txTabs = $('#v2-tech .tx__tabs');
+  if (txTabs) {
+    $$('.tx__tab', txTabs).forEach(function (t) {
+      t.addEventListener('click', function () { t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); });
+    });
+  }
+
+  /* Футер (мобайл): «Послуги», «Галузі», «Компанія» — дропдауни */
+  var ftCols = $$('.fl6 > div:nth-child(2) > div'), mobileFt = window.matchMedia('(max-width: 767px)');
+  ftCols.forEach(function (col, i) {
+    var h = $('.mono.lb', col), ul = $('ul', col); if (!h || !ul) return;
+    ul.id = ul.id || 'ft-list-' + i;
+    h.setAttribute('aria-controls', ul.id);
+    h.insertAdjacentHTML('beforeend', '<svg class="lb-chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z" fill="currentColor"/></svg>');
+    var sync = function () {
+      if (mobileFt.matches) { h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', col.classList.contains('open')); }
+      else { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); }
+    };
+    var tog = function () { if (!mobileFt.matches) return; col.classList.toggle('open'); sync(); };
+    h.addEventListener('click', tog);
+    h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+    if (mobileFt.addEventListener) mobileFt.addEventListener('change', sync);
+    sync();
   });
 
   /* Кнопка «вгору» */

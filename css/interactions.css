@@ -157,9 +157,9 @@ details.fq > summary:hover svg{color:#e22121}
 .ai-ex-btn:hover img{opacity:1;transform:scale(1.08)}
 }
 .ai-ex-btn:focus-visible{outline:2px solid #e22121;outline-offset:2px}
-.ai-toast{position:fixed;left:50%;bottom:32px;z-index:1000;max-width:calc(100% - 32px);padding:14px 20px;background:#1e1e1e;border:1px solid #313131;border-left:2px solid #e22121;color:#ffffff;font-size:14px;line-height:140%;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.ai-toast{position:fixed;left:50%;bottom:32px;z-index:1000;max-width:calc(100% - 32px);padding:12px 20px;background:#1e1e1e;border:1px solid #313131;border-left:2px solid #e22121;color:#ffffff;font-size:14px;line-height:140%;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .ai-toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:480px){.ai-ex-b{gap:6px}.ai-ex-btn{width:44px}}
+@media (max-width:480px){.ai-ex-b{gap:4px}.ai-ex-btn{width:44px}}
 @media (prefers-reduced-motion:reduce){.ai-ex-btn img,.ai-toast{transition:none}}
 
 /* лінія прогресу під горизонтальними стрічками (js/hscroll.js) */
@@ -169,3 +169,7 @@ details.fq > summary:hover svg{color:#e22121}
 .hs-bar i{position:absolute;left:0;top:0;bottom:0;background:#e22121;will-change:transform}
 .pf-row > .hs-bar{grid-column:1 / -1;margin-right:var(--pad-x)}
 @media (prefers-reduced-motion:reduce){.hs-bar{transition:none}}
+
+/* Галузі: у мітці відкритої картки без номера «[01]»; категорія світло-сіра й тонша (Regular 400) */
+.ind-card .ind-lbn{display:none!important}
+.ind-card .ind-lb,.ind-card.on .ind-lb,.ind-track .ind-card .ind-lb{color:#a1a1a1!important;font-weight:400!important}
