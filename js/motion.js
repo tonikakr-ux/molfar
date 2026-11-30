@@ -81,7 +81,7 @@
   var g0 = document.querySelector('.tk-grid'); if (g0) g0.setAttribute('data-mo', 'rise');
   mark('.sa-ph, .fd > div:first-child > div:first-child', 'photo');
   mark('.pf-imgs', 'wipe');
-  mark('.st a[href="https://clutch.co"]', 'slide');
+  mark('.st a[href="https://clutch.co"]:not(.nav-soc)', 'slide');
 
   /* затримки по черзі всередині групи (60–80 мс, не більше 6 кроків) */
   var groups = new Map();
