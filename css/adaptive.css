@@ -351,14 +351,13 @@ img{max-width:100%}
   .nav-ic svg{flex:none}
 
   /* ---------- нижня плаваюча панель: меню | стікі-кнопки ---------- */
-  .rb-stack{display:flex!important;flex-direction:row!important;gap:4px;top:auto!important;left:12px;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom));width:auto!important;z-index:46!important}
-  .dock-menu{display:grid;place-items:center;flex:none;width:56px;height:56px;padding:0;border:0;background:#ffffff;color:#141414;cursor:pointer}
+  /* дві кнопки праворуч: «Швидка в проєкті» (червона) + «Меню» (біла), по 56px; решта дій — у меню */
+  .rb-stack{display:flex!important;flex-direction:row!important;gap:4px;top:auto!important;left:auto;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom));width:auto!important;z-index:46!important}
+  .dock-menu{display:grid;place-items:center;flex:none;width:56px;height:56px;padding:0;border:0;background:#ffffff;color:#141414;cursor:pointer;order:2}
   .dock-menu .i-close,body.nav-open .dock-menu .i-open{display:none}
   body.nav-open .dock-menu .i-close{display:block}
-  .rb-stack > a.rb-tab,.rb-stack > a.rb-tab:hover{flex:1 1 0!important;width:auto!important;height:56px!important}
-  .rb-stack > nav{flex:5 1 0;min-width:0;flex-direction:row!important}
-  .rb-stack > nav > a{flex:1 1 0;min-width:0;height:56px!important;border-top:0!important;border-left:1px solid #313131}
-  .rb-stack > nav > a:first-child{border-left:0}
+  .rb-stack > a.rb-tab,.rb-stack > a.rb-tab:hover{flex:none!important;width:56px!important;height:56px!important;order:1}
+  .rb-stack > nav{display:none!important}
   .rb-stack .hub-l{display:none!important}
   .ft-bot{padding-bottom:calc(24px + 80px)!important}
 
@@ -445,55 +444,12 @@ img{max-width:100%}
   .ind-track.m-b .ind-card.on .ind-body > *{animation:none}
 }
 
-/* =====================================================================
-   Нижня панель мобайлу: мінімалістичні варіанти для вибору (#dock-1 … #dock-4)
-   1 — компактна смуга 48px: меню, «Швидка», WhatsApp, телефон
-   2 — дві кнопки праворуч: «Швидка» + меню
-   3 — одна кнопка «Меню» праворуч
-   4 — нижня смуга на всю ширину з підписами: меню, «Швидка», дзвінок
-   Решта дій переїжджає в меню рядком іконок.
-   ===================================================================== */
+/* меню (мобайл): партнерам, LinkedIn, Clutch, WhatsApp, телефон — рядком іконок під «Кабінет / мова» */
 .nav-social{display:none}
 @media (max-width:767px){
-  body[class*="dock-v"] .nav-social{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
+  .nav-social{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
   .nav-soc{display:grid;place-items:center;min-height:48px;background:#262626;border:1px solid #373737;color:#ffffff;box-sizing:border-box}
   .nav-soc svg{width:20px;height:20px}
-  /* у меню показуємо лише ті дії, яких немає на панелі */
-  .nav-soc--0{display:none!important;background:#e22121;border-color:#e22121}
-  .dock-v3 .nav-soc--0{display:grid!important}
-  body.dock-v3 .nav-social{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .dock-v1 .nav-soc--4,.dock-v1 .nav-soc--5,.dock-v4 .nav-soc--5{display:none}
-  body.dock-v1 .nav-social{grid-template-columns:repeat(3,minmax(0,1fr))}
-  body.dock-v4 .nav-social{grid-template-columns:repeat(4,minmax(0,1fr))}
-
-  /* 1 — компактна смуга */
-  .dock-v1 .rb-stack{gap:0;background:#141414}
-  .dock-v1 .dock-menu{width:48px;height:48px;background:#141414;color:#ffffff;border-right:1px solid #313131}
-  .dock-v1 .rb-stack > a.rb-tab,.dock-v1 .rb-stack > nav > a{height:48px!important}
-  .dock-v1 .rb-stack > nav{flex:2 1 0}
-  .dock-v1 .rb-stack > nav > a:nth-child(-n+3){display:none!important}
-  .dock-v1 .rb-stack > nav > a:nth-child(4){border-left:0}
-
-  /* 2 — дві кнопки праворуч */
-  .dock-v2 .rb-stack,.dock-v3 .rb-stack{left:auto!important;right:12px!important}
-  .dock-v2 .rb-stack > nav,.dock-v3 .rb-stack > nav,.dock-v3 .rb-stack > a.rb-tab{display:none!important}
-  .dock-v2 .rb-stack{flex-direction:row-reverse!important}
-  .dock-v2 .rb-stack > a.rb-tab{flex:none!important;width:56px!important}
-
-  /* 3 — одна кнопка: dock-menu лишається білим квадратом 56px */
-
-  /* 4 — смуга на всю ширину з підписами */
-  .dock-v4 .rb-stack{left:0;right:0!important;bottom:0;gap:0;background:#141414;border-top:1px solid #313131;padding-bottom:env(safe-area-inset-bottom)}
-  .dock-v4 .dock-menu,.dock-v4 .rb-stack > a.rb-tab,.dock-v4 .rb-stack > nav > a{flex:1 1 0!important;width:auto!important;height:64px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#141414;color:#ffffff;border:0!important}
-  .dock-v4 .rb-stack > a.rb-tab{color:#e22121}
-  .dock-v4 .rb-stack > nav{flex:1 1 0;display:flex}
-  .dock-v4 .rb-stack > nav > a:not(:last-child){display:none!important}
-  .dock-v4 .dock-menu::after,.dock-v4 .rb-tab::after,.dock-v4 .rb-stack > nav > a::after{font-size:12px;line-height:120%;font-weight:500;color:#ffffff}
-  .dock-v4 .dock-menu::after{content:"Меню"}
-  .dock-v4 .rb-tab::after{content:"Швидка допомога"}
-  .dock-v4 .rb-stack > nav > a::after{content:"Подзвонити"}
-  .dock-v4 .st{padding-bottom:calc(32px + 64px + env(safe-area-inset-bottom))}
-  .dock-v4.nav-open .st-hd header nav{bottom:calc(76px + env(safe-area-inset-bottom))!important}
 }
 
 /* =====================================================================

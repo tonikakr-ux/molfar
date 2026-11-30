@@ -85,10 +85,7 @@
     seoBtn.setAttribute('aria-expanded', o);
   });
 
-  /* Нижня панель мобайлу: варіанти для перегляду — #dock-1 … #dock-4 (за замовчуванням поточна панель).
-     Кнопки, яких у варіанті немає на панелі, показуються в меню рядком іконок (.nav-social). */
-  var dockV = (location.hash.match(/^#dock-([1-4])$/) || [])[1];
-  if (dockV) document.body.classList.add('dock-v' + dockV);
+  /* Меню (мобайл): дії з бокової панелі, яких немає на нижній (усі, крім «Швидкої»), — рядком іконок */
   var dockNav = $('.rb-stack > nav'), navExtra = $('.nav-extra');
   if (dockNav && navExtra) {
     var social = document.createElement('div');
@@ -99,12 +96,6 @@
       var l = $('.hub-l', c); if (l) l.remove();
       social.appendChild(c);
     });
-    var quick = $('.rb-stack > a.rb-tab');
-    if (quick) {
-      var q = quick.cloneNode(true); q.removeAttribute('style'); q.className = 'nav-soc nav-soc--0';
-      var ql = $('.hub-l', q); if (ql) ql.remove();
-      social.insertBefore(q, social.firstChild);
-    }
     navExtra.insertAdjacentElement('afterend', social);
   }
 
