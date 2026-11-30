@@ -11,9 +11,7 @@
     var cards = $$('.ind-card', track), hovered = false, timer;
     track.classList.add('js');
     var mobile = window.matchMedia('(max-width: 767px)');
-    /* мобайл: ?ind=a — вертикальний акордеон, за замовчуванням (b) — картка + смуга наступної */
-    /* варіант A можна відкрити через ?ind=a або #ind-a (у Claude-артефакті працює лише хеш) */
-    var mode = (location.search.match(/[?&]ind=(a|b)/) || location.hash.match(/^#ind-(a|b)$/) || [])[1] || 'b';
+    /* мобайл: відкрита картка + смуга наступної, стрілки й лічильник (клас m-b) */
     var ctrl = $('.ind-ctrl'), cnt = ctrl && $('.ind-cnt b', ctrl), prog = ctrl && $('.ind-prog i', ctrl);
     var idx = function () { return cards.findIndex(function (x) { return x.classList.contains('on'); }); };
     var open = function (c) {
@@ -26,8 +24,7 @@
     var step = function (d) { open(cards[(idx() + d + cards.length) % cards.length]); };
     open(cards[Math.max(idx(), 0)]);
     var applyMode = function () {
-      track.classList.toggle('m-a', mobile.matches && mode === 'a');
-      track.classList.toggle('m-b', mobile.matches && mode === 'b');
+      track.classList.toggle('m-b', mobile.matches);
     };
     applyMode();
     if (mobile.addEventListener) mobile.addEventListener('change', applyMode);
@@ -88,6 +85,29 @@
     seoBtn.setAttribute('aria-expanded', o);
   });
 
+  /* Нижня панель мобайлу: варіанти для перегляду — #dock-1 … #dock-4 (за замовчуванням поточна панель).
+     Кнопки, яких у варіанті немає на панелі, показуються в меню рядком іконок (.nav-social). */
+  var dockV = (location.hash.match(/^#dock-([1-4])$/) || [])[1];
+  if (dockV) document.body.classList.add('dock-v' + dockV);
+  var dockNav = $('.rb-stack > nav'), navExtra = $('.nav-extra');
+  if (dockNav && navExtra) {
+    var social = document.createElement('div');
+    social.className = 'nav-social';
+    $$('a', dockNav).forEach(function (a, i) {
+      var c = a.cloneNode(true);
+      c.removeAttribute('style'); c.className = 'nav-soc nav-soc--' + (i + 1);
+      var l = $('.hub-l', c); if (l) l.remove();
+      social.appendChild(c);
+    });
+    var quick = $('.rb-stack > a.rb-tab');
+    if (quick) {
+      var q = quick.cloneNode(true); q.removeAttribute('style'); q.className = 'nav-soc nav-soc--0';
+      var ql = $('.hub-l', q); if (ql) ql.remove();
+      social.insertBefore(q, social.firstChild);
+    }
+    navExtra.insertAdjacentElement('afterend', social);
+  }
+
   /* Меню: бургер у хедері (планшет) і кнопка «Меню» в нижній панелі (мобайл) */
   var toggles = $$('.nav-burger, .dock-menu');
   var setNav = function (o) {
@@ -105,28 +125,9 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
 
-  /* Технології (мобайл): стрілка, що гортає таби, ховається в кінці стрічки */
+  /* Технології (мобайл): таби гортаються, наступна вкладка обрізана краєм екрана; вибрана вкладка їде до центру */
   var txTabs = $('#v2-tech .tx__tabs');
   if (txTabs) {
-    var txBody = txTabs.parentNode, more = document.createElement('button');
-    more.type = 'button'; more.className = 'tx__more'; more.setAttribute('aria-label', 'Більше категорій'); more.tabIndex = -1;
-    more.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"/></svg>';
-    txTabs.insertAdjacentElement('afterend', more);
-    var txEnd = function () { txBody.classList.toggle('is-end', txTabs.scrollLeft + txTabs.clientWidth >= txTabs.scrollWidth - 8); };
-    txTabs.addEventListener('scroll', txEnd, { passive: true }); window.addEventListener('resize', txEnd); txEnd();
-    more.addEventListener('click', function () { txTabs.scrollBy({ left: Math.round(txTabs.clientWidth * 0.6), behavior: 'smooth' }); });
-    /* підказка «тут гортається»: коли таби вперше з'являються на екрані, стрічка злегка зсувається і повертається */
-    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var peek = new IntersectionObserver(function (en) {
-        if (!en[0].isIntersecting || txTabs.scrollWidth <= txTabs.clientWidth + 8) return;
-        peek.disconnect();
-        setTimeout(function () {
-          txTabs.scrollTo({ left: 72, behavior: 'smooth' });
-          setTimeout(function () { txTabs.scrollTo({ left: 0, behavior: 'smooth' }); }, 700);
-        }, 400);
-      }, { threshold: 1 });
-      peek.observe(txTabs);
-    }
     $$('.tx__tab', txTabs).forEach(function (t) {
       t.addEventListener('click', function () { t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); });
     });

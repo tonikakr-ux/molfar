@@ -204,16 +204,16 @@ img{max-width:100%}
 
 /* галузі — стрічка карток лише на вузьких екранах (на великих планшетах як на десктопі) */
 @media (max-width:899px){
-  .ind-track:not(.m-a):not(.m-b){height:auto!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--pad-x));padding:0 var(--pad-x);scroll-padding:0 var(--pad-x);scrollbar-width:none}
-  .ind-track:not(.m-a):not(.m-b)::-webkit-scrollbar{display:none}
-  .ind-track:not(.m-a):not(.m-b) .ind-card,.ind-track:not(.m-a):not(.m-b) .ind-card.on{flex:0 0 46%!important;height:440px;scroll-snap-align:start}
+  .ind-track:not(.m-b){height:auto!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--pad-x));padding:0 var(--pad-x);scroll-padding:0 var(--pad-x);scrollbar-width:none}
+  .ind-track:not(.m-b)::-webkit-scrollbar{display:none}
+  .ind-track:not(.m-b) .ind-card,.ind-track:not(.m-b) .ind-card.on{flex:0 0 46%!important;height:440px;scroll-snap-align:start}
 @media (hover:hover) and (pointer:fine){
-.ind-track:not(.m-a):not(.m-b) .ind-card:hover,.ind-track:not(.m-a):not(.m-b):hover .ind-card.on:not(:hover){flex:0 0 46%!important;height:440px;scroll-snap-align:start}
+.ind-track:not(.m-b) .ind-card:hover,.ind-track:not(.m-b):hover .ind-card.on:not(:hover){flex:0 0 46%!important;height:440px;scroll-snap-align:start}
 }
-  .ind-track:not(.m-a):not(.m-b) .ind-card .ind-body{opacity:1!important;min-width:0!important}
-  .ind-track:not(.m-a):not(.m-b) .ind-card .ind-v,.ind-track:not(.m-a):not(.m-b) .ind-card .ind-no{display:none!important}
-  .ind-track:not(.m-a):not(.m-b) .ind-card::before{opacity:0!important}
-  .ind-track:not(.m-a):not(.m-b) .ind-card .ind-bg::after{background:transparent!important}
+  .ind-track:not(.m-b) .ind-card .ind-body{opacity:1!important;min-width:0!important}
+  .ind-track:not(.m-b) .ind-card .ind-v,.ind-track:not(.m-b) .ind-card .ind-no{display:none!important}
+  .ind-track:not(.m-b) .ind-card::before{opacity:0!important}
+  .ind-track:not(.m-b) .ind-card .ind-bg::after{background:transparent!important}
 }
 
 /* ================================ МОБАЙЛ (<768) ================================ */
@@ -256,9 +256,9 @@ img{max-width:100%}
   .pf-imgs img{height:160px!important}
 
   /* галузі */
-  .ind-track:not(.m-a):not(.m-b) .ind-card,.ind-track:not(.m-a):not(.m-b) .ind-card.on{flex:0 0 86%!important;height:400px}
+  .ind-track:not(.m-b) .ind-card,.ind-track:not(.m-b) .ind-card.on{flex:0 0 86%!important;height:400px}
 @media (hover:hover) and (pointer:fine){
-.ind-track:not(.m-a):not(.m-b) .ind-card:hover,.ind-track:not(.m-a):not(.m-b):hover .ind-card.on:not(:hover){flex:0 0 86%!important;height:400px}
+.ind-track:not(.m-b) .ind-card:hover,.ind-track:not(.m-b):hover .ind-card.on:not(:hover){flex:0 0 86%!important;height:400px}
 }
   .ind-card .ind-body{padding:20px}
   .ind-card .ind-s{font-size:20px!important;width:auto!important}
@@ -363,7 +363,7 @@ img{max-width:100%}
   .ft-bot{padding-bottom:calc(24px + 80px)!important}
 
   /* ---------- перший екран: заголовок і Clutch — одна група внизу ---------- */
-  .st{display:flex!important;flex-direction:column;justify-content:flex-end;gap:24px;padding:96px var(--pad-x) calc(32px + 68px + env(safe-area-inset-bottom));box-sizing:border-box;height:clamp(600px,100svh,800px)!important}
+  .st{display:flex!important;flex-direction:column;justify-content:flex-end;gap:24px;padding:96px var(--pad-x) calc(32px + 68px + env(safe-area-inset-bottom));box-sizing:border-box;height:max(600px,100svh)!important}
   .st > div[style*="bottom:76px"],.st > div[style*="bottom: 57px"]{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important}
   .st > div[style*="bottom: 57px"]{align-self:stretch;max-width:none!important}
 
@@ -380,24 +380,8 @@ img{max-width:100%}
   /* ---------- галузі ---------- */
   #v2-industries .wrap{gap:32px!important}
 
-  /* варіант A — вертикальний акордеон: закриті галузі смужками, відкрита з фото */
-  .ind-track.m-a{flex-direction:column;gap:4px!important;height:auto!important}
-  .ind-track.m-a .ind-card{flex:none!important;height:56px;background:#141414;transition:height .45s cubic-bezier(.4,0,.2,1)}
-  .ind-track.m-a .ind-card.on{height:420px}
-  .ind-track.m-a .ind-card .ind-bg::after{background:#141414!important;transition:background .3s}
-  .ind-track.m-a .ind-card.on .ind-bg::after{background:transparent!important}
-  .ind-track.m-a .ind-card::before{opacity:0!important}
-  .ind-track.m-a .ind-card.on::before{opacity:1!important}
-  .ind-track.m-a .ind-no,.ind-track.m-a .ind-v{top:28px!important;bottom:auto!important;writing-mode:horizontal-tb!important;transform:translateY(-50%)!important;opacity:1!important}
-  .ind-track.m-a .ind-no{left:20px!important}
-  .ind-track.m-a .ind-no::before{content:"["}.ind-track.m-a .ind-no::after{content:"]"}
-  .ind-track.m-a .ind-v{left:68px!important;right:56px;font-size:14px!important;letter-spacing:.06em!important;overflow:hidden;text-overflow:ellipsis}
-  .ind-track.m-a .ind-card::after{content:"";position:absolute;right:20px;top:20px;width:16px;height:16px;background:linear-gradient(#ffffff,#ffffff) center/16px 2px no-repeat,linear-gradient(#ffffff,#ffffff) center/2px 16px no-repeat}
-  .ind-track.m-a .ind-card.on::after,.ind-track.m-a .ind-card.on .ind-no,.ind-track.m-a .ind-card.on .ind-v{opacity:0!important}
-  .ind-track.m-a .ind-card .ind-body{opacity:0!important;pointer-events:none;min-width:0!important}
-  .ind-track.m-a .ind-card.on .ind-body{opacity:1!important;pointer-events:auto;transition-delay:.2s!important}
 
-  /* варіант B — як на десктопі: відкрита картка + смуга наступної, стрілки й лічильник */
+  /* як на десктопі: відкрита картка + смуга наступної, стрілки й лічильник */
   .ind-track.m-b{flex-direction:row;gap:4px!important;height:440px!important;overflow:hidden;touch-action:pan-y}
   .ind-track.m-b .ind-card{display:none;flex:none!important}
   .ind-track.m-b .ind-card.on{display:block;order:1;flex:1 1 0!important}
@@ -421,13 +405,9 @@ img{max-width:100%}
   .ind-arr{display:flex;gap:4px}
   .ind-ctrl .ind-nav{width:48px;height:48px}
 
-  /* ---------- технології: стрічка табів до краю екрана + стрілка ---------- */
-  #v2-tech .tx__tabs{grid-row:1;grid-column:1;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:max-content;margin-right:calc(-1 * var(--pad-x));padding-right:56px;scroll-behavior:smooth}
+  /* ---------- технології: стрічка табів до краю екрана ---------- */
+  #v2-tech .tx__tabs{grid-row:1;grid-column:1;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:max-content;margin-right:calc(-1 * var(--pad-x));padding-right:var(--pad-x);scroll-behavior:smooth}
   #v2-tech .tx__tab{padding:16px 20px}
-  #v2-tech .tx__more{position:relative;z-index:1;grid-row:1;grid-column:1;justify-self:end;align-self:stretch;width:48px;margin-right:calc(-1 * var(--pad-x));padding:0;border:0;border-left:1px solid #e4e4e4;box-shadow:-16px 0 16px -8px rgba(20,20,20,.16);background:#ffffff;color:#272727;display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
-  #v2-tech .tx__more svg{animation:txNudge 1.6s ease-in-out 3}
-  #v2-tech .tx__body.is-end .tx__more{opacity:0;pointer-events:none}
-  @keyframes txNudge{0%,60%,100%{transform:none}30%{transform:translateX(4px)}}
 
   /* ---------- відгуки: кнопка на всю ширину плашки ---------- */
   #v2-testimonials .wrap > div:nth-child(2) > a.split{width:100%!important;align-self:stretch!important}
@@ -461,8 +441,99 @@ img{max-width:100%}
   .hd-cta > span:first-child{padding:0 8px!important}
 }
 @media (prefers-reduced-motion:reduce){
-  .ind-track.m-a .ind-card,.ind-prog i{transition:none}
-  .ind-track.m-b .ind-card.on .ind-body > *,#v2-tech .tx__more svg{animation:none}
+  .ind-prog i{transition:none}
+  .ind-track.m-b .ind-card.on .ind-body > *{animation:none}
+}
+
+/* =====================================================================
+   Нижня панель мобайлу: мінімалістичні варіанти для вибору (#dock-1 … #dock-4)
+   1 — компактна смуга 48px: меню, «Швидка», WhatsApp, телефон
+   2 — дві кнопки праворуч: «Швидка» + меню
+   3 — одна кнопка «Меню» праворуч
+   4 — нижня смуга на всю ширину з підписами: меню, «Швидка», дзвінок
+   Решта дій переїжджає в меню рядком іконок.
+   ===================================================================== */
+.nav-social{display:none}
+@media (max-width:767px){
+  body[class*="dock-v"] .nav-social{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
+  .nav-soc{display:grid;place-items:center;min-height:48px;background:#262626;border:1px solid #373737;color:#ffffff;box-sizing:border-box}
+  .nav-soc svg{width:20px;height:20px}
+  /* у меню показуємо лише ті дії, яких немає на панелі */
+  .nav-soc--0{display:none!important;background:#e22121;border-color:#e22121}
+  .dock-v3 .nav-soc--0{display:grid!important}
+  body.dock-v3 .nav-social{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .dock-v1 .nav-soc--4,.dock-v1 .nav-soc--5,.dock-v4 .nav-soc--5{display:none}
+  body.dock-v1 .nav-social{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.dock-v4 .nav-social{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+  /* 1 — компактна смуга */
+  .dock-v1 .rb-stack{gap:0;background:#141414}
+  .dock-v1 .dock-menu{width:48px;height:48px;background:#141414;color:#ffffff;border-right:1px solid #313131}
+  .dock-v1 .rb-stack > a.rb-tab,.dock-v1 .rb-stack > nav > a{height:48px!important}
+  .dock-v1 .rb-stack > nav{flex:2 1 0}
+  .dock-v1 .rb-stack > nav > a:nth-child(-n+3){display:none!important}
+  .dock-v1 .rb-stack > nav > a:nth-child(4){border-left:0}
+
+  /* 2 — дві кнопки праворуч */
+  .dock-v2 .rb-stack,.dock-v3 .rb-stack{left:auto!important;right:12px!important}
+  .dock-v2 .rb-stack > nav,.dock-v3 .rb-stack > nav,.dock-v3 .rb-stack > a.rb-tab{display:none!important}
+  .dock-v2 .rb-stack{flex-direction:row-reverse!important}
+  .dock-v2 .rb-stack > a.rb-tab{flex:none!important;width:56px!important}
+
+  /* 3 — одна кнопка: dock-menu лишається білим квадратом 56px */
+
+  /* 4 — смуга на всю ширину з підписами */
+  .dock-v4 .rb-stack{left:0;right:0!important;bottom:0;gap:0;background:#141414;border-top:1px solid #313131;padding-bottom:env(safe-area-inset-bottom)}
+  .dock-v4 .dock-menu,.dock-v4 .rb-stack > a.rb-tab,.dock-v4 .rb-stack > nav > a{flex:1 1 0!important;width:auto!important;height:64px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#141414;color:#ffffff;border:0!important}
+  .dock-v4 .rb-stack > a.rb-tab{color:#e22121}
+  .dock-v4 .rb-stack > nav{flex:1 1 0;display:flex}
+  .dock-v4 .rb-stack > nav > a:not(:last-child){display:none!important}
+  .dock-v4 .dock-menu::after,.dock-v4 .rb-tab::after,.dock-v4 .rb-stack > nav > a::after{font-size:12px;line-height:120%;font-weight:500;color:#ffffff}
+  .dock-v4 .dock-menu::after{content:"Меню"}
+  .dock-v4 .rb-tab::after{content:"Швидка допомога"}
+  .dock-v4 .rb-stack > nav > a::after{content:"Подзвонити"}
+  .dock-v4 .st{padding-bottom:calc(32px + 64px + env(safe-area-inset-bottom))}
+  .dock-v4.nav-open .st-hd header nav{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+}
+
+/* =====================================================================
+   Мобайл: одна система відступів (30.11.2026)
+   64 — між секціями й великими блоками, 32 — між групами всередині секції,
+   16 — всередині групи (мітка→заголовок, заголовок→лід). Усе кратне 4px.
+   ===================================================================== */
+@media (max-width:767px){
+  /* мітка секції стоїть рівно на верхньому полі (без десктопного вирівнювання 12–16px) */
+  div:has(> .ey){padding-top:0!important}
+  /* обгортка лише з міткою — flex, щоб рядковий інтерліньяж не додавав 5px над міткою */
+  div:has(> .ey:only-child){display:flex!important}
+
+  /* шапка → контент: 32 */
+  #v2-services .wrap,#v2-quiz .wrap,#v2-testimonials .wrap{gap:32px!important}
+
+  /* про нас: заголовок → лід 16, лід → кнопка 32, кнопка → статистика 64 */
+  #v2-about .wrap:first-child h2 + p{margin:16px 0 0!important}
+  #v2-about .wrap:first-child > div:last-child > div:first-child{gap:0!important}
+  #v2-about .wrap + .wrap{margin-top:64px!important}
+
+  /* портфоліо й блог: верхнє і нижнє поле 64, як в інших секціях */
+  #v2-cases{padding-top:64px!important;padding-bottom:64px!important}
+  #v2-blog{padding-top:64px!important}
+
+  /* часті питання: заголовок → кнопка 32, кнопка → питання 32 */
+  #v2-faq .wrap > div:last-child{gap:32px!important}
+  #v2-faq .wrap > div:last-child > div:first-child{flex-direction:column;align-items:flex-start!important;row-gap:16px!important;margin:0!important}
+
+  /* відгуки → логотипи 64, логотипи → партнери 64, логотипи → партнери 64 */
+  #v2-reviews{padding-top:0!important;gap:0!important}
+  #v2-reviews .lg-mq{margin-top:64px}
+  #v2-partners{margin-top:64px!important}
+
+  /* лінія прогресу під стрічками відгуків і блогу не займає місця в потоці: стоїть на 12px під картками */
+  #v2-testimonials .hs-bar,#v2-blog .hs-bar{top:12px!important;margin:-32px 0 -2px!important}
+
+  /* контакти: більше білого поля над міткою, заголовок → форма 32, форма → менеджер 32 */
+  #v2-form .fd{padding:40px 20px 32px!important;row-gap:32px!important}
+  #v2-form .fd > div:last-child > form{margin-top:16px}
 }
 
 /* дуже вузькі телефони (≤359): кнопка компактніша, щоб текст лишався в один рядок */
