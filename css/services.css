@@ -15,23 +15,26 @@
 .srv-row{
   position:sticky;top:calc(var(--srv-top) + var(--i) * var(--srv-step));pointer-events:auto;
   min-height:var(--srv-h);box-sizing:border-box;
-  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.6fr);gap:40px;
-  padding:28px 0 40px;background:#f1f1f1;border-top:1px solid #c9c9c9;
+  display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,.5fr);gap:40px;
+  padding:28px 40px 40px;background:#f1f1f1;border-top:1px solid #c9c9c9;
+  transition:background .45s cubic-bezier(.7,0,.2,1);
 }
+/* активний рядок (той, що щойно прилип у стопці; визначає js/services.js): білий фон, лінія, червоний номер */
+.srv-on{background:#ffffff}
 .srv-spacer{grid-column:1;border-top:1px solid #c9c9c9}
 
-/* hover: червона лінія креслиться зверху, номер червоніє, назва зсувається */
+/* активний рядок: червона лінія креслиться зверху, номер червоніє; на hover назва зсувається */
 .srv-line{position:absolute;left:0;right:0;top:-1px;height:2px;background:#e22121;transform-origin:left;transform:scaleX(0);transition:transform .45s cubic-bezier(.7,0,.2,1)}
-.srv-row:hover .srv-line{transform:scaleX(1)}
+.srv-on .srv-line{transform:scaleX(1)}
 
 .srv-main{display:flex;flex-direction:column;gap:32px}
 .srv-head{display:flex;flex-direction:column;gap:8px}
 .srv-num,.srv-count{font-size:12px;font-weight:500;line-height:120%;letter-spacing:.04em;text-transform:uppercase;color:#272727;transition:color .25s cubic-bezier(.7,0,.2,1)}
-.srv-row:hover .srv-num{color:#e22121}
+.srv-on .srv-num{color:#e22121}
 .srv-count{text-align:right}
 
 .srv-ttl{margin:0;font-size:24px;line-height:120%;font-weight:500}
-.srv-ttl a{display:inline-block;color:#272727;text-decoration:none;transition:color .25s cubic-bezier(.7,0,.2,1),transform .45s cubic-bezier(.7,0,.2,1)}
+.srv-ttl a{display:inline-block;white-space:nowrap;color:#272727;text-decoration:none;transition:color .25s cubic-bezier(.7,0,.2,1),transform .45s cubic-bezier(.7,0,.2,1)}
 .srv-row:hover .srv-ttl a{transform:translateX(8px)}
 .srv-ttl a:hover{color:#e22121}
 
@@ -40,6 +43,8 @@
 .srv-chip{display:inline-flex;align-items:center;padding:8px 12px;background:#ffffff;color:#272727;font-size:14px;line-height:120%;text-decoration:none;transition:background .2s,color .2s}
 .srv-chip:hover{background:#141414;color:#ffffff}
 .srv-chip--more{color:#57575f}
+.srv-on .srv-chip{background:#f1f1f1}
+.srv-on .srv-chip:hover{background:#141414;color:#ffffff}
 
 /* фото кейсу: починається нижче смужки, щоб не виглядати у складеному стані */
 .srv-mid{display:flex;flex-direction:column;gap:16px;padding-top:84px}
@@ -59,7 +64,8 @@
 @media (max-width:1023px){
   .srv-list{display:flex;flex-direction:column}
   .srv-wrap{margin-bottom:0;pointer-events:auto}
-  .srv-row{position:relative;top:auto;min-height:0;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 0 32px}
+  .srv-row{position:relative;top:auto;min-height:0;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 20px 32px}
+  .srv-ttl a{white-space:normal}
   .srv-mid{padding-top:0}
   .srv-count{order:-1;text-align:left}
   .srv-spacer{height:0}
