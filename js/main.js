@@ -10,7 +10,7 @@
   if (track) {
     var cards = $$('.ind-card', track), hovered = false, timer;
     track.classList.add('js');
-    var mobile = window.matchMedia('(max-width: 767px)');
+    var mobile = window.matchMedia('(max-width: 899px)'); /* планшет і мобайл: картка + смуга наступної */
     /* мобайл: відкрита картка + смуга наступної, стрілки й лічильник (клас m-b) */
     var ctrl = $('.ind-ctrl'), cnt = ctrl && $('.ind-cnt b', ctrl), prog = ctrl && $('.ind-prog i', ctrl);
     var idx = function () { return cards.findIndex(function (x) { return x.classList.contains('on'); }); };
