@@ -322,6 +322,38 @@ img{max-width:100%}
   .ft-bot > div{flex-wrap:wrap;row-gap:12px}
 }
 
+/* Галузі на планшеті й мобайлі (<900): як на десктопі — відкрита картка + смуга наступної, стрілки й лічильник.
+   На 768–899 смуга 96px (як закрита картка десктопу), на мобайлі 56px. */
+@media (max-width:899px){
+  /* як на десктопі: відкрита картка + смуга наступної, стрілки й лічильник */
+  .ind-track.m-b{flex-direction:row;gap:4px!important;height:440px!important;overflow:hidden;touch-action:pan-y}
+  .ind-track.m-b .ind-card{display:none;flex:none!important}
+  .ind-track.m-b .ind-card.on{display:block;order:1;flex:1 1 0!important}
+  .ind-track.m-b .ind-card.nx{display:block;order:2;flex:0 0 56px!important;background:#141414}
+  .ind-track.m-b .ind-card.on::before{opacity:1!important}
+  .ind-track.m-b .ind-card.nx::before{opacity:0!important}
+  .ind-track.m-b .ind-card.on .ind-bg::after{background:transparent!important}
+  .ind-track.m-b .ind-card.nx .ind-bg::after{background:#141414!important}
+  .ind-track.m-b .ind-card .ind-body{min-width:0!important}
+  .ind-track.m-b .ind-card.on .ind-body{opacity:1!important}
+  .ind-track.m-b .ind-card.nx .ind-body,.ind-track.m-b .ind-card.on .ind-no,.ind-track.m-b .ind-card.on .ind-v{opacity:0!important}
+  .ind-track.m-b .ind-card.nx .ind-no,.ind-track.m-b .ind-card.nx .ind-v{opacity:1!important}
+  .ind-track.m-b .ind-card.nx .ind-no{color:#8a8a8a!important}
+  .ind-track.m-b .ind-card.on .ind-body > *{animation:indIn .4s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes indIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .ind-track.m-b ~ .ind-ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:-16px}
+  .ind-cnt{font-size:14px;line-height:120%;color:#8a8a8a;white-space:nowrap}
+  .ind-cnt b{color:#272727;font-weight:500}
+  .ind-prog{display:block;height:2px;background:#d6d6d6}
+  .ind-prog i{display:block;height:2px;width:12.5%;background:#e22121;transition:width .35s cubic-bezier(.4,0,.2,1)}
+  .ind-arr{display:flex;gap:4px}
+  .ind-ctrl .ind-nav{width:48px;height:48px}
+}
+@media (min-width:768px) and (max-width:899px){
+  .ind-track.m-b .ind-card.nx{flex:0 0 96px!important}
+  .ind-track.m-b ~ .ind-ctrl{margin-top:-44px} /* картка → стрілки 16px при gap секції 60px */
+}
+
 /* =====================================================================
    Правки мобайлу 30.11.2026
    Зверху лого + мала кнопка «Обговорити проєкт», знизу плаваюча панель:
@@ -380,29 +412,6 @@ img{max-width:100%}
   #v2-industries .wrap{gap:32px!important}
 
 
-  /* як на десктопі: відкрита картка + смуга наступної, стрілки й лічильник */
-  .ind-track.m-b{flex-direction:row;gap:4px!important;height:440px!important;overflow:hidden;touch-action:pan-y}
-  .ind-track.m-b .ind-card{display:none;flex:none!important}
-  .ind-track.m-b .ind-card.on{display:block;order:1;flex:1 1 0!important}
-  .ind-track.m-b .ind-card.nx{display:block;order:2;flex:0 0 56px!important;background:#141414}
-  .ind-track.m-b .ind-card.on::before{opacity:1!important}
-  .ind-track.m-b .ind-card.nx::before{opacity:0!important}
-  .ind-track.m-b .ind-card.on .ind-bg::after{background:transparent!important}
-  .ind-track.m-b .ind-card.nx .ind-bg::after{background:#141414!important}
-  .ind-track.m-b .ind-card .ind-body{min-width:0!important}
-  .ind-track.m-b .ind-card.on .ind-body{opacity:1!important}
-  .ind-track.m-b .ind-card.nx .ind-body,.ind-track.m-b .ind-card.on .ind-no,.ind-track.m-b .ind-card.on .ind-v{opacity:0!important}
-  .ind-track.m-b .ind-card.nx .ind-no,.ind-track.m-b .ind-card.nx .ind-v{opacity:1!important}
-  .ind-track.m-b .ind-card.nx .ind-no{color:#8a8a8a!important}
-  .ind-track.m-b .ind-card.on .ind-body > *{animation:indIn .4s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes indIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .ind-track.m-b ~ .ind-ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:-16px}
-  .ind-cnt{font-size:14px;line-height:120%;color:#8a8a8a;white-space:nowrap}
-  .ind-cnt b{color:#272727;font-weight:500}
-  .ind-prog{display:block;height:2px;background:#d6d6d6}
-  .ind-prog i{display:block;height:2px;width:12.5%;background:#e22121;transition:width .35s cubic-bezier(.4,0,.2,1)}
-  .ind-arr{display:flex;gap:4px}
-  .ind-ctrl .ind-nav{width:48px;height:48px}
 
   /* ---------- технології: стрічка табів до краю екрана ---------- */
   #v2-tech .tx__tabs{grid-row:1;grid-column:1;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:max-content;margin-right:calc(-1 * var(--pad-x));padding-right:var(--pad-x);scroll-behavior:smooth}
