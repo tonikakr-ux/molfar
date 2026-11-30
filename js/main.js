@@ -12,7 +12,8 @@
     track.classList.add('js');
     var mobile = window.matchMedia('(max-width: 767px)');
     /* мобайл: ?ind=a — вертикальний акордеон, за замовчуванням (b) — картка + смуга наступної */
-    var mode = (location.search.match(/[?&]ind=(a|b)/) || [])[1] || 'b';
+    /* варіант A можна відкрити через ?ind=a або #ind-a (у Claude-артефакті працює лише хеш) */
+    var mode = (location.search.match(/[?&]ind=(a|b)/) || location.hash.match(/^#ind-(a|b)$/) || [])[1] || 'b';
     var ctrl = $('.ind-ctrl'), cnt = ctrl && $('.ind-cnt b', ctrl), prog = ctrl && $('.ind-prog i', ctrl);
     var idx = function () { return cards.findIndex(function (x) { return x.classList.contains('on'); }); };
     var open = function (c) {
