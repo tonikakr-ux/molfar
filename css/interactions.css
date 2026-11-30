@@ -169,3 +169,7 @@ details.fq > summary:hover svg{color:#e22121}
 .hs-bar i{position:absolute;left:0;top:0;bottom:0;background:#e22121;will-change:transform}
 .pf-row > .hs-bar{grid-column:1 / -1;margin-right:var(--pad-x)}
 @media (prefers-reduced-motion:reduce){.hs-bar{transition:none}}
+
+/* Галузі: у мітці відкритої картки без номера «[01]»; категорія світло-сіра й тонша (Regular 400) */
+.ind-card .ind-lbn{display:none!important}
+.ind-card .ind-lb,.ind-card.on .ind-lb,.ind-track .ind-card .ind-lb{color:#a1a1a1!important;font-weight:400!important}
