@@ -161,6 +161,8 @@ img{max-width:100%}
   /* «Як ми працюємо»: фото вужче, щоб заголовок став в один рядок */
   .sa-ph{grid-column:1 / span 4!important}
   .sa-g > div:nth-child(2){grid-column:5 / -1!important}
+  /* фото в пропорції оригіналу 4:5, по верху колонки — не тягнеться на висоту тексту й не обрізається */
+  .sa-ph{aspect-ratio:4 / 5;min-height:0!important;align-self:start;background-position:center!important}
 }
 
 /* =========================== ≤1023: вузький планшет =========================== */
