@@ -62,8 +62,11 @@
 
 /* ---- дужки з плюсом: варіант «Креслення» ---- */
 svg.c path{stroke-dasharray:12;stroke-dashoffset:0;transition:stroke-dashoffset .5s var(--mo-ease),stroke var(--mo-micro)}
-summary:hover svg.c path,details[open] > summary svg.c path{stroke:#e22121}
+details[open] > summary svg.c path{stroke:#e22121}
+@media (hover:hover) and (pointer:fine){
+summary:hover svg.c path{stroke:#e22121}
 summary:hover svg.c path{stroke-dashoffset:24}
+}
 .brk-s{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center;color:#272727}
 .brk-s svg.c{position:absolute;inset:0;width:40px;height:40px;overflow:visible}
 .brk-s svg.plus{width:24px!important;height:24px!important;padding:0!important;background:none!important}

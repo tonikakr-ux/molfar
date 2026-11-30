@@ -21,6 +21,20 @@ html.zoomed{zoom:var(--z)}
 html,body{overflow-x:clip}
 img{max-width:100%}
 .split{max-width:100%}
+
+/* ===== Кнопки: одна система (див. claude/ADAPTIVE_HOME_NOTES.md) =====
+   Primary L  .split                         60px (≥768) / 56px (<768)
+   Primary M  .bl-btn, .ind-btn              48px, у картках
+   Secondary  .pf-more, .bl-ghost, .srv-case 40px, #e4e4e4 + квадрат #d6d6d6
+   Ховер будь-якої кнопки — червоний (primary: заливка #e22121; secondary: #e22121 + квадрат #c01b1b).
+   Текст у кнопці ніколи не переноситься. */
+.split .l,.pf-more,.pf-more>span{white-space:nowrap!important;min-width:0}
+.split .l{overflow:hidden}
+@media (max-width:1279px){
+  /* «Детальніше / Про нас» → «Про нас»: на планшеті й мобайлі лишається тільки напрямок */
+  .split .lead,.split .sl{display:none}
+  .split .crumb{color:inherit!important}
+}
 .nav-burger{display:none}
 #v2-services h3.ttl{margin:0}
 
@@ -58,7 +72,10 @@ img{max-width:100%}
   /* хедер: меню ховається в бургер */
   .st-hd header nav{display:none!important}
   .nav-burger{display:flex;align-items:center;justify-content:center;width:50px;height:50px;margin-left:8px;background:#262626;color:#ffffff;border:1px solid #373737;box-sizing:border-box;cursor:pointer;flex:none;transition:background .2s,color .2s}
-  .nav-burger:hover,body.nav-open .nav-burger{background:#ffffff;color:#272727}
+  body.nav-open .nav-burger{background:#ffffff;color:#272727}
+@media (hover:hover) and (pointer:fine){
+.nav-burger:hover{background:#ffffff;color:#272727}
+}
   .nav-burger svg{display:block;width:24px;height:24px}
   body.nav-open .st-hd header nav{display:flex!important;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0!important;padding:8px var(--pad-x) 24px;background:#141414;z-index:30}
   body.nav-open .st-hd header nav .h6-nv{height:auto!important;padding:16px 0;border-bottom:1px solid #303030;font-size:16px!important}
@@ -114,14 +131,16 @@ img{max-width:100%}
   #v2-partners > a.split{margin-left:0!important}
   .pB-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:1px;background:#434343}
   #v2-partners .pB-row .pl-tile{background:#141414!important;width:auto!important}
-  #v2-partners .pB-row .pl-tile:hover{background:#1e1e1e!important}
+  @media (hover:hover) and (pointer:fine){
+#v2-partners .pB-row .pl-tile:hover{background:#1e1e1e!important}
+}
 
   /* форма */
 
   /* форма: менеджер зліва (ширше), поля справа */
   .fd > div:first-child{grid-column:1 / span 5!important}
   .fd > div:nth-child(2){grid-column:6 / -1!important}
-  .fd .split .l{white-space:normal!important;padding:12px 16px!important;line-height:120%}
+  .fd .split .l{padding:0 16px!important}
   .fd > div:first-child > div:nth-child(2){flex-wrap:wrap;row-gap:12px}
 
   /* футер */
@@ -148,7 +167,7 @@ img{max-width:100%}
 @media (max-width:1023px){
   /* шапки секцій «мітка | заголовок | кнопка» → у стовпчик */
   .wrap:not(.sa-g) > div:has(> div > .ey),
-  #v2-faq .wrap,#v2-seo .wrap,#v2-about .wrap:first-child{flex-wrap:wrap!important;row-gap:24px!important}
+  #v2-faq .wrap,#v2-seo .wrap,#v2-about .wrap:first-child{flex-wrap:wrap!important;row-gap:16px!important}
   .wrap:not(.sa-g) > div:has(> div > .ey) > div:first-child,
   #v2-faq .wrap > div:first-child,#v2-seo .wrap > div:first-child,#v2-about .wrap:first-child > div:first-child{width:100%!important;flex:0 0 100%!important}
   #v2-faq .wrap > div:nth-child(2),#v2-seo .wrap > div:nth-child(2){flex:1 1 100%!important;max-width:100%!important}
@@ -179,15 +198,18 @@ img{max-width:100%}
   /* смуга Clutch в один ряд */
   #v2-testimonials .wrap > div:nth-child(2){padding:20px 24px!important;gap:16px!important}
   #v2-testimonials .wrap > div:nth-child(2) > div:first-child{gap:16px!important}
-  #v2-testimonials .wrap > div:nth-child(2) > a.split{width:240px!important;height:auto!important;min-height:56px}
-  #v2-testimonials .wrap > div:nth-child(2) > a.split .l{width:auto!important;white-space:normal!important;flex-wrap:wrap;row-gap:0!important;padding:8px 16px!important}
+  #v2-testimonials .wrap > div:nth-child(2) > a.split{width:auto!important;height:60px!important}
+  #v2-testimonials .wrap > div:nth-child(2) > a.split .l{width:auto!important;padding:0 20px!important}
 }
 
 /* галузі — стрічка карток лише на вузьких екранах (на великих планшетах як на десктопі) */
 @media (max-width:899px){
   .ind-track{height:auto!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--pad-x));padding:0 var(--pad-x);scroll-padding:0 var(--pad-x);scrollbar-width:none}
   .ind-track::-webkit-scrollbar{display:none}
-  .ind-track .ind-card,.ind-track .ind-card.on,.ind-track .ind-card:hover,.ind-track:hover .ind-card.on:not(:hover){flex:0 0 46%!important;height:440px;scroll-snap-align:start}
+  .ind-track .ind-card,.ind-track .ind-card.on{flex:0 0 46%!important;height:440px;scroll-snap-align:start}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover,.ind-track:hover .ind-card.on:not(:hover){flex:0 0 46%!important;height:440px;scroll-snap-align:start}
+}
   .ind-card .ind-body{opacity:1!important;min-width:0!important}
   .ind-card .ind-v,.ind-card .ind-no{display:none!important}
   .ind-card::before{opacity:0!important}
@@ -198,8 +220,8 @@ img{max-width:100%}
 @media (max-width:767px){
   section h2,.pf-h2{font-size:var(--h2-size)!important}
   .wrap:not(.sa-g) > div:has(> div > .ey) > h2{flex:1 1 100%!important}
-  .split{width:100%!important;height:auto!important;min-height:56px}
-  .split .l{white-space:normal!important;flex-wrap:wrap;row-gap:0!important;padding:16px 20px!important}
+  .split{width:100%!important;height:56px!important}
+  .split .l{padding:0 20px!important}
   .split .t{width:56px!important}
 
   /* хедер + перший екран */
@@ -234,7 +256,10 @@ img{max-width:100%}
   .pf-imgs img{height:160px!important}
 
   /* галузі */
-  .ind-track .ind-card,.ind-track .ind-card.on,.ind-track .ind-card:hover,.ind-track:hover .ind-card.on:not(:hover){flex:0 0 86%!important;height:400px}
+  .ind-track .ind-card,.ind-track .ind-card.on{flex:0 0 86%!important;height:400px}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover,.ind-track:hover .ind-card.on:not(:hover){flex:0 0 86%!important;height:400px}
+}
   .ind-card .ind-body{padding:20px}
   .ind-card .ind-s{font-size:20px!important;width:auto!important}
 
@@ -295,4 +320,20 @@ img{max-width:100%}
   .fl6 > div:nth-child(2) ul{padding:0 16px!important}
   .ft-bot{flex-wrap:wrap;row-gap:16px;padding:24px var(--pad-x)!important}
   .ft-bot > div{flex-wrap:wrap;row-gap:12px}
+}
+
+/* дуже вузькі телефони (≤359): кнопка компактніша, щоб текст лишався в один рядок */
+@media (max-width:359px){
+  .split .l{padding:0 16px!important}
+  .split .l,.split .l *{font-size:14px!important}
+  .split .t{width:48px!important}
+}
+
+/* адаптив: заголовок «Створюємо цифрові продукти, які…» без примусового переносу */
+@media (max-width:1279px){.pf-h2 br{display:none}}
+
+/* адаптив: мітка секції ближче до заголовка — 16px скрізь */
+@media (max-width:1023px){
+  div:has(> .ey){row-gap:16px!important}
+  #v2-partners > div:first-child{row-gap:16px!important}
 }

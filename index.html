@@ -11,7 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
 body{margin:0;background:#f1f1f1}
-a{color:#272727}a:hover{color:#272727}
+a{color:#272727}@media (hover:hover) and (pointer:fine){
+a:hover{color:#272727}
+}
 a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #272727;outline-offset:2px;box-shadow:0 0 0 2px #ffffff}
 .wrap{padding-left:var(--pad-x);padding-right:var(--pad-x);box-sizing:border-box}
 .ey{display:inline-flex;align-items:center;gap:8px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-size:14px;line-height:120%;text-transform:uppercase}
@@ -78,19 +80,36 @@ details[open] .ttl{color:#272727}
  mask:linear-gradient(#000000 0 0) top left/6px 6px no-repeat,linear-gradient(#000000 0 0) top right/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom left/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom right/6px 6px no-repeat}
 .pf-open::after{display:none}
 .pf-open b{font-weight:400;display:none}
-.pf-row.wide .pf-open,.pf-row:hover .pf-open{padding:0 12px}
-.pf-row.wide .pf-open b,.pf-row:hover .pf-open b{display:inline}
+.pf-row.wide .pf-open{padding:0 12px}
+@media (hover:hover) and (pointer:fine){
+.pf-row:hover .pf-open{padding:0 12px}
+}
+.pf-row.wide .pf-open b{display:inline}
+@media (hover:hover) and (pointer:fine){
+.pf-row:hover .pf-open b{display:inline}
+}
 .pf-imgs{position:absolute;right:0;top:13px;display:flex;gap:8px}
 .pf-imgs img{height:133px;width:auto;display:block}
-.pf-row.on,.pf-row:hover{background:#ffffff;color:#272727}
-.pf-row.on .pf-tag,.pf-row:hover .pf-tag{background:#000000;color:#ffffff;box-shadow:none}
+.pf-row.on{background:#ffffff;color:#272727}
+@media (hover:hover) and (pointer:fine){
+.pf-row:hover{background:#ffffff;color:#272727}
+}
+.pf-row.on .pf-tag{background:#000000;color:#ffffff;box-shadow:none}
+@media (hover:hover) and (pointer:fine){
+.pf-row:hover .pf-tag{background:#000000;color:#ffffff;box-shadow:none}
+}
 .ft-a{color:#ffffff;text-decoration:none;font-size:16px;line-height:120%}
+@media (hover:hover) and (pointer:fine){
 .ft-a:hover{color:#ffffff;text-decoration:underline}
+}
 /* Галузі: слайдер-акордеон */
 .ind-track{display:flex;gap:8px;height:480px}
 .ind-card{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:#ffffff;text-decoration:none;background:#1b1b1b;transition:flex-basis .5s cubic-bezier(.4,0,.2,1)}
-.ind-card.on,.ind-track .ind-card:hover{flex:0 0 560px}
+.ind-card.on{flex:0 0 560px}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover{flex:0 0 560px}
 .ind-track:hover .ind-card.on:not(:hover){flex:1 1 0}
+}
 .ind-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#e22121;z-index:2;opacity:0;transition:opacity .2s}
 .ind-bg{position:absolute;inset:0;background:#3a3a3a}
 .ind-bg::after{content:"";position:absolute;inset:0;background:#000000bf;transition:background .3s}
@@ -106,24 +125,44 @@ details[open] .ttl{color:#272727}
 .ind-bar{display:block;height:2px;background:#434343}
 .ind-bar i{display:block;width:0;height:2px;background:#ffffff}
 .ind-card.on .ind-bar i{animation:indfill 6s linear forwards}
+@media (hover:hover) and (pointer:fine){
 .ind-track:hover .ind-bar i{animation-play-state:paused}
+}
 @keyframes indfill{from{width:0}to{width:100%}}
 .ind-ic{position:absolute;right:16px;bottom:16px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;transition:opacity .2s}
 .ind-ic svg.c{position:absolute;inset:0}
-.ind-card.on::before,.ind-track .ind-card:hover::before{opacity:1}
-.ind-card.on .ind-bg::after,.ind-track .ind-card:hover .ind-bg::after{background:linear-gradient(#00000033,#00000000 35%,#000000d9 75%)}
-.ind-card.on .ind-body,.ind-track .ind-card:hover .ind-body{opacity:1;transition-delay:.2s}
-.ind-card.on .ind-ic,.ind-card.on .ind-v,.ind-track .ind-card:hover .ind-ic,.ind-track .ind-card:hover .ind-v{opacity:0}
+.ind-card.on::before{opacity:1}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover::before{opacity:1}
+}
+.ind-card.on .ind-bg::after{background:linear-gradient(#00000033,#00000000 35%,#000000d9 75%)}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover .ind-bg::after{background:linear-gradient(#00000033,#00000000 35%,#000000d9 75%)}
+}
+.ind-card.on .ind-body{opacity:1;transition-delay:.2s}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover .ind-body{opacity:1;transition-delay:.2s}
+}
+.ind-card.on .ind-ic,.ind-card.on .ind-v{opacity:0}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover .ind-ic,.ind-track .ind-card:hover .ind-v{opacity:0}
 .ind-track:hover .ind-card.on:not(:hover)::before{opacity:0}
 .ind-track:hover .ind-card.on:not(:hover) .ind-bg::after{background:#000000bf}
 .ind-track:hover .ind-card.on:not(:hover) .ind-body{opacity:0;transition-delay:0s}
 .ind-track:hover .ind-card.on:not(:hover) .ind-ic,.ind-track:hover .ind-card.on:not(:hover) .ind-no,.ind-track:hover .ind-card.on:not(:hover) .ind-v{opacity:1}
+}
 .ind-nav{width:52px;height:52px;border:0;background:#e6e6e6;color:#272727;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s}
+@media (hover:hover) and (pointer:fine){
 .ind-nav:hover{background:#dadada}
+}
 .ind-nav+.ind-nav{background:#e22121;color:#ffffff}
+@media (hover:hover) and (pointer:fine){
 .ind-nav+.ind-nav:hover{background:#c01b1b}
+}
 .rb-tab{transition:width .2s,background .2s}
+@media (hover:hover) and (pointer:fine){
 .rb-tab:hover{width:56px;background:#c01b1b}
+}
 /* Форма заявки */
 .fl{display:flex;flex-direction:column;gap:12px}
 .fl-l{font-size:12px;line-height:120%;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#272727}
@@ -131,12 +170,16 @@ details[open] .ttl{color:#272727}
 .fl textarea{resize:vertical;min-height:160px}
 .fl input:focus,.fl select:focus,.fl textarea:focus{outline:none;border-bottom-color:#e22121;background:#ebebeb}
 .fl-go{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px 0 24px;margin-top:8px;background:#e22121;color:#ffffff;text-decoration:none;font-size:16px;font-weight:500;transition:background .2s}
+@media (hover:hover) and (pointer:fine){
 .fl-go:hover{background:#c01b1b;color:#ffffff}
+}
 .fl input::placeholder,.fl textarea::placeholder{color:#8a8a90}
 .fl-send{display:flex;align-items:stretch;height:48px;background:#f1f1f1;color:#272727;text-decoration:none}
 .fl-send>span{flex:1;display:flex;align-items:center;gap:8px;padding:0 16px;font-size:14px}
 .fl-send i{width:48px;flex:none;background:#272727;color:#ffffff;display:flex;align-items:center;justify-content:center;transition:background .2s}
+@media (hover:hover) and (pointer:fine){
 .fl-send:hover i{background:#e22121}
+}
 .h6-seg{stroke-dasharray:1;stroke-dashoffset:1;animation:h6seg 6s cubic-bezier(.7,0,.2,1) infinite}
 @keyframes h6seg{0%{stroke-dashoffset:1;opacity:1}14%{stroke-dashoffset:0}80%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:0;opacity:0}}
 .h6-segd{opacity:0;animation:h6segd 6s ease infinite}
@@ -145,7 +188,9 @@ details[open] .ttl{color:#272727}
 .h6-ghost{display:inline-flex;align-items:stretch;height:52px;text-decoration:none;align-self:flex-start}
 .h6-ghost span{display:flex;align-items:center;padding:0 24px;background:#262626;color:#ffffff;font-size:16px;transition:background .2s}
 .h6-ghost i{width:52px;background:#e22121;color:#ffffff;display:flex;align-items:center;justify-content:center}
+@media (hover:hover) and (pointer:fine){
 .h6-ghost:hover span{background:#373737}
+}
 /* Мітки й теги: Helvetica Neue капсом з трекінгом замість Geist Mono */
 .ey,.mono,.h6-mono,.pf-tag,.ind-no{letter-spacing:.07em}
 .ey{font-size:12px}
@@ -153,8 +198,10 @@ details[open] .ttl{color:#272727}
 .sv-row{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid #e6e6e9;font-size:16px;line-height:120%;color:#272727;text-decoration:none;transition:color .2s}
 .sv-row::before{content:"";width:6px;height:6px;background:#e22121;flex:none}
 .sv-row i{margin-left:auto;color:#b4b4ba;display:flex;transition:color .2s,transform .2s}
+@media (hover:hover) and (pointer:fine){
 .sv-row:hover{color:#e22121}
 .sv-row:hover i{color:#e22121;transform:translateX(4px)}
+}
 /* Шапка портфоліо — як у всіх секціях */
 .pf{padding-top:120px}
 .pf-head{height:auto!important;display:flex;align-items:flex-start;gap:20px;padding:0 var(--pad-x) 60px!important}
@@ -170,22 +217,34 @@ details[open] .ttl{color:#272727}
 .pf-open i{font-style:normal;display:inline-flex;align-items:center}
 .pf-open b{display:none!important;font-size:14px!important}
 .pf-open .pf-ar{display:none}
+@media (hover:hover) and (pointer:fine){
 .pf-row:hover .pf-open{padding:0 16px!important}
 .pf-row:hover .pf-open .pf-pl{display:none}
 .pf-row:hover .pf-open b{display:inline!important}
 .pf-row:hover .pf-open .pf-ar{display:none}
+}
 .ind-d{font-size:16px;line-height:120%;color:#d0d0d0;max-width:440px}
 /* Закриті картки галузей — варіант 1: номер зверху, назва знизу, по центру */
 .ind-no{left:50%!important;top:28px!important;transform:translateX(-50%);font-size:12px!important;line-height:120%;color:#8a8a8a!important}
 .ind-v{left:50%!important;bottom:28px!important;transform:translateX(-50%) rotate(180deg)!important;font-size:14px!important;line-height:120%!important;letter-spacing:.06em!important}
 .ind-ic{display:none!important}
-.ind-btn{margin-top:4px;align-self:flex-start;display:inline-flex;align-items:stretch;height:40px}
-.ind-btn>span{display:flex;align-items:center;padding:0 16px;background:#ffffff;color:#272727;font-size:14px;white-space:nowrap}
-.ind-btn i{width:40px;background:#e22121;color:#ffffff;display:flex;align-items:center;justify-content:center}
-.ind-card.on .ind-bg::after,.ind-track .ind-card:hover .ind-bg::after{background:linear-gradient(#000000b3,#00000026 45%,#000000b3)!important}
+.ind-btn{position:relative;overflow:hidden;isolation:isolate;margin-top:4px;align-self:flex-start;justify-self:start;width:max-content;max-width:100%;display:inline-flex;align-items:stretch;min-height:48px;background:#ffffff}
+.ind-btn::before{content:"";position:absolute;inset:0;background:#e22121;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:0}
+@media (hover:hover) and (pointer:fine){
+.ind-btn:hover::before{transform:scaleX(1)}
+.ind-btn:hover>span{color:#ffffff}
+}
+.ind-btn>span{position:relative;z-index:1;display:flex;align-items:center;padding:0 20px;color:#272727;font-size:16px;line-height:120%;white-space:nowrap;transition:color .25s}
+.ind-btn i{position:relative;z-index:1;width:48px;background:#e22121;color:#ffffff;display:flex;align-items:center;justify-content:center}
+.ind-card.on .ind-bg::after{background:linear-gradient(#000000b3,#00000026 45%,#000000b3)!important}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover .ind-bg::after{background:linear-gradient(#000000b3,#00000026 45%,#000000b3)!important}
+}
 .ind-s{font-size:24px;line-height:120%;font-weight:500;text-transform:uppercase;color:#ffffff;max-width:460px}
 .pr-row{all:unset;box-sizing:border-box;width:100%;height:88px;display:flex;align-items:center;gap:24px;padding:0 28px;background:#1e1e1e;border-top:1px solid #313131;color:#ffffff;cursor:pointer;transition:background .2s}
+@media (hover:hover) and (pointer:fine){
 .pr-row:hover{background:#262626}
+}
 .pr-row.on{background:#2a2a2a;box-shadow:inset 3px 0 0 #e22121}
 .pr-no{width:56px;font-size:32px;line-height:120%;font-weight:500;letter-spacing:-1px;color:#4f4f4f}
 .pr-row.on .pr-no{color:#e22121}
@@ -198,7 +257,9 @@ details[open] .ttl{color:#272727}
 .pr-o{display:flex;align-items:center;gap:12px;font-size:16px;line-height:120%}
 .pr-o i{width:6px;height:6px;background:#e22121;flex:none}
 .tc-tab{all:unset;box-sizing:border-box;cursor:pointer;height:36px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #cdcdcd;font-size:12px;line-height:120%;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:#272727;transition:background .15s,color .15s}
+@media (hover:hover) and (pointer:fine){
 .tc-tab:hover{border-color:#272727}
+}
 .tc-tab.on{background:#141414;border-color:#141414;color:#ffffff}
 .tc-track{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,52px);grid-auto-columns:240px;gap:8px;overflow-x:auto;padding:0 var(--pad-x);scroll-padding:0 var(--pad-x);scroll-behavior:smooth;scrollbar-width:none}
 .tc-track::-webkit-scrollbar{display:none}
@@ -206,7 +267,9 @@ details[open] .ttl{color:#272727}
 
 .tc-go{width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;opacity:.5}
 .tc-ar{all:unset;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #cdcdcd;color:#272727}
+@media (hover:hover) and (pointer:fine){
 .tc-ar:hover{border-color:#272727}
+}
 @keyframes tcIn{from{opacity:0}to{opacity:1}}
 .tcur{width:3px;height:30px;margin-left:4px;background:#e22121;animation:tcBlink .9s steps(1) infinite}
 @keyframes tcBlink{50%{opacity:0}}
@@ -238,13 +301,21 @@ details[open] .ttl{color:#272727}
 .conn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;height:40px}
 .conn i{justify-self:center;width:1px;background:linear-gradient(#e22121,#e2212100)}
 .tk-tabs .tc-tab{height:44px;padding:0 8px 0 12px;gap:12px;border:1px solid #c9c9c9;font-size:14px;line-height:120%;font-weight:400;letter-spacing:0;text-transform:none;color:#272727;background:transparent}
+@media (hover:hover) and (pointer:fine){
 .tk-tabs .tc-tab:hover{border-color:#272727}
+}
 .tk-tabs .tc-tab .tk-n{min-width:28px;height:32px;display:flex;align-items:center;justify-content:center;background:#e4e4e4;color:#272727;opacity:1;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-size:12px;letter-spacing:.01em}
 .tk-tabs .tc-tab.on{background:#272727;border-color:#272727;color:#ffffff}
 .tk-tabs .tc-tab.on .tk-n{background:#ffffff;color:#272727}
-.ind-card.on .ind-no,.ind-track .ind-card:hover .ind-no{left:auto!important;right:28px;transform:none;z-index:3;color:#ffffff!important}
-.ind-card.on .ind-lb,.ind-track .ind-card:hover .ind-lb{color:#ffffff}
+.ind-card.on .ind-no{left:auto!important;right:28px;transform:none;z-index:3;color:#ffffff!important}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover .ind-no{left:auto!important;right:28px;transform:none;z-index:3;color:#ffffff!important}
+}
+.ind-card.on .ind-lb{color:#ffffff}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover .ind-lb{color:#ffffff}
 .ind-track:hover .ind-card.on:not(:hover) .ind-no{left:50%!important;right:auto;transform:translateX(-50%);color:#8a8a8a!important}
+}
 .split.dark .crumb{color:#8a8a8a}
 details[name="svc"][open]{background:#ffffff!important;color:#272727}
 details[name="svc"][open] .ttl{color:#141414!important}
@@ -253,7 +324,9 @@ details[name="svc"][open] summary{color:#57575f}
 .sx-open{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;padding:0 40px 32px}
 .sx-ph2{grid-column:span 4;min-height:220px;background:#bababa}
 .sx-open .sx-tag{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 16px;background:#f1f1f1;color:#272727;text-decoration:none;font-size:14px;transition:background .2s,color .2s}
+@media (hover:hover) and (pointer:fine){
 .sx-open .sx-tag:hover{background:#141414;color:#ffffff}
+}
 .sx-card{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;padding:20px;background:#ffffff;border:1px solid #e6e6e9;text-decoration:none;color:#272727;transition:background .2s}
 .sx-card.on{background:#e4e4e6;border-color:#e4e4e6}
 .sx-mk{width:10px;height:10px;background:#e22121}
@@ -274,8 +347,10 @@ details[open]>summary .num{color:#e22121}
 .split .l{background:transparent!important;position:relative;z-index:1;transition:color .35s}
 .split .t{position:relative;z-index:1}
 .split::before{content:"";position:absolute;top:0;right:0;bottom:0;width:0;background:#e22121;z-index:0;transition:width .45s cubic-bezier(.7,0,.2,1)}
+@media (hover:hover) and (pointer:fine){
 .split:hover::before{width:100%}
 .split:hover .l,.split:hover .l .crumb{color:#ffffff!important}
+}
 /* шрифт тексту: Onest; заголовки й підписи — Helvetica Neue */
 body *{font-family:Onest,"Helvetica Neue",Helvetica,Arial,sans-serif}
 h1,h1 *,h2,h2 *,h3,h3 *,.up,.up *,.ey,.mono,.h6-mono,.lb,.num,.tnum,.ttl,.sa-t,.sa-no,.ind-s,.ind-v,.ind-no,.ind-lb,.ap-pr b,.pf-more,.th-no,
@@ -284,13 +359,19 @@ h1,h1 *,h2,h2 *,h3,h3 *,.up,.up *,.ey,.mono,.h6-mono,.lb,.num,.tnum,.ttl,.sa-t,.
 /* AI-блок: біжучі стрічки */
 .aiw{background:#141414;color:#ffffff;position:relative;overflow:hidden}
 .ai2{height:88px;min-width:180px;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;justify-content:center;background:#1e1e1e;border:1px solid #262626;transition:background .3s,border-color .3s;flex:none}
+@media (hover:hover) and (pointer:fine){
 .ai2:hover{background:#272727;border-color:#e22121}
+}
 .ai2.tx span{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:20px;font-weight:500;letter-spacing:-.3px;color:#b9b9b9}
+@media (hover:hover) and (pointer:fine){
 .ai2.tx:hover span{color:#ffffff}
+}
 .mq{display:flex;flex-direction:column;gap:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000000 12%,#000000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000000 12%,#000000 88%,transparent);overflow:hidden}
 .mq-r{display:flex;gap:8px;width:max-content;animation:mq 40s linear infinite}
 .mq-r.rev{animation-direction:reverse;animation-duration:46s}
+@media (hover:hover) and (pointer:fine){
 .mq:hover .mq-r{animation-play-state:paused}
+}
 @keyframes mq{to{transform:translateX(-50%)}}
 .ai-big{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:120px;line-height:120%;font-weight:500;letter-spacing:-4px}
 .ai-big sup{font-size:32px;color:#e22121;vertical-align:top;line-height:120%}
@@ -300,8 +381,10 @@ h1,h1 *,h2,h2 *,h3,h3 *,.up,.up *,.ey,.mono,.h6-mono,.lb,.num,.tnum,.ttl,.sa-t,.
 .sx-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px;border-top:1px solid #e6e6e9;color:#272727;text-decoration:none;font-size:16px;transition:color .2s}
 .sx-list li:nth-last-child(-n+2) a{border-bottom:1px solid #e6e6e9}
 .sx-list a svg{flex:none;color:#c4c4c8;transition:color .2s,transform .2s}
+@media (hover:hover) and (pointer:fine){
 .sx-list a:hover{color:#e22121}
 .sx-list a:hover svg{color:#e22121;transform:translateX(3px)}
+}
 
 /* AI-стрічка компактна */
 .ai-row{display:flex;align-items:center;gap:24px;background:#141414;color:#ffffff;padding:20px 24px}
@@ -325,33 +408,48 @@ h1,h1 *,h2,h2 *,h3,h3 *,.up,.up *,.ey,.mono,.h6-mono,.lb,.num,.tnum,.ttl,.sa-t,.
 /* Галузі: рядок «номер · маркер · назва» у суцільній панелі відкритої картки */
 .ind-lb{gap:8px!important;font-size:12px!important;line-height:120%!important;letter-spacing:.07em!important}
 .ind-lbn{margin-right:4px;font-size:12px;letter-spacing:.07em;color:#a1a1a1}
-.ind-card.on .ind-no,.ind-track .ind-card:hover .ind-no{opacity:0}
+.ind-card.on .ind-no{opacity:0}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover .ind-no{opacity:0}
 .ind-track:hover .ind-card.on:not(:hover) .ind-no{opacity:1}
+}
 /* Другорядна кнопка — варіант 8: сіра плашка */
 .pf-more{height:40px;padding:0 16px 0 16px;gap:12px!important;background:#e4e4e4;color:#141414!important;font-size:12px;letter-spacing:.04em;transition:background .25s,color .25s}
 .pf-more i{width:auto!important;height:auto!important;background:none!important;color:inherit!important}
+@media (hover:hover) and (pointer:fine){
 .pf-more:hover{background:#e22121;color:#ffffff!important}
+}
 #v2-cases .pf-more{background:#272727;color:#ffffff!important}
+@media (hover:hover) and (pointer:fine){
 #v2-cases .pf-more:hover{background:#e22121}
+}
 
 /* Другорядна кнопка: стрілка в окремому квадраті */
 .pf-more{padding:0 0 0 16px!important;gap:16px!important;align-items:center!important}
 .pf-more>span{display:flex;align-items:center}
 .pf-more i{width:40px!important;height:40px!important;flex:none;display:inline-flex!important;align-items:center;justify-content:center;background:#d6d6d6!important;color:#141414!important;transition:background .25s,color .25s}
+@media (hover:hover) and (pointer:fine){
 .pf-more:hover i{background:#c01b1b!important;color:#ffffff!important}
+}
 #v2-cases .pf-more i{background:#333333!important;color:#ffffff!important}
+@media (hover:hover) and (pointer:fine){
 #v2-cases .pf-more:hover i{background:#c01b1b!important}
+}
 
 /* Про нас: картки статистики біліють при наведенні */
 .ab-hv [style*="min-height:240px"]{transition:background .25s}
+@media (hover:hover) and (pointer:fine){
 .ab-hv [style*="min-height:240px"]:hover{background:#ffffff}
+}
 
 
 
 /* Технології: вкладки — сегменти, лічильник угорі (варіант 2) */
 .tk-tabs{display:inline-flex!important;background:#e4e4e4;padding:4px;gap:4px!important;flex-wrap:nowrap!important}
 .tk-tabs .tc-tab{height:44px!important;padding:0 20px!important;gap:4px!important;border:0!important;background:transparent!important;color:#57575f!important;font-size:14px!important;align-items:center!important;transition:background .2s,color .2s}
+@media (hover:hover) and (pointer:fine){
 .tk-tabs .tc-tab:hover{color:#141414!important}
+}
 .tk-tabs .tc-tab .tk-n{min-width:0!important;height:auto!important;background:none!important;align-self:flex-start;margin-top:12px;font-size:12px!important;line-height:120%;color:#8e8e93!important}
 .tk-tabs .tc-tab.on{background:#ffffff!important;color:#141414!important}
 .tk-tabs .tc-tab.on .tk-n{color:#e22121!important;background:none!important}
@@ -363,14 +461,18 @@ details[open] .plus path,.pr-row.on .plus path,.seo-more[open]>summary .plus pat
 
 /* Квіз-калькулятор */
 .qz-opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:60px;padding:16px 20px;background:#ffffff;font-size:16px;line-height:120%;color:#272727;transition:box-shadow .2s,background .2s}
+@media (hover:hover) and (pointer:fine){
 .qz-opt:hover{background:#fafafa;box-shadow:inset 0 0 0 1px #d3d3d3}
+}
 .qz-opt .qz-box{width:20px;height:20px;flex:none;box-sizing:border-box;border:1.5px solid #c4c4c8;display:flex;align-items:center;justify-content:center;color:transparent;transition:background .2s,border-color .2s}
 .qz-opt.on{box-shadow:inset 3px 0 0 #e22121}
 .qz-opt.on .qz-box{background:#e22121;border-color:#e22121;color:#ffffff}
 .qz-in{height:52px;box-sizing:border-box;padding:0 16px;background:#ffffff;border:0;border-bottom:2px solid #ffffff;display:flex;align-items:center;font-size:16px;color:#8e8e93}
 .qz-lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#57575f}
 .qz-back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 12px;background:#e4e4e4;color:#272727;font-size:16px;transition:background .2s}
+@media (hover:hover) and (pointer:fine){
 .qz-back:hover{background:#d6d6d6}
+}
 .qz-back.off{opacity:.35;pointer-events:none}
 .qz-next.off{opacity:.35;pointer-events:none}
 .qz-sum li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #313131;font-size:14px;line-height:120%;color:#b9b9b9}
@@ -417,7 +519,9 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
 body{margin:0;background:#f1f1f1}
-a{color:#272727}a:hover{color:#272727}
+a{color:#272727}@media (hover:hover) and (pointer:fine){
+a:hover{color:#272727}
+}
 a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #272727;outline-offset:2px;box-shadow:0 0 0 2px #ffffff}
 .wrap{padding-left:var(--pad-x);padding-right:var(--pad-x);box-sizing:border-box}
 .ey{display:inline-flex;align-items:center;gap:8px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-size:14px;line-height:120%;text-transform:uppercase}
@@ -484,19 +588,36 @@ details[open] .ttl{color:#272727}
  mask:linear-gradient(#000000 0 0) top left/6px 6px no-repeat,linear-gradient(#000000 0 0) top right/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom left/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom right/6px 6px no-repeat}
 .pf-open::after{display:none}
 .pf-open b{font-weight:400;display:none}
-.pf-row.wide .pf-open,.pf-row:hover .pf-open{padding:0 12px}
-.pf-row.wide .pf-open b,.pf-row:hover .pf-open b{display:inline}
+.pf-row.wide .pf-open{padding:0 12px}
+@media (hover:hover) and (pointer:fine){
+.pf-row:hover .pf-open{padding:0 12px}
+}
+.pf-row.wide .pf-open b{display:inline}
+@media (hover:hover) and (pointer:fine){
+.pf-row:hover .pf-open b{display:inline}
+}
 .pf-imgs{position:absolute;right:0;top:13px;display:flex;gap:8px}
 .pf-imgs img{height:133px;width:auto;display:block}
-.pf-row.on,.pf-row:hover{background:#ffffff;color:#272727}
-.pf-row.on .pf-tag,.pf-row:hover .pf-tag{background:#ebebeb;color:#272727;box-shadow:none}
+.pf-row.on{background:#ffffff;color:#272727}
+@media (hover:hover) and (pointer:fine){
+.pf-row:hover{background:#ffffff;color:#272727}
+}
+.pf-row.on .pf-tag{background:#ebebeb;color:#272727;box-shadow:none}
+@media (hover:hover) and (pointer:fine){
+.pf-row:hover .pf-tag{background:#ebebeb;color:#272727;box-shadow:none}
+}
 .ft-a{color:#ffffff;text-decoration:none;font-size:16px;line-height:120%}
+@media (hover:hover) and (pointer:fine){
 .ft-a:hover{color:#ffffff;text-decoration:underline}
+}
 /* Галузі: слайдер-акордеон */
 .ind-track{display:flex;gap:12px;height:480px}
 .ind-card{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:#ffffff;text-decoration:none;background:#1b1b1b;transition:flex-basis .5s cubic-bezier(.4,0,.2,1)}
-.ind-card.on,.ind-track .ind-card:hover{flex:0 0 560px}
+.ind-card.on{flex:0 0 560px}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover{flex:0 0 560px}
 .ind-track:hover .ind-card.on:not(:hover){flex:1 1 0}
+}
 .ind-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#e22121;z-index:2;opacity:0;transition:opacity .2s}
 .ind-bg{position:absolute;inset:0;background:#3a3a3a}
 .ind-bg::after{content:"";position:absolute;inset:0;background:#000000bf;transition:background .3s}
@@ -512,24 +633,44 @@ details[open] .ttl{color:#272727}
 .ind-bar{display:block;height:2px;background:#434343}
 .ind-bar i{display:block;width:0;height:2px;background:#ffffff}
 .ind-card.on .ind-bar i{animation:indfill 6s linear forwards}
+@media (hover:hover) and (pointer:fine){
 .ind-track:hover .ind-bar i{animation-play-state:paused}
+}
 @keyframes indfill{from{width:0}to{width:100%}}
 .ind-ic{position:absolute;right:16px;bottom:16px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;transition:opacity .2s}
 .ind-ic svg.c{position:absolute;inset:0}
-.ind-card.on::before,.ind-track .ind-card:hover::before{opacity:1}
-.ind-card.on .ind-bg::after,.ind-track .ind-card:hover .ind-bg::after{background:linear-gradient(#00000033,#00000000 35%,#000000d9 75%)}
-.ind-card.on .ind-body,.ind-track .ind-card:hover .ind-body{opacity:1;transition-delay:.2s}
-.ind-card.on .ind-ic,.ind-card.on .ind-no,.ind-card.on .ind-v,.ind-track .ind-card:hover .ind-ic,.ind-track .ind-card:hover .ind-no,.ind-track .ind-card:hover .ind-v{opacity:0}
+.ind-card.on::before{opacity:1}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover::before{opacity:1}
+}
+.ind-card.on .ind-bg::after{background:linear-gradient(#00000033,#00000000 35%,#000000d9 75%)}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover .ind-bg::after{background:linear-gradient(#00000033,#00000000 35%,#000000d9 75%)}
+}
+.ind-card.on .ind-body{opacity:1;transition-delay:.2s}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover .ind-body{opacity:1;transition-delay:.2s}
+}
+.ind-card.on .ind-ic,.ind-card.on .ind-no,.ind-card.on .ind-v{opacity:0}
+@media (hover:hover) and (pointer:fine){
+.ind-track .ind-card:hover .ind-ic,.ind-track .ind-card:hover .ind-no,.ind-track .ind-card:hover .ind-v{opacity:0}
 .ind-track:hover .ind-card.on:not(:hover)::before{opacity:0}
 .ind-track:hover .ind-card.on:not(:hover) .ind-bg::after{background:#000000bf}
 .ind-track:hover .ind-card.on:not(:hover) .ind-body{opacity:0;transition-delay:0s}
 .ind-track:hover .ind-card.on:not(:hover) .ind-ic,.ind-track:hover .ind-card.on:not(:hover) .ind-no,.ind-track:hover .ind-card.on:not(:hover) .ind-v{opacity:1}
+}
 .ind-nav{width:52px;height:52px;border:0;background:#e6e6e6;color:#272727;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s}
+@media (hover:hover) and (pointer:fine){
 .ind-nav:hover{background:#dadada}
+}
 .ind-nav+.ind-nav{background:#e22121;color:#ffffff}
+@media (hover:hover) and (pointer:fine){
 .ind-nav+.ind-nav:hover{background:#c01b1b}
+}
 .rb-tab{transition:width .2s,background .2s}
+@media (hover:hover) and (pointer:fine){
 .rb-tab:hover{width:56px;background:#c01b1b}
+}
 /* Форма заявки */
 .fl{display:flex;flex-direction:column;gap:12px}
 .fl-l{font-size:12px;line-height:120%;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#272727}
@@ -537,12 +678,16 @@ details[open] .ttl{color:#272727}
 .fl textarea{resize:vertical;min-height:160px}
 .fl input:focus,.fl select:focus,.fl textarea:focus{outline:none;border-bottom-color:#e22121;background:#ebebeb}
 .fl-go{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px 0 24px;margin-top:8px;background:#e22121;color:#ffffff;text-decoration:none;font-size:16px;font-weight:500;transition:background .2s}
+@media (hover:hover) and (pointer:fine){
 .fl-go:hover{background:#c01b1b;color:#ffffff}
+}
 .fl input::placeholder,.fl textarea::placeholder{color:#8a8a90}
 .fl-send{display:flex;align-items:stretch;height:48px;background:#f1f1f1;color:#272727;text-decoration:none}
 .fl-send>span{flex:1;display:flex;align-items:center;gap:8px;padding:0 16px;font-size:14px}
 .fl-send i{width:48px;flex:none;background:#272727;color:#ffffff;display:flex;align-items:center;justify-content:center;transition:background .2s}
+@media (hover:hover) and (pointer:fine){
 .fl-send:hover i{background:#e22121}
+}
 .h6-seg{stroke-dasharray:1;stroke-dashoffset:1;animation:h6seg 6s cubic-bezier(.7,0,.2,1) infinite}
 @keyframes h6seg{0%{stroke-dashoffset:1;opacity:1}14%{stroke-dashoffset:0}80%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:0;opacity:0}}
 .h6-segd{opacity:0;animation:h6segd 6s ease infinite}
@@ -551,16 +696,28 @@ details[open] .ttl{color:#272727}
 .h6-ghost{display:inline-flex;align-items:stretch;height:52px;text-decoration:none;align-self:flex-start}
 .h6-ghost span{display:flex;align-items:center;padding:0 24px;background:#262626;color:#ffffff;font-size:16px;transition:background .2s}
 .h6-ghost i{width:52px;background:#e22121;color:#ffffff;display:flex;align-items:center;justify-content:center}
+@media (hover:hover) and (pointer:fine){
 .h6-ghost:hover span{background:#373737}
+}
 .fa{color:#b9b9b9;text-decoration:none;font-size:16px;line-height:120%;transition:color .2s}
+@media (hover:hover) and (pointer:fine){
 .fa:hover{color:#ffffff;text-decoration:underline;text-decoration-color:#e22121;text-underline-offset:4px}
+}
 .ctabs{display:flex;background:#f1f1f1}
 .ctab{flex:1;height:40px;border:0;background:transparent;font:inherit;font-size:14px;color:#57575f;cursor:pointer;transition:background .2s,color .2s}
+@media (hover:hover) and (pointer:fine){
 .ctab:hover{color:#272727}
+}
 .ctab.on{background:#272727;color:#ffffff}
 .seo-more .seo-l2{display:none}.seo-more[open] .seo-l1{display:none}.seo-more[open] .seo-l2{display:inline}.seo-more[open]>summary .plus{transform:rotate(45deg)}.seo-more>summary{list-style:none;cursor:pointer}.seo-more>summary::-webkit-details-marker{display:none}
-.rv-bar{transition:width .3s}.rv-bar.p1{width:33.33%}.rv-bar.p2{width:66.66%}.rv-bar.p3{width:100%}.rv-nav{width:52px;height:52px;border:0;padding:0;background:#ffffff;color:#272727;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s}.rv-nav:hover{background:#272727;color:#ffffff}.rv-nav.red{background:#e22121;color:#ffffff}.rv-nav.red:hover{background:#c41b1b}
-.lg-mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000000 80px,#000000 calc(100% - 80px),transparent);mask-image:linear-gradient(90deg,transparent,#000000 80px,#000000 calc(100% - 80px),transparent)}.lg-track{display:flex;gap:8px;width:max-content;animation:lgmq 40s linear infinite}.lg-mq:hover .lg-track{animation-play-state:paused}.lg-item{width:200px;height:96px;flex:none;background:#ffffff;display:flex;align-items:center;justify-content:center;font-size:14px;color:#57575f}@keyframes lgmq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 4px))}}@media (prefers-reduced-motion:reduce){.lg-track{animation:none}}
+.rv-bar{transition:width .3s}.rv-bar.p1{width:33.33%}.rv-bar.p2{width:66.66%}.rv-bar.p3{width:100%}.rv-nav{width:52px;height:52px;border:0;padding:0;background:#ffffff;color:#272727;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s}@media (hover:hover) and (pointer:fine){
+.rv-nav:hover{background:#272727;color:#ffffff}
+}.rv-nav.red{background:#e22121;color:#ffffff}@media (hover:hover) and (pointer:fine){
+.rv-nav.red:hover{background:#c41b1b}
+}
+.lg-mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000000 80px,#000000 calc(100% - 80px),transparent);mask-image:linear-gradient(90deg,transparent,#000000 80px,#000000 calc(100% - 80px),transparent)}.lg-track{display:flex;gap:8px;width:max-content;animation:lgmq 40s linear infinite}@media (hover:hover) and (pointer:fine){
+.lg-mq:hover .lg-track{animation-play-state:paused}
+}.lg-item{width:200px;height:96px;flex:none;background:#ffffff;display:flex;align-items:center;justify-content:center;font-size:14px;color:#57575f}@keyframes lgmq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 4px))}}@media (prefers-reduced-motion:reduce){.lg-track{animation:none}}
 /* Мітки й теги: Helvetica Neue капсом з трекінгом замість Geist Mono */
 .ey,.mono,.h6-mono,.pf-tag,.ind-no{letter-spacing:.07em}
 .ey{font-size:12px}
@@ -587,7 +744,9 @@ details[open] .ttl{color:#272727}
 .ap-tl{text-align:center;color:#57575f}
 .ap-tl b{color:#272727;font-weight:500}
 .pl-tile img{filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
+@media (hover:hover) and (pointer:fine){
 .pl-tile:hover img{filter:none;opacity:1}
+}
 .pl-tile{height:72px;display:flex;align-items:center;justify-content:center;border:1px dashed #434343;color:#7e7e7e;text-align:center;padding:0 8px}
 
 .rq{margin:0;font-size:20px;line-height:120%;font-weight:500;letter-spacing:-.2px}
@@ -615,7 +774,9 @@ linear-gradient(var(--c),var(--c)) 100% 100%/var(--s) 1px,linear-gradient(var(--
 .pB-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #313131;border-bottom:1px solid #313131}
 .pB-row .pl-tile{height:140px;border:0!important;border-left:1px solid #313131!important;background:transparent!important;padding:16px}
 .pB-row .pl-tile:first-child{border-left:0!important}
+@media (hover:hover) and (pointer:fine){
 .pB-row .pl-tile:hover{background:#1e1e1e!important}
+}
 .sa{height:800px;box-sizing:border-box;background:#141414;color:#ffffff;position:relative;overflow:hidden}
 .sa-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px}
 .sa-ph{background:#2a2a2a url(img/team.jpg) center 40% / cover no-repeat}
@@ -626,7 +787,9 @@ linear-gradient(var(--c),var(--c)) 100% 100%/var(--s) 1px,linear-gradient(var(--
 .sa-hd{display:grid;grid-template-columns:56px 1fr;align-items:center;height:64px}
 .sa-no{font-size:20px;font-weight:500;color:#4f4f4f;transition:color .3s}
 .sa-t{font-size:20px;line-height:120%;font-weight:500;text-transform:uppercase;color:#7e7e7e;transition:color .3s}
+@media (hover:hover) and (pointer:fine){
 .sa-row:hover .sa-t{color:#d0d0d0}
+}
 .sa-row.on .sa-no{color:#e22121}.sa-row.on .sa-t{color:#ffffff}
 .sa-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
 .sa-d>div{overflow:hidden}
@@ -652,15 +815,19 @@ details[open]>summary .num{color:#e22121}
 .qf input:focus{border-bottom-color:#e22121}
 .ms{display:flex;gap:8px}
 .ms a{flex:1;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;background:#1e1e1e;color:#d0d0d0;text-decoration:none;font-size:14px;transition:background .2s}
+@media (hover:hover) and (pointer:fine){
 .ms a:hover{background:#e22121;color:#ffffff}
+}
 /* hover: заливка */
 .split{position:relative;overflow:hidden;isolation:isolate}
 .split.light{background:#ffffff}.split.dark{background:#272727}.split.muted{background:#eeeeee}
 .split .l{background:transparent!important;position:relative;z-index:1;transition:color .35s}
 .split .t{position:relative;z-index:1}
 .split::before{content:"";position:absolute;top:0;right:0;bottom:0;width:0;background:#e22121;z-index:0;transition:width .45s cubic-bezier(.7,0,.2,1)}
+@media (hover:hover) and (pointer:fine){
 .split:hover::before{width:100%}
 .split:hover .l,.split:hover .l .crumb{color:#ffffff!important}
+}
 /* шрифт тексту: Onest; заголовки й підписи — Helvetica Neue */
 body *{font-family:Onest,"Helvetica Neue",Helvetica,Arial,sans-serif}
 h1,h1 *,h2,h2 *,h3,h3 *,.up,.up *,.ey,.mono,.h6-mono,.lb,.num,.tnum,.ttl,.sa-t,.sa-no,.ind-s,.ind-v,.ind-no,.ind-lb,.ap-pr b,.pf-more,.th-no,
@@ -671,33 +838,47 @@ h1,h1 *,h2,h2 *,h3,h3 *,.up,.up *,.ey,.mono,.h6-mono,.lb,.num,.tnum,.ttl,.sa-t,.
 .ft ul a{font-weight:300}
 .ft .lb{color:#727272}
 .ft-big{font-size:32px;line-height:120%;font-weight:500;color:#ffffff;text-decoration:none}
+@media (hover:hover) and (pointer:fine){
 .ft-big:hover{color:#e22121}
+}
 .ft-bot{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px var(--pad-x);border-top:1px solid #313131;font-size:14px;color:#8a8a8a}
 .ft-bot .fa{font-size:14px}
 .ft-up{all:unset;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#e22121;color:#ffffff}
 .ft-word{font-size:300px;line-height:.78;font-weight:500;letter-spacing:-14px;text-transform:uppercase;color:#1e1e1e;white-space:nowrap;margin:0 0 -40px -16px;user-select:none}
 .ft-soc{display:flex;gap:8px}
 .ft-soc a{height:44px;padding:0 16px;display:flex;align-items:center;border:1px solid #373737;color:#d0d0d0;text-decoration:none;font-size:14px;transition:background .2s,border-color .2s,color .2s}
+@media (hover:hover) and (pointer:fine){
 .ft-soc a:hover{background:#ffffff;border-color:#ffffff;color:#141414}
+}
 .lt .lb{color:#8a8a90}
 .fl6 a{color:#b9b9b9;text-decoration:none;font-size:16px;line-height:120%;transition:color .2s}
+@media (hover:hover) and (pointer:fine){
 .fl6 a:hover{color:#ffffff}
+}
 .fl6 a.ft-big{font-size:32px;line-height:120%;color:#ffffff;font-weight:500}
+@media (hover:hover) and (pointer:fine){
 .fl6 a.ft-big:hover{color:#e22121}
+}
 .fl6 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 
 /* Другорядна кнопка — варіант 8: сіра плашка */
 .pf-more{display:inline-flex;align-items:center;height:40px;padding:0 16px 0 16px;gap:12px!important;background:#e4e4e4;color:#141414!important;font-size:12px;line-height:120%;font-weight:500;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s}
 .pf-more i{width:auto!important;height:auto!important;background:none!important;color:inherit!important;display:inline-flex}
+@media (hover:hover) and (pointer:fine){
 .pf-more:hover{background:#e22121;color:#ffffff!important}
+}
 
 /* Другорядна кнопка: стрілка в окремому квадраті */
 .pf-more{padding:0 0 0 16px!important;gap:16px!important;align-items:center!important}
 .pf-more>span{display:flex;align-items:center}
 .pf-more i{width:40px!important;height:40px!important;flex:none;display:inline-flex!important;align-items:center;justify-content:center;background:#d6d6d6!important;color:#141414!important;transition:background .25s,color .25s}
+@media (hover:hover) and (pointer:fine){
 .pf-more:hover i{background:#c01b1b!important;color:#ffffff!important}
+}
 #v2-cases .pf-more i{background:#333333!important;color:#ffffff!important}
+@media (hover:hover) and (pointer:fine){
 #v2-cases .pf-more:hover i{background:#c01b1b!important}
+}
 details.fq{position:relative;padding-left:64px}
 .fq-n{position:absolute;left:0;top:0;bottom:0;width:64px;display:flex;align-items:center;justify-content:center;background:#e4e4e4;color:#57575f;font-family:&quot;Helvetica Neue&quot;,Helvetica,Arial,sans-serif;font-size:12px;line-height:120%;font-weight:500;letter-spacing:.07em;transition:background .3s,color .3s}
 details.fq[open] .fq-n{background:#e4e4e4;color:#141414;box-shadow:inset 3px 0 0 #e22121}
@@ -711,7 +892,9 @@ details.fq>p{padding-left:24px!important}
 
 /* Технології (перенесено з частини 1) */
 .tc-tab{all:unset;box-sizing:border-box;cursor:pointer;height:36px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #cdcdcd;font-size:12px;line-height:120%;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:#272727;transition:background .15s,color .15s}
+@media (hover:hover) and (pointer:fine){
 .tc-tab:hover{border-color:#272727}
+}
 .tc-tab.on{background:#141414;border-color:#141414;color:#ffffff}
 .tl-tile{height:120px;background:#ffffff;display:flex;align-items:center;justify-content:center}
 .tl-slot{width:132px;height:44px;display:flex;align-items:center;justify-content:center;border:1px dashed #c9c9c9;color:#969696}
@@ -733,7 +916,9 @@ details.fq>p{padding-left:24px!important}
 .ai-t{height:72px;background:#1e1e1e;display:flex;align-items:center;justify-content:center}
 .ai-badge{width:48px;height:48px;flex:none;background:#e22121;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;letter-spacing:.04em}
 .tk-tabs .tc-tab{height:44px;padding:0 8px 0 12px;gap:12px;border:1px solid #c9c9c9;font-size:14px;line-height:120%;font-weight:400;letter-spacing:0;text-transform:none;color:#272727;background:transparent}
+@media (hover:hover) and (pointer:fine){
 .tk-tabs .tc-tab:hover{border-color:#272727}
+}
 .tk-tabs .tc-tab .tk-n{min-width:28px;height:32px;display:flex;align-items:center;justify-content:center;background:#e4e4e4;color:#272727;opacity:1;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-size:12px;letter-spacing:.01em}
 .tk-tabs .tc-tab.on{background:#272727;border-color:#272727;color:#ffffff}
 .tk-tabs .tc-tab.on .tk-n{background:#ffffff;color:#272727}
@@ -749,7 +934,9 @@ details.fq>p{padding-left:24px!important}
 /* Технології: вкладки — сегменти, лічильник угорі (варіант 2) */
 .tk-tabs{display:inline-flex!important;background:#e4e4e4;padding:4px;gap:4px!important;flex-wrap:nowrap!important}
 .tk-tabs .tc-tab{height:44px!important;padding:0 20px!important;gap:4px!important;border:0!important;background:transparent!important;color:#57575f!important;font-size:14px!important;align-items:center!important;transition:background .2s,color .2s}
+@media (hover:hover) and (pointer:fine){
 .tk-tabs .tc-tab:hover{color:#141414!important}
+}
 .tk-tabs .tc-tab .tk-n{min-width:0!important;height:auto!important;background:none!important;align-self:flex-start;margin-top:12px;font-size:12px!important;line-height:120%;color:#8e8e93!important}
 .tk-tabs .tc-tab.on{background:#ffffff!important;color:#141414!important}
 .tk-tabs .tc-tab.on .tk-n{color:#e22121!important;background:none!important}
@@ -823,7 +1010,7 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 <div style="width: 240px; flex: none; padding-top: 12px; font-weight: 400; font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-style: normal"><span class="ey"><b>про нас</b></span></div>
 <div style="flex: 0 0 960px; display: flex; flex-direction: column; gap: 32px; width: 960px; margin-left: auto; max-width: none">
 <div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: normal; align-items: normal; width: auto"><div data-dc-group="" style="box-sizing: border-box"><h2 class="up" style="margin: 0; font-size: 32px; line-height: 120%; font-weight: 500; letter-spacing: -.5px; width: 803px; max-width: none">Molfar — IT-команда для розробки та розвитку бізнесу&nbsp;<span style="color: rgb(87, 87, 95)">З 2016 року.</span></h2><p style="width: 807px">Створюємо сайти, інтернет-магазини та вебзастосунки, що допомагають бізнесу зростати. Розробляємо цифрові продукти, автоматизуємо процеси та впроваджуємо технології для досягнення бізнес-цілей.</p></div><div style="margin: 0; max-width: none; font-size: 16px; line-height: 120%; color: #57575f; width: auto"><div></div></div></div>
-<a href="#v2-services" class="split light"><span class="l">Детальніше <span class="crumb">/ Про нас</span></span><span class="t"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a>
+<a href="#v2-services" class="split light"><span class="l"><span class="lead">Детальніше </span><span class="crumb"><span class="sl">/ </span>Про нас</span></span><span class="t"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a>
 </div>
 </div><div class="wrap ab-hv" style="margin-top:72px"><div style="display:flex;flex-direction:column;gap:16px"><div style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))"><div style="min-height:240px; box-sizing:border-box; padding: 32px; display:flex; flex-direction:column; justify-content:flex-start; gap:40px; background: #ffffff; box-shadow: inset 0 2px 0 #e22121"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><b style="font-family:&quot;Helvetica Neue&quot;,Helvetica,Arial,sans-serif;font-size:80px;line-height:120%;font-weight:500;letter-spacing:-4px;color:#141414;display:flex;align-items:flex-start;gap:4px">5.0<span style="font-size:32px;line-height:120%;color:#e22121;letter-spacing:0"></span></b><img src="img/clutch.png" alt="Clutch" style="height: 34px; width: 30px; display: block; flex: none; object-fit: cover; object-position: 100% 0%"></div><div style="display:flex;flex-direction:column;gap:8px;padding-top:20px;border-top:1px solid #d3d3d3"><span style="font-size: 16px; line-height: 120%; font-weight: 500; color: rgb(20, 20, 20)">Рейтинг на Clutch</span><span style="font-size: 14px; line-height: 120%; color: rgb(87, 87, 95); font-weight: 300">Середня оцінка на основі 50+ відгуків.</span></div></div><div style="min-height:240px; box-sizing:border-box; padding: 32px; display:flex; flex-direction:column; justify-content:flex-start; gap:40px; border-left:1px solid #d3d3d3"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><b style="font-family:&quot;Helvetica Neue&quot;,Helvetica,Arial,sans-serif;font-size:80px;line-height:120%;font-weight:500;letter-spacing:-4px;color:#141414;display:flex;align-items:flex-start;gap:4px">40<span style="font-size:32px;line-height:120%;color:#e22121;letter-spacing:0">+</span></b></div><div style="display: flex; flex-direction: column; gap: 8px; padding-top: 20px; border-top: 1px solid #d3d3d3; font-weight: 300"><span style="font-size: 16px; line-height: 120%; font-weight: 500; color: rgb(20, 20, 20)">Реалізованих проєктів</span><span style="font-size: 14px; line-height: 120%; color: rgb(87, 87, 95)">Від простих сайтів до масштабних систем.</span></div></div><div style="min-height:240px; box-sizing:border-box; padding: 32px; display:flex; flex-direction:column; justify-content:flex-start; gap:40px; border-left:1px solid #d3d3d3"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><b style="font-family:&quot;Helvetica Neue&quot;,Helvetica,Arial,sans-serif;font-size:80px;line-height:120%;font-weight:500;letter-spacing:-4px;color:#141414;display:flex;align-items:flex-start;gap:4px">10<span style="font-size:32px;line-height:120%;color:#e22121;letter-spacing:0"></span></b></div><div style="display:flex;flex-direction:column;gap:8px;padding-top:20px;border-top:1px solid #d3d3d3"><span style="font-size: 16px; line-height: 120%; font-weight: 500; color: rgb(20, 20, 20)">Років на ринку</span><span style="font-size: 14px; line-height: 120%; color: rgb(87, 87, 95); font-weight: 300">Розвиваємо IT-рішення для бізнесу з 2016 року.</span></div></div><div style="min-height:240px; box-sizing:border-box; padding: 32px; display:flex; flex-direction:column; justify-content:flex-start; gap:40px; border-left:1px solid #d3d3d3"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><b style="font-family:&quot;Helvetica Neue&quot;,Helvetica,Arial,sans-serif;font-size:80px;line-height:120%;font-weight:500;letter-spacing:-4px;color:#141414;display:flex;align-items:flex-start;gap:4px">8<span style="font-size:32px;line-height:120%;color:#e22121;letter-spacing:0"></span></b></div><div style="display:flex;flex-direction:column;gap:8px;padding-top:20px;border-top:1px solid #d3d3d3"><span style="font-size: 16px; line-height: 120%; font-weight: 500; color: rgb(20, 20, 20)">Країн клієнтів</span><span style="font-size: 14px; line-height: 120%; color: rgb(87, 87, 95); font-weight: 300">Партнери з Європи, Азії, США та Австралії.</span></div></div><div style="position:absolute;left:-80px;right:-80px;top:0;height:1px;background:#d3d3d3"></div><div style="position:absolute;left:-80px;right:-80px;bottom:0;height:1px;background:#d3d3d3"></div><div style="position:absolute;left:0;top:0;bottom:0;width:1px;background:#d3d3d3"></div><div style="position:absolute;right:0;top:0;bottom:0;width:1px;background:#d3d3d3"></div></div></div></div>
 </section><section aria-label="Нам довіряють" style="order: 25;">
@@ -1040,7 +1227,7 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 <span class="ey" style="color:#ffffff">Орієнтовна вартість</span>
 <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:&quot;Helvetica Neue&quot;,Helvetica,Arial,sans-serif;font-size:48px;line-height:120%;font-weight:500;letter-spacing:-1.5px">—</span><span style="font-size:14px;line-height:120%;color:#a1a1a1">Обирайте відповіді — ціна з’явиться тут</span></div>
 <ul class="qz-sum" style="list-style:none;margin:0;padding:0"></ul>
-<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px"><a href="#" class="split light" style="width:100%;height:56px"><span class="l" style="font-size:16px">Отримати точний кошторис</span><span class="t" style="width:56px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a><span style="font-size:12px;line-height:120%;color:#8a8a8a">Попередній розрахунок. Точна ціна — після короткого брифу з менеджером.</span></div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px"><a href="#" class="split light" style="width:100%;height:56px"><span class="l" style="font-size:16px">Отримати кошторис</span><span class="t" style="width:56px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a><span style="font-size:12px;line-height:120%;color:#8a8a8a">Попередній розрахунок. Точна ціна — після короткого брифу з менеджером.</span></div>
 </aside>
 </div>
 </div>
@@ -1052,7 +1239,10 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 
 
 
-<div class="rb-stack" style="position: fixed; right: 3px; top: 230px; z-index: 20; display: flex; flex-direction: column; width: 48px"><style>.hub-i .hub-l{opacity:0;transform:translateX(8px);transition:opacity .2s,transform .2s;pointer-events:none}.hub-i:hover .hub-l,.hub-i:focus-visible .hub-l{opacity:1;transform:none}</style><a href="#" aria-label="Швидка в проєкті — врятуємо ваш проєкт" class="rb-tab hub-i" style="position: relative; right: auto; top: auto; z-index: 20; display: flex; flex-direction: column; align-items: center; gap: 0; width: 48px; padding: 0px; background: #e22121; color: #ffffff; text-decoration: none; box-sizing: border-box; height: 48px; justify-content: center" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor"></path></svg><span class="hub-l" aria-hidden="true" style="position: absolute; right: 100%; top: 0; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500; white-space: nowrap">Швидка в проєкті</span></a><nav aria-label="Партнерам і соцмережі" style="display: flex; flex-direction: column; background: #141414"><a href="#" aria-label="Партнерам — умови партнерства" aria-haspopup="dialog" style="display: flex; align-items: center; justify-content: center; height: 48px; color: #ffffff; border-top: 1px solid #313131; position: relative" class="hub-i"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"></path></svg><span class="hub-l" aria-hidden="true" style="position: absolute; right: 100%; top: 0; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500; white-space: nowrap">Умови партнерства</span></a><a href="#" aria-label="LinkedIn" class="hub-i" style="position: relative; display: flex; align-items: center; justify-content: center; height: 48px; color: #ffffff; border-top: 1px solid #313131"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="4" height="12" fill="#ffffff"></rect><circle cx="5" cy="5" r="2" fill="#ffffff"></circle><path d="M10 9h4v2c.6-1.1 2-2.3 4-2.3 3.5 0 4 2.3 4 5.3V21h-4v-6.2c0-1.5 0-3.3-2-3.3s-2 1.6-2 3.2V21h-4z" fill="#ffffff"></path></svg><span class="hub-l" aria-hidden="true" style="position: absolute; right: 100%; top: 0; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500; white-space: nowrap">LinkedIn</span></a><a href="https://clutch.co" aria-label="Clutch" class="hub-i" style="position: relative; display: flex; align-items: center; justify-content: center; height: 48px; color: #ffffff; border-top: 1px solid #313131"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 7.2A7 7 0 1 0 17.5 16.8" fill="none" stroke="#ffffff" stroke-width="2.6"></path><circle cx="12" cy="12" r="2.4" fill="#ffffff"></circle></svg><span class="hub-l" aria-hidden="true" style="position: absolute; right: 100%; top: 0; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500; white-space: nowrap">Clutch</span></a><a href="#" aria-label="WhatsApp" class="hub-i" style="position: relative; display: flex; align-items: center; justify-content: center; height: 48px; color: #ffffff; border-top: 1px solid #313131"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#ffffff"></path><path d="M8.5 7c.3-.3.8-.3 1 0l1.2 1.8c.2.3.1.7-.1.9l-.7.7c.6 1.3 1.6 2.3 2.9 2.9l.7-.7c.2-.2.6-.3.9-.1l1.8 1.2c.3.2.3.7 0 1l-.9.9c-.8.8-2.4.6-4.4-.7s-3.6-3.2-4.2-4.9c-.4-1.2-.3-2.1.3-2.6z" fill="#141414"></path></svg><span class="hub-l" aria-hidden="true" style="position: absolute; right: 100%; top: 0; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500; white-space: nowrap">WhatsApp</span></a><a href="tel:+380000000000" aria-label="Подзвонити: [НОМЕР ТЕЛЕФОНУ]" class="hub-i" style="position: relative; display: flex; align-items: center; justify-content: center; height: 48px; color: #ffffff; border-top: 1px solid #313131; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.46l-5.27-.61-2.52 2.52c-2.83-1.44-5.15-3.75-6.59-6.59l2.53-2.53L8.54 3H3.03C2.45 13.18 10.82 21.55 21 20.97z" fill="currentColor"></path></svg><span class="hub-l" aria-hidden="true" style="position: absolute; right: 100%; top: 0; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500; white-space: nowrap">[НОМЕР ТЕЛЕФОНУ]</span></a></nav></div><style>.ey::before{width:10px !important;height:10px !important}</style></div>
+<div class="rb-stack" style="position: fixed; right: 3px; top: 230px; z-index: 20; display: flex; flex-direction: column; width: 48px"><style>.hub-i .hub-l{opacity:0;transform:translateX(8px);transition:opacity .2s,transform .2s;pointer-events:none}.hub-i:focus-visible .hub-l{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){
+.hub-i:hover .hub-l{opacity:1;transform:none}
+}</style><a href="#" aria-label="Швидка в проєкті — врятуємо ваш проєкт" class="rb-tab hub-i" style="position: relative; right: auto; top: auto; z-index: 20; display: flex; flex-direction: column; align-items: center; gap: 0; width: 48px; padding: 0px; background: #e22121; color: #ffffff; text-decoration: none; box-sizing: border-box; height: 48px; justify-content: center" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor"></path></svg><span class="hub-l" aria-hidden="true" style="position: absolute; right: 100%; top: 0; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500; white-space: nowrap">Швидка в проєкті</span></a><nav aria-label="Партнерам і соцмережі" style="display: flex; flex-direction: column; background: #141414"><a href="#" aria-label="Партнерам — умови партнерства" aria-haspopup="dialog" style="display: flex; align-items: center; justify-content: center; height: 48px; color: #ffffff; border-top: 1px solid #313131; position: relative" class="hub-i"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"></path></svg><span class="hub-l" aria-hidden="true" style="position: absolute; right: 100%; top: 0; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500; white-space: nowrap">Умови партнерства</span></a><a href="#" aria-label="LinkedIn" class="hub-i" style="position: relative; display: flex; align-items: center; justify-content: center; height: 48px; color: #ffffff; border-top: 1px solid #313131"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="4" height="12" fill="#ffffff"></rect><circle cx="5" cy="5" r="2" fill="#ffffff"></circle><path d="M10 9h4v2c.6-1.1 2-2.3 4-2.3 3.5 0 4 2.3 4 5.3V21h-4v-6.2c0-1.5 0-3.3-2-3.3s-2 1.6-2 3.2V21h-4z" fill="#ffffff"></path></svg><span class="hub-l" aria-hidden="true" style="position: absolute; right: 100%; top: 0; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500; white-space: nowrap">LinkedIn</span></a><a href="https://clutch.co" aria-label="Clutch" class="hub-i" style="position: relative; display: flex; align-items: center; justify-content: center; height: 48px; color: #ffffff; border-top: 1px solid #313131"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 7.2A7 7 0 1 0 17.5 16.8" fill="none" stroke="#ffffff" stroke-width="2.6"></path><circle cx="12" cy="12" r="2.4" fill="#ffffff"></circle></svg><span class="hub-l" aria-hidden="true" style="position: absolute; right: 100%; top: 0; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500; white-space: nowrap">Clutch</span></a><a href="#" aria-label="WhatsApp" class="hub-i" style="position: relative; display: flex; align-items: center; justify-content: center; height: 48px; color: #ffffff; border-top: 1px solid #313131"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#ffffff"></path><path d="M8.5 7c.3-.3.8-.3 1 0l1.2 1.8c.2.3.1.7-.1.9l-.7.7c.6 1.3 1.6 2.3 2.9 2.9l.7-.7c.2-.2.6-.3.9-.1l1.8 1.2c.3.2.3.7 0 1l-.9.9c-.8.8-2.4.6-4.4-.7s-3.6-3.2-4.2-4.9c-.4-1.2-.3-2.1.3-2.6z" fill="#141414"></path></svg><span class="hub-l" aria-hidden="true" style="position: absolute; right: 100%; top: 0; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500; white-space: nowrap">WhatsApp</span></a><a href="tel:+380000000000" aria-label="Подзвонити: [НОМЕР ТЕЛЕФОНУ]" class="hub-i" style="position: relative; display: flex; align-items: center; justify-content: center; height: 48px; color: #ffffff; border-top: 1px solid #313131; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.46l-5.27-.61-2.52 2.52c-2.83-1.44-5.15-3.75-6.59-6.59l2.53-2.53L8.54 3H3.03C2.45 13.18 10.82 21.55 21 20.97z" fill="currentColor"></path></svg><span class="hub-l" aria-hidden="true" style="position: absolute; right: 100%; top: 0; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500; white-space: nowrap">[НОМЕР ТЕЛЕФОНУ]</span></a></nav></div><style>.ey::before{width:10px !important;height:10px !important}</style></div>
 
 
 
@@ -1062,7 +1252,7 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 
 <!-- 09. ВІДГУКИ + ГЕОГРАФІЯ -->
 <section id="v2-testimonials" style="order: 88; padding-top: 0; padding-bottom: 0;"><div class="wrap" style="display:flex;flex-direction:column;gap:40px"><div style="display:flex;align-items:flex-start;gap:20px"><div style="width:300px;flex:none;padding-top:12px"><span class="ey">Відгуки</span></div><h2 class="up" style="margin:0;flex:1;font-size:32px;line-height:120%;font-weight:500;letter-spacing:-.5px">Що кажуть клієнти <span style="color:#57575f">про роботу з нами.</span></h2></div>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 32px;background:#141414;color:#ffffff;border-top:2px solid #e22121"><div style="display:flex; align-items:center; gap: 32px"><img src="img/clutch-white.png" alt="Clutch" style="height: 48px; width:auto; flex:none; display:block"><div style="display:flex; flex-direction:column; gap:8px; align-items: center"><span style="font-size:48px;line-height:120%;font-weight:500;letter-spacing:-1px">5.0</span><span style="display:inline-flex;gap:4px"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#e22121"></path></svg><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#e22121"></path></svg><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#e22121"></path></svg><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#e22121"></path></svg><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#e22121"></path></svg></span></div><span style="width:1px;height:64px;background:#373737"></span><div style="display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#8a8a8a">Середня оцінка на Clutch</span><span style="font-size:20px;line-height:120%;font-weight:500">[N] відгуків</span></div></div><a href="https://clutch.co" class="split light" style="width: 392px; flex: none; box-sizing: border-box; align-self: center"><span class="l" style="width: 268px">Більше <span class="crumb">/ Усі відгуки на Clutch</span></span><span class="t"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 32px;background:#141414;color:#ffffff;border-top:2px solid #e22121"><div style="display:flex; align-items:center; gap: 32px"><img src="img/clutch-white.png" alt="Clutch" style="height: 48px; width:auto; flex:none; display:block"><div style="display:flex; flex-direction:column; gap:8px; align-items: center"><span style="font-size:48px;line-height:120%;font-weight:500;letter-spacing:-1px">5.0</span><span style="display:inline-flex;gap:4px"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#e22121"></path></svg><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#e22121"></path></svg><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#e22121"></path></svg><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#e22121"></path></svg><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#e22121"></path></svg></span></div><span style="width:1px;height:64px;background:#373737"></span><div style="display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#8a8a8a">Середня оцінка на Clutch</span><span style="font-size:20px;line-height:120%;font-weight:500">[N] відгуків</span></div></div><a href="https://clutch.co" class="split light" style="width: 392px; flex: none; box-sizing: border-box; align-self: center"><span class="l" style="width: 268px"><span class="lead">Більше </span><span class="crumb"><span class="sl">/ </span>Усі відгуки на Clutch</span></span><span class="t"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a></div>
 <div class="tc-grid" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items: flex-end"><div class="tc-col" style="display: flex; flex-direction: column; align-items: stretch; height: 480px"><div style="height: 0px; flex:none"></div><figure class="tc" style="margin:0; background:#ffffff; padding:40px 40px 44px; display:flex; flex-direction:column; flex:1; min-height: 440px; box-sizing:border-box; border-top:2px solid #ffffff; align-self: stretch; height: auto; transition: background .3s, color .3s, border-color .3s">
 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px"><span role="img" aria-label="Фото клієнта" style="width:64px;height:76px;background:#d4d4d6 url(./img/review-2.jpg) center top / cover no-repeat;flex:none"></span><span role="img" aria-label="Логотип компанії" class="mono" style="height:24px;padding:0 8px;display:inline-flex;align-items:center;border:1px dashed #c9c9c9;color:#8a8a90">[Лого 2]</span></div>
 <div style="display:flex;flex-direction:column;gap:8px;margin-top:20px"><b class="up" style="font-weight:500;font-size:14px;line-height:120%">[Ім’я Прізвище]</b><span class="mono" style="color:#57575f">[Посада] в [Компанія 2]</span></div>
@@ -1086,7 +1276,7 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 <section style="background:#141414; color:#ffffff; padding:120px var(--pad-x); display:flex; flex-direction:column; gap: 48px; order: 100; margin-top: 80px" id="v2-partners">
 <div style="display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:20px"><span class="ey" style="align-self:start;margin-top:16px">Партнерам</span>
 <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px"><div style="flex:1;min-width:0;max-width:760px"><h2 class="up" style="margin: 0; font-size: 32px; line-height: 120%; font-weight: 500; letter-spacing: -.5px; width: 730px">Є клієнти, яким потрібна розробка? <span style="color:#8a8a8a">Беремо її на себе — ви лишаєтесь головним контактом.</span></h2></div></div></div>
-<a href="#" class="split light" style="width: 420px; flex: none; align-self: flex-start; max-width: 100%; margin-left: 320px"><span class="l" style="width: auto; flex: 1">Детальніше <span class="crumb">/ Умови партнерства</span></span><span class="t"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a><div style="display:flex;flex-direction:column;gap:16px"><span class="mono" style="color:#8a8a8a">[ УЖЕ ПРАЦЮЄМО РАЗОМ ]</span>
+<a href="#" class="split light" style="width: 420px; flex: none; align-self: flex-start; max-width: 100%; margin-left: 320px"><span class="l" style="width: auto; flex: 1"><span class="lead">Детальніше </span><span class="crumb"><span class="sl">/ </span>Умови партнерства</span></span><span class="t"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a><div style="display:flex;flex-direction:column;gap:16px"><span class="mono" style="color:#8a8a8a">[ УЖЕ ПРАЦЮЄМО РАЗОМ ]</span>
 <div class="pB-row" style="position: relative"><span class="pl-tile" role="img" aria-label="Логотип LUXSITE" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box"><img src="img/luxsite.png" alt="Luxsite" style="display: block; height: 44px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .3s, opacity .3s"></span><span class="pl-tile" role="img" aria-label="Логотип Litiko" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box"><img src="img/litiko.png" alt="Litiko" style="display: block; height: 34px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .3s, opacity .3s"></span><span class="pl-tile" role="img" aria-label="Логотип Malevich Studio" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box"><img src="img/malevich.png" alt="Malevich Studio" style="display: block; height: 56px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .3s, opacity .3s"></span><span class="pl-tile" role="img" aria-label="Логотип DevopsMonsters" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box"><img src="img/devopsmonsters.png" alt="DevopsMonsters" style="display: block; height: 76px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .3s, opacity .3s"></span><span class="pl-tile" role="img" aria-label="Логотип AdShot" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box"><img src="img/adshot.png" alt="AdShot" style="display: block; height: 44px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .3s, opacity .3s"></span><span class="pl-tile" role="img" aria-label="Логотип WEDEX" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box"><img src="img/wedex.png" alt="WEDEX" style="display: block; height: 28px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .3s, opacity .3s"></span><div style="position:absolute;left:-80px;right:-80px;top:0;height:1px;background:#434343"></div><div style="position:absolute;left:-80px;right:-80px;bottom:0;height:1px;background:#434343"></div><div style="position:absolute;left:0;top:0;bottom:0;width:1px;background:#434343"></div><div style="position:absolute;right:0;top:0;bottom:0;width:1px;background:#434343"></div></div></div>
 </section>
 
@@ -1122,7 +1312,7 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 <div style="grid-column:span 4;display:flex;flex-direction:column;align-self:start">
 <div style="position:relative; height: 440px; border-top:2px solid #e22121; background:#e9e8e4 url(./img/manager.jpg) center 20% / cover no-repeat" role="img" aria-label="Фото менеджера проєктів">
 
-<a href="#" class="split dark" style="position:absolute;left:0;right:0;bottom:0;width:auto"><span class="l">Написати у WhatsApp </span><span class="t"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a></div>
+<a href="#" class="split dark" style="position:absolute;left:0;right:0;bottom:0;width:auto"><span class="l"><span class="lead">Написати у </span>WhatsApp</span><span class="t"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a></div>
 <div style="background: #f1f1f1; color: #272727; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px">
 <span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:16px;line-height:120%;font-weight:500">Андрій Фомичов</span><span style="font-size:14px; line-height:120%; color: #57575f">Менеджер проєктів</span></span>
 <span style="display:flex;gap:8px"><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="Андрій Фомичов у LinkedIn" class="sm-btn" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box; background: #e4e4e4; color: #272727; font-size: 0; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><rect x="4" y="10" width="3" height="10" fill="currentColor"></rect><rect x="4" y="4" width="3" height="3" fill="currentColor"></rect><path d="M10 10h3v1.500c.6-1 1.600-1.700 3-1.700 2.700 0 4 1.700 4 4.500V20h-3v-5c0-1.400-.6-2.200-1.800-2.200-1.300 0-2.200.9-2.200 2.400V20h-3z" fill="currentColor"></path></svg></a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Андрій Фомичов у Facebook" class="sm-btn" style="font-size: 0; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box; background: #e4e4e4; color: #272727; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M13.500 21v-8h2.700l.4-3.100h-3.100V8c0-.9.3-1.500 1.600-1.500h1.600V3.700c-.3 0-1.200-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.200H7.600V13h2.700v8z" fill="currentColor"></path></svg></a></span>
@@ -1154,20 +1344,29 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 #v2-blog .bl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:48px}
 #v2-blog .bl-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start}
 #v2-blog .bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.bl-ghost{display:inline-grid;grid-auto-flow:column;color:#272727;text-decoration:none}
-.bl-ghost__text{display:flex;align-items:center;padding:16px 24px;background:#e4e4e4;font-size:16px;line-height:120%;white-space:nowrap;transition:background-color var(--mo-micro,.25s) var(--mo-ease,ease)}
-.bl-ghost__icon{display:grid;place-items:center;padding:0 16px;background:#d6d6d6;transition:background-color var(--mo-micro,.25s) var(--mo-ease,ease)}
-.bl-ghost:hover .bl-ghost__text{background:#d6d6d6}.bl-ghost:hover .bl-ghost__icon{background:#c9c9c9}
+.bl-ghost{display:inline-grid;grid-auto-flow:column;align-items:stretch;min-height:40px;color:#141414;text-decoration:none}
+.bl-ghost__text{display:flex;align-items:center;padding:0 16px;background:#e4e4e4;font-family:"e-Ukraine","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:12px!important;font-weight:400!important;letter-spacing:.02em;line-height:120%;white-space:nowrap;transition:color var(--mo-micro,.25s) var(--mo-ease,ease),transition:background-color var(--mo-micro,.25s) var(--mo-ease,ease)}
+.bl-ghost__icon{display:grid;place-items:center;width:40px;background:#d6d6d6;transition:color var(--mo-micro,.25s) var(--mo-ease,ease),transition:background-color var(--mo-micro,.25s) var(--mo-ease,ease)}
+@media (hover:hover) and (pointer:fine){
+.bl-ghost:hover .bl-ghost__text{background:#e22121;color:#ffffff}
+.bl-ghost:hover .bl-ghost__icon{background:#c01b1b;color:#ffffff}
+}
 .bl-ghost:focus-visible{outline:2px solid #272727;outline-offset:2px}
 .bl-card{position:relative;display:flex;flex-direction:column;background:#ffffff;transition:background-color .25s cubic-bezier(.7,0,.2,1)}
+@media (hover:hover) and (pointer:fine){
 .bl-card:hover{background:#fafafa}
+}
 .bl-card__img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e4e4e4}
 .bl-card__img img{display:block;width:100%;height:100%;object-fit:cover}
 .bl-card__line{position:absolute;z-index:3;top:0;left:0;right:0;height:2px;background:#e22121;transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.7,0,.2,1)}
-.bl-card:hover .bl-card__line,.bl-card:focus-within .bl-card__line{transform:scaleX(1)}
+.bl-card:focus-within .bl-card__line{transform:scaleX(1)}
+@media (hover:hover) and (pointer:fine){
+.bl-card:hover .bl-card__line{transform:scaleX(1)}
+}
 .bl-card__body{display:flex;flex-direction:column;flex-grow:1;padding:24px}
 .bl-card__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:16px;border-bottom:1px solid #e6e6e9;font-size:12px;font-weight:300;line-height:120%;letter-spacing:.04em;text-transform:uppercase;color:#57575f}
 .bl-card__title{margin:16px 0 0;font-size:20px;line-height:120%;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:1279px){.bl-card__title{-webkit-line-clamp:4}}
 @media (max-width:767px){.bl-card__title{-webkit-line-clamp:5}}
 .bl-card__link{color:#272727;text-decoration:none}
 .bl-card__link::after{content:"";position:absolute;inset:0;z-index:1}
@@ -1175,15 +1374,23 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 .bl-card__foot{margin-top:auto;padding-top:24px;display:grid}
 .bl-btn{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;background:#eeeeee;color:#272727}
 .bl-btn::before{content:"";position:absolute;inset:0;background:#e22121;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
-.bl-btn__text{position:relative;display:flex;align-items:center;padding:20px;font-size:16px;font-weight:400;line-height:120%;transition:color .25s}
-.bl-btn__icon{position:relative;display:grid;place-items:center;padding:0 18px;background:#e22121;color:#ffffff}
-.bl-card:hover .bl-btn::before,.bl-card:focus-within .bl-btn::before{transform:scaleX(1)}
-.bl-card:hover .bl-btn__text,.bl-card:focus-within .bl-btn__text{color:#ffffff}
-@media (max-width:1279px){#v2-blog .bl-side{width:200px}}
+.bl-btn__text{position:relative;display:flex;align-items:center;min-height:48px;padding:0 20px;font-size:16px;font-weight:400;line-height:120%;white-space:nowrap;transition:color .25s}
+.bl-btn__icon{position:relative;display:grid;place-items:center;width:48px;background:#e22121;color:#ffffff}
+.bl-card:focus-within .bl-btn::before{transform:scaleX(1)}
+@media (hover:hover) and (pointer:fine){
+.bl-card:hover .bl-btn::before{transform:scaleX(1)}
+}
+.bl-card:focus-within .bl-btn__text{color:#ffffff}
+@media (hover:hover) and (pointer:fine){
+.bl-card:hover .bl-btn__text{color:#ffffff}
+}
+@media (max-width:1279px){
+  #v2-blog .bl-wrap{flex-wrap:wrap;row-gap:16px}
+  #v2-blog .bl-side{width:100%;padding-top:0}
+}
 @media (max-width:1023px){
-  #v2-blog .bl-wrap{flex-wrap:wrap;row-gap:24px}
-  #v2-blog .bl-side{width:100%}
-  #v2-blog .bl-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(280px,44%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--pad-x));padding-right:var(--pad-x)}
+  #v2-blog .bl-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(320px,42%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1 * var(--pad-x));padding-right:var(--pad-x)}
+  #v2-blog .bl-grid::-webkit-scrollbar{display:none}
   #v2-blog .bl-card{scroll-snap-align:start}
 }
 @media (max-width:767px){
@@ -1260,7 +1467,9 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 #v2-tech .tx__tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#f5f5f5}
 #v2-tech .tx__tab{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:4px;margin:0;padding:16px 24px;background:#f5f5f5;border:0;border-radius:0;font-size:16px;font-weight:500;line-height:120%;color:#57575f;cursor:pointer;white-space:nowrap;transition:background 250ms cubic-bezier(.7,0,.2,1),color 250ms cubic-bezier(.7,0,.2,1)}
 #v2-tech .tx__tab::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:#e22121;transform:scaleX(0);transform-origin:left;transition:none}
+@media (hover:hover) and (pointer:fine){
 #v2-tech .tx__tab:hover{color:#272727}
+}
 #v2-tech .tx__n{font-size:12px;line-height:120%;font-weight:500;color:#707076}
 #v2-tech .tx__tab.on{background:#141414;color:#ffffff}
 #v2-tech .tx__tab.on::before{transform:scaleX(1);transition:transform 450ms cubic-bezier(.7,0,.2,1)}
@@ -1269,12 +1478,18 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 #v2-tech .tx__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #e4e4e4;border-left:1px dashed #e4e4e4}
 #v2-tech .tx__grid[hidden]{display:none}
 #v2-tech .tx__tile{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:16px;padding:20px 24px;border-right:1px dashed #e4e4e4;border-bottom:1px solid #e4e4e4;color:#272727;text-decoration:none;font-size:16px;line-height:120%;transition:background 250ms cubic-bezier(.7,0,.2,1)}
+@media (hover:hover) and (pointer:fine){
 #v2-tech a.tx__tile:hover{background:#fafafa;color:#272727}
+}
 #v2-tech .tx__mk{display:grid;place-items:center;aspect-ratio:1/1;border:1px solid #e4e4e4;background:#f1f1f1;font-size:12px;font-weight:700;line-height:120%;color:#57575f;transition:border-color 250ms,color 250ms,background 250ms}
+@media (hover:hover) and (pointer:fine){
 #v2-tech a.tx__tile:hover .tx__mk{border-color:var(--bc);color:var(--bc);background:#ffffff}
+}
 #v2-tech .tx__mk img{display:block;width:100%;max-width:none;height:auto;aspect-ratio:1/1;object-fit:contain;padding:8px;box-sizing:border-box;filter:grayscale(1) brightness(0);transition:filter 250ms}
+@media (hover:hover) and (pointer:fine){
 #v2-tech a.tx__tile:hover .tx__mk--lg{border-color:#e4e4e4}
 #v2-tech a.tx__tile:hover .tx__mk img{filter:none}
+}
 #v2-tech .tx__grid.is-swap .tx__tile{animation:txRise 450ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 30ms)}
 @keyframes txRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#v2-tech .tx__grid.is-swap .tx__tile{animation:none}#v2-tech .tx__tab.on::before{transition:none}}
@@ -1393,10 +1608,11 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 <link rel="stylesheet" href="css/adaptive.css">
 <link rel="stylesheet" href="css/interactions.css">
 <link rel="stylesheet" href="css/motion.css">
-<link rel="stylesheet" href="css/services.css?v=20261130e">
+<link rel="stylesheet" href="css/services.css?v=20261130f">
 <script src="js/main.js"></script>
 <script src="js/motion.js"></script>
 <script src="js/services.js?v=20261130b"></script>
+<script src="js/hscroll.js"></script>
 <div class="ai-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
