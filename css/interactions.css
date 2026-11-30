@@ -99,3 +99,18 @@ details.fq > summary:hover svg{color:#e22121}
   .ind-track.js .ind-card,.ft-up svg,.dd-btn svg{transition:none!important}
   .ind-track.js .ind-card.on::before{animation:none!important;transform:none!important}
 }
+
+
+/* Футер: «Запитати AI» — кнопки відкривають асистента з готовим запитом про Molfar */
+.ai-ex{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid #313131}
+.ai-ex > .lb{white-space:nowrap}
+.ai-ex-b{display:flex;gap:8px}
+.ai-ex-btn{display:flex;align-items:center;justify-content:center;width:48px;height:40px;background:#1e1e1e;border:1px solid #313131;transition:background-color .2s,border-color .2s}
+.ai-ex-btn img{width:20px;height:20px;display:block;opacity:.9;transition:opacity .2s,filter .2s,transform .2s}
+.ai-ex-btn:hover{background:#262626;border-color:#8a8a8a}
+.ai-ex-btn:hover img,.ai-ex-btn:focus-visible img{opacity:1;transform:scale(1.08)}
+.ai-ex-btn:focus-visible{outline:2px solid #e22121;outline-offset:2px}
+.ai-toast{position:fixed;left:50%;bottom:32px;z-index:1000;max-width:calc(100% - 32px);padding:14px 20px;background:#1e1e1e;border:1px solid #313131;border-left:2px solid #e22121;color:#ffffff;font-size:14px;line-height:140%;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.ai-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:480px){.ai-ex-b{gap:6px}.ai-ex-btn{width:44px}}
+@media (prefers-reduced-motion:reduce){.ai-ex-btn img,.ai-toast{transition:none}}

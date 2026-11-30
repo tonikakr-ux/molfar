@@ -91,3 +91,44 @@
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
   });
 })();
+
+
+/* Футер «Запитати AI»: лише фронтенд. Claude, ChatGPT і Perplexity приймають запит у URL;
+   Gemini такого параметра не має — копіюємо запит у буфер і показуємо підказку. */
+(function () {
+  var box = document.querySelector('.ai-ex');
+  if (!box) return;
+  var prompt = box.getAttribute('data-prompt') || '';
+  var q = encodeURIComponent(prompt);
+  var urls = {
+    claude: 'https://claude.ai/new?q=' + q,
+    chatgpt: 'https://chatgpt.com/?q=' + q,
+    perplexity: 'https://www.perplexity.ai/search?q=' + q,
+    gemini: 'https://gemini.google.com/app'
+  };
+  var toast = document.querySelector('.ai-toast'), tId;
+  function say(msg) {
+    if (!toast) return;
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(tId); tId = setTimeout(function () { toast.classList.remove('on'); }, 3200);
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, fail) {
+      var t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy') ? ok() : fail(); } catch (e) { fail(e); }
+      document.body.removeChild(t);
+    });
+  }
+  Array.prototype.forEach.call(box.querySelectorAll('.ai-ex-btn'), function (a) {
+    var id = a.getAttribute('data-ai');
+    if (urls[id]) a.href = urls[id];
+    if (id !== 'gemini') return;
+    a.addEventListener('click', function () {
+      copy(prompt).then(function () { say('Запит скопійовано — вставте його в Gemini (Ctrl/⌘ + V)'); },
+        function () { say('Відкриваємо Gemini — запитайте про Molfar'); });
+    });
+  });
+})();
