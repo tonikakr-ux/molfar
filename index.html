@@ -322,9 +322,10 @@ h1,h1 *,h2,h2 *,h3,h3 *,.up,.up *,.ey,.mono,.h6-mono,.lb,.num,.tnum,.ttl,.sa-t,.
 .st .sh{position:absolute;inset:0;background:linear-gradient(180deg,#141414b3 0,#14141433 22%,#14141433 50%,#141414e6 100%),linear-gradient(90deg,#141414cc 0,#14141400 65%)}
 .st-hd nav a,.st-hd nav button,.st-hd nav span{color:#dcdcdc!important}
 
-/* Галузі: хедер відкритої картки — плашка як Clutch на першому екрані */
-.ind-lb{align-self:stretch;padding:16px 20px;background:#262626;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #373737;gap:12px!important;font-size:14px!important;line-height:120%!important}
-.ind-lbn{margin-left:auto;font-size:12px;letter-spacing:.07em;color:#a1a1a1}
+/* Галузі: рядок «номер · маркер · назва» у суцільній панелі відкритої картки */
+.ind-lb{gap:8px!important;font-size:12px!important;line-height:120%!important;letter-spacing:.07em!important}
+.ind-lb>span:nth-child(2){background:#e22121!important}
+.ind-lbn{margin-right:4px;font-size:12px;letter-spacing:.07em;color:#a1a1a1}
 .ind-card.on .ind-no,.ind-track .ind-card:hover .ind-no{opacity:0}
 .ind-track:hover .ind-card.on:not(:hover) .ind-no{opacity:1}
 /* Другорядна кнопка — варіант 8: сіра плашка */
@@ -970,52 +971,52 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 </div>
 <div class="ind-track">
 <a href="#v2-cases" class="ind-card on">
-<span class="ind-bg" role="img" aria-label="Фото: Fashion-індустрія" style="background:linear-gradient(#141414a6,#141414a6),#3a3a3a url(./img/ind-fashion.jpg) center 40% / cover no-repeat"></span>
+<span class="ind-bg" role="img" aria-label="Фото: Fashion-індустрія" style="background:#3a3a3a url(./img/ind-fashion.jpg) center 40% / cover no-repeat"></span>
 <span class="ind-no">01</span>
 <span class="ind-v">Fashion-індустрія</span>
-<span class="ind-body"><span class="ind-lb"><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Fashion-індустрія<span class="ind-lbn">01</span></span><span class="ind-s">Онлайн-магазини одягу та управління асортиментом</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
+<span class="ind-body"><span class="ind-lb"><span class="ind-lbn">01</span><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Fashion-індустрія</span><span class="ind-s">Онлайн-магазини та управління асортиментом</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
 </a>
 <a href="#v2-cases" class="ind-card">
-<span class="ind-bg" role="img" aria-label="Фото: Фармацевтика" style="background:linear-gradient(#141414a6,#141414a6),#3a3a3a url(./img/ind-pharma.jpg) center 55% / cover no-repeat"></span>
+<span class="ind-bg" role="img" aria-label="Фото: Фармацевтика" style="background:#3a3a3a url(./img/ind-pharma.jpg) center 55% / cover no-repeat"></span>
 <span class="ind-no">02</span>
 <span class="ind-v">Фармацевтика</span>
-<span class="ind-body"><span class="ind-lb"><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Фармацевтика<span class="ind-lbn">02</span></span><span class="ind-s">Системи обліку препаратів і постачання</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
+<span class="ind-body"><span class="ind-lb"><span class="ind-lbn">02</span><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Фармацевтика</span><span class="ind-s">Облік препаратів і постачання</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
 </a>
 <a href="#v2-cases" class="ind-card">
-<span class="ind-bg" role="img" aria-label="Фото: Сервісний бізнес" style="background:linear-gradient(#141414a6,#141414a6),#3a3a3a url(./img/ind-service.jpg) 60% center / cover no-repeat"></span>
+<span class="ind-bg" role="img" aria-label="Фото: Сервісний бізнес" style="background:#3a3a3a url(./img/ind-service.jpg) 60% center / cover no-repeat"></span>
 <span class="ind-no">03</span>
 <span class="ind-v">Сервісний бізнес</span>
-<span class="ind-body"><span class="ind-lb"><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Сервісний бізнес<span class="ind-lbn">03</span></span><span class="ind-s">Автоматизація записів, клієнтів і замовлень</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
+<span class="ind-body"><span class="ind-lb"><span class="ind-lbn">03</span><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Сервісний бізнес</span><span class="ind-s">Автоматизація записів і замовлень</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
 </a>
 <a href="#v2-cases" class="ind-card">
-<span class="ind-bg" role="img" aria-label="Фото: Видавництва" style="background:linear-gradient(#141414a6,#141414a6),#3a3a3a url(./img/ind-publishing.jpg) center 60% / cover no-repeat"></span>
+<span class="ind-bg" role="img" aria-label="Фото: Видавництва" style="background:#3a3a3a url(./img/ind-publishing.jpg) center 60% / cover no-repeat"></span>
 <span class="ind-no">04</span>
 <span class="ind-v">Видавництва</span>
-<span class="ind-body"><span class="ind-lb"><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Видавництва<span class="ind-lbn">04</span></span><span class="ind-s">Платформи для продажу видань і контенту</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
+<span class="ind-body"><span class="ind-lb"><span class="ind-lbn">04</span><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Видавництва</span><span class="ind-s">Продаж видань і контенту</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
 </a>
 <a href="#v2-cases" class="ind-card">
-<span class="ind-bg" role="img" aria-label="Фото: Медицина" style="background:linear-gradient(#141414a6,#141414a6),#3a3a3a url(./img/ind-medicine.jpg) 45% center / cover no-repeat"></span>
+<span class="ind-bg" role="img" aria-label="Фото: Медицина" style="background:#3a3a3a url(./img/ind-medicine.jpg) 45% center / cover no-repeat"></span>
 <span class="ind-no">05</span>
 <span class="ind-v">Медицина</span>
-<span class="ind-body"><span class="ind-lb"><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Медицина<span class="ind-lbn">05</span></span><span class="ind-s">Запис пацієнтів і управління клініками</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
+<span class="ind-body"><span class="ind-lb"><span class="ind-lbn">05</span><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Медицина</span><span class="ind-s">Запис пацієнтів і управління клініками</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
 </a>
 <a href="#v2-cases" class="ind-card">
-<span class="ind-bg" role="img" aria-label="Фото: Меблі та фурнітура" style="background:linear-gradient(#141414a6,#141414a6),#3a3a3a url(./img/ind-furniture.jpg) center 55% / cover no-repeat"></span>
+<span class="ind-bg" role="img" aria-label="Фото: Меблі та фурнітура" style="background:#3a3a3a url(./img/ind-furniture.jpg) center 55% / cover no-repeat"></span>
 <span class="ind-no">06</span>
 <span class="ind-v">Меблі та фурнітура</span>
-<span class="ind-body"><span class="ind-lb"><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Меблі та фурнітура<span class="ind-lbn">06</span></span><span class="ind-s">Каталоги, конфігуратори й розрахунок вартості</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
+<span class="ind-body"><span class="ind-lb"><span class="ind-lbn">06</span><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Меблі та фурнітура</span><span class="ind-s">Каталоги й конфігуратори</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
 </a>
 <a href="#v2-cases" class="ind-card">
-<span class="ind-bg" role="img" aria-label="Фото: Промислова продукція" style="background:linear-gradient(#141414a6,#141414a6),#3a3a3a url(./img/ind-industrial.jpg) center / cover no-repeat"></span>
+<span class="ind-bg" role="img" aria-label="Фото: Промислова продукція" style="background:#3a3a3a url(./img/ind-industrial.jpg) center / cover no-repeat"></span>
 <span class="ind-no">07</span>
 <span class="ind-v">Промислова продукція</span>
-<span class="ind-body"><span class="ind-lb"><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Промислова продукція<span class="ind-lbn">07</span></span><span class="ind-s">Автоматизація виробництва та складу</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
+<span class="ind-body"><span class="ind-lb"><span class="ind-lbn">07</span><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Промислова продукція</span><span class="ind-s">Автоматизація виробництва та складу</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
 </a>
 <a href="#v2-cases" class="ind-card">
-<span class="ind-bg" role="img" aria-label="Фото: Логістика" style="background:linear-gradient(#141414a6,#141414a6),#3a3a3a url(./img/ind-logistics.jpg) center 50% / cover no-repeat"></span>
+<span class="ind-bg" role="img" aria-label="Фото: Логістика" style="background:#3a3a3a url(./img/ind-logistics.jpg) center 50% / cover no-repeat"></span>
 <span class="ind-no">08</span>
 <span class="ind-v">Логістика</span>
-<span class="ind-body"><span class="ind-lb"><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Логістика<span class="ind-lbn">08</span></span><span class="ind-s">Маршрути, вантажі й перевезення</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
+<span class="ind-body"><span class="ind-lb"><span class="ind-lbn">08</span><span style="width: 6px; height: 6px; background: #ffffff; flex: none;"></span>Логістика</span><span class="ind-s">Маршрути, вантажі й перевезення</span><span class="ind-btn"><span>Портфоліо в галузі</span><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></i></span></span>
 </a>
 </div>
 </div>

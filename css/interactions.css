@@ -4,7 +4,16 @@
    ========================================================================= */
 
 /* ---------- Галузі: стан керує JS (.on), без «провалів» між картками ---------- */
-.ind-lb{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Варіант B: замість скляної плашки — суцільна панель #141414 унизу відкритої картки */
+.ind-track{gap:4px!important}
+.ind-card .ind-body{top:auto!important;left:0!important;right:0!important;bottom:0!important;display:grid!important;grid-template-columns:minmax(0,1fr);align-items:end;column-gap:24px;row-gap:12px;padding:24px 28px;background:#141414}
+.ind-card .ind-lb{grid-column:1;margin:0!important}
+.ind-card .ind-s{grid-column:1;max-width:none}
+.ind-card .ind-btn{grid-column:1;margin:4px 0 0}
+@media (min-width:1600px){
+  .ind-card .ind-body{grid-template-columns:minmax(0,1fr) auto}
+  .ind-card .ind-btn{grid-column:2;grid-row:1 / span 2;margin:0}
+}
 @media (min-width:900px){
   .ind-track.js .ind-card{flex:0 0 96px!important;transition:flex-grow .5s cubic-bezier(.4,0,.2,1),flex-basis .5s cubic-bezier(.4,0,.2,1)!important}
   .ind-track.js .ind-card.on{flex:1 1 0!important}
@@ -14,12 +23,12 @@
   .ind-track.js .ind-card .ind-body{min-width:0!important}
   .ind-track.js .ind-card.on .ind-body{opacity:1!important;transition-delay:.35s!important}
   .ind-track.js .ind-card:not(.on) .ind-body{opacity:0!important;transition-delay:0s!important}
-  .ind-track.js .ind-card.on .ind-bg::after{background:linear-gradient(#000000b3,#00000026 45%,#000000b3)!important}
-  .ind-track.js .ind-card:not(.on) .ind-bg::after{background:#000000bf!important}
+  .ind-track.js .ind-card.on .ind-bg::after{background:transparent!important}
+  .ind-track.js .ind-card:not(.on) .ind-bg::after{background:#141414!important}
+  .ind-track.js .ind-card:not(.on):hover .ind-bg::after{background:#1f1f1f!important}
   .ind-track.js .ind-card.on .ind-v,.ind-track.js .ind-card.on .ind-no{opacity:0!important}
   .ind-track.js .ind-card:not(.on) .ind-v,.ind-track.js .ind-card:not(.on) .ind-no{opacity:1!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;color:#8a8a8a!important}
   .ind-track.js .ind-card:not(.on) .ind-v{transform:translateX(-50%) rotate(180deg)!important;color:#ffffff!important}
-  .ind-track.js .ind-card:not(.on):hover .ind-v{color:#e22121!important}
 }
 @media (min-width:900px) and (max-width:1439px){
   .ind-track.js .ind-card{flex-basis:64px!important}
