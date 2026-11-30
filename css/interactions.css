@@ -6,14 +6,21 @@
 /* ---------- Галузі: стан керує JS (.on), без «провалів» між картками ---------- */
 /* Варіант B: замість скляної плашки — суцільна панель #141414 унизу відкритої картки */
 .ind-track{gap:4px!important}
-.ind-card .ind-body{top:auto!important;left:0!important;right:0!important;bottom:0!important;display:grid!important;grid-template-columns:minmax(0,1fr);align-items:end;column-gap:24px;row-gap:12px;padding:24px 28px;background:#141414}
+.ind-card .ind-body{top:auto!important;left:0!important;right:0!important;bottom:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:24px;row-gap:12px;padding:24px 28px;background:#141414}
 .ind-card .ind-lb{grid-column:1;margin:0!important}
 .ind-card .ind-s{grid-column:1;max-width:none}
-.ind-card .ind-btn{grid-column:1;margin:4px 0 0}
-@media (min-width:1600px){
-  .ind-card .ind-body{grid-template-columns:minmax(0,1fr) auto}
-  .ind-card .ind-btn{grid-column:2;grid-row:1 / span 2;margin:0}
+.ind-card .ind-btn{grid-column:2;grid-row:1 / span 2;margin:0}
+@media (max-width:899px){
+  .ind-card .ind-body{grid-template-columns:minmax(0,1fr)}
+  .ind-card .ind-btn{grid-column:1;grid-row:auto;margin:4px 0 0}
 }
+/* «Детальніше»: заливка червоним справа наліво, як у .split */
+.ind-btn{position:relative;overflow:hidden;isolation:isolate;background:#ffffff;justify-self:start}
+.ind-btn>span{background:transparent!important;position:relative;z-index:1;transition:color .35s}
+.ind-btn i{position:relative;z-index:1}
+.ind-btn::before{content:"";position:absolute;top:0;right:0;bottom:0;width:0;background:#e22121;z-index:0;transition:width .45s cubic-bezier(.7,0,.2,1)}
+.ind-btn:hover::before,.ind-card:focus-visible .ind-btn::before{width:100%}
+.ind-btn:hover>span,.ind-card:focus-visible .ind-btn>span{color:#ffffff}
 @media (min-width:900px){
   .ind-track.js .ind-card{flex:0 0 96px!important;transition:flex-grow .5s cubic-bezier(.4,0,.2,1),flex-basis .5s cubic-bezier(.4,0,.2,1)!important}
   .ind-track.js .ind-card.on{flex:1 1 0!important}
