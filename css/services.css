@@ -134,3 +134,6 @@
 /* тач-екрани: ховера немає, тож кнопка «Дивитись кейс» видна завжди (сіра) */
 @media (hover:none),(pointer:coarse){.srv-case{transform:none}}
 .srv-media:focus-visible .srv-case{transform:none}
+
+/* адаптив (<1280): кількість проєктів не показуємо */
+@media (max-width:1279px){.srv-count{display:none}}
