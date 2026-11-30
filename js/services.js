@@ -9,9 +9,12 @@
     queued = false;
     var active = 0;
     rows.forEach(function (row, i) {
-      var cs = getComputedStyle(row), top = parseFloat(cs.top);
-      var line = cs.position === 'sticky' && !isNaN(top) ? top + 2 : window.innerHeight * 0.4;
-      if (row.getBoundingClientRect().top <= line) active = i;
+      var cs = getComputedStyle(row), top = parseFloat(cs.top), rect = row.getBoundingClientRect();
+      /* на екранах ширше 1920 сторінку масштабує html{zoom}: getBoundingClientRect дає масштабовані px,
+         а computed top — ні, тому переводимо top у ті самі одиниці */
+      var z = row.offsetHeight ? rect.height / row.offsetHeight : 1;
+      var line = cs.position === 'sticky' && !isNaN(top) ? top * z + 2 : window.innerHeight * 0.4;
+      if (rect.top <= line) active = i;
     });
     if (active === current) return;
     if (current > -1) rows[current].classList.remove('srv-on');
