@@ -520,9 +520,23 @@ img{max-width:100%}
 /* «Як ми працюємо» на малому планшеті й мобайлі (≤1023): без фото, кроки на всю ширину */
 @media (max-width:1023px){
   .sa-ph{display:none!important}
-  .sa-g > div:nth-child(2){grid-column:1 / -1!important}
+  .sa-g > div:nth-child(2){grid-column:1 / -1!important;padding-left:0!important}
 }
 @media (min-width:768px) and (max-width:1023px){
   /* кнопка під кроками — за шириною тексту (на всю ширину лише на мобайлі) */
   .sa-g .split{width:auto!important;align-self:flex-start}
+}
+
+/* меню (планшет і мобайл): біла панель, графітовий текст (02.12.2026) */
+@media (max-width:1279px){
+  body.nav-open .st-hd header nav{background:#ffffff!important}
+  body.nav-open .st-hd header nav a.h6-nv{color:#272727!important;border-bottom-color:#e4e4e4!important}
+  body.nav-open .st-hd header nav a.h6-nv:hover{color:#e22121!important}
+}
+@media (max-width:767px){
+  body.nav-open .st-hd header nav{border-color:#e4e4e4!important}
+  .st-hd nav a.nav-ic,.st-hd nav a.nav-soc{background:#f1f1f1!important;border-color:#f1f1f1!important;color:#272727!important}
+  .nav-soc svg [fill="#ffffff"]{fill:#272727}
+  .nav-soc svg [stroke="#ffffff"]{stroke:#272727}
+  .nav-soc svg [fill="#141414"]{fill:#f1f1f1}
 }

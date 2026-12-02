@@ -43,12 +43,12 @@
 .mo [data-mo="slide"].in{animation:moSlideL var(--mo-section) var(--mo-ease) both}
 .mo-d1{animation-delay:.07s!important}.mo-d2{animation-delay:.14s!important}.mo-d3{animation-delay:.21s!important}
 .mo-d4{animation-delay:.28s!important}.mo-d5{animation-delay:.35s!important}.mo-d6{animation-delay:.42s!important}
-.st a[data-mo="slide"]{animation-delay:.5s!important}
 .mo-stat{box-shadow:none!important}
 /* перший екран: макет вимикав анімацію в .st — повертаємо лише нашу */
 .mo .st h1.in{animation:moUp var(--mo-section) var(--mo-ease) both!important}
 .mo .st h1.in > span{animation:moFade var(--mo-el) var(--mo-out) .35s both!important}
-.mo .st [data-mo="slide"].in{animation:moSlideL var(--mo-section) var(--mo-ease) .5s both!important}
+/* плашка Clutch з'являється разом із заголовком, без затримки (02.12.2026) */
+.mo .st [data-mo="slide"].in{animation:moSlideL var(--mo-section) var(--mo-ease) both!important}
 .mo .in.mo-done{animation:none!important;clip-path:none!important;opacity:1!important}
 .mo h1.in.mo-done > span,.mo h2.in.mo-done > span{animation:none!important;opacity:1!important}
 .mo .st .in.mo-done,.mo .st h1.in.mo-done > span{animation:none!important}
