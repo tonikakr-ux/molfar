@@ -96,6 +96,8 @@
   var TRIGGER = 0.8;
   function reveal(el) {
     el.classList.add('in');
+    /* плашка Clutch стартує разом із H1 першого екрана, навіть якщо вона нижче лінії 80% */
+    if (el.matches('.st h1')) { var cl = document.querySelector('.st [data-mo="slide"]'); if (cl && !cl.classList.contains('in')) reveal(cl); }
     if (el.classList.contains('mo-stat') && !runStats.done) { runStats.done = true; runStats(); }
     var last = el.matches('h1, h2') && el.querySelector(':scope > span') ? el.querySelector(':scope > span') : el;
     last.addEventListener('animationend', function () { el.classList.add('mo-done'); }, { once: true });
@@ -105,6 +107,7 @@
     queued = false;
     var line = window.innerHeight * TRIGGER;
     pending = pending.filter(function (el) {
+      if (el.classList.contains('in')) return false;
       if (!el.offsetParent && el.tagName !== 'BODY') return true;
       var r = el.getBoundingClientRect();
       if (r.top < line && r.bottom > 0) { reveal(el); return false; }
