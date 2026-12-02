@@ -6,7 +6,6 @@
   root.classList.add('ldr-ready');
   var st = document.querySelector('.st');
   var digits = Array.prototype.slice.call(document.querySelectorAll('.ldr-d'));
-  var stage = document.querySelector('.ldr-stage');
   if (!st || digits.length !== 3) { root.classList.remove('ldr'); return; }
 
   var DUR = 1600, MAX = 3000;
@@ -34,7 +33,6 @@
     st.style.setProperty('--p', shown.toFixed(4));
     var s = String(Math.round(shown * 100)); while (s.length < 3) s = '0' + s;
     if (s !== last) { for (var i = 0; i < 3; i++) digits[i].textContent = s[i]; last = s; }
-    if (stage) stage.textContent = fontsOk && el > 300 ? '[ ФОТО ]' : '[ ШРИФТИ ]';
     if (shown < 1) { requestAnimationFrame(frame); return; }
     root.classList.add('ldr-out');
     try { sessionStorage.setItem('mf-ldr', '1'); } catch (e) {}
