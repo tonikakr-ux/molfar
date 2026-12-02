@@ -1,0 +1,93 @@
+/* =========================================================================
+   Molfar — лоадер у першому екрані (варіант L3, 02.12.2026)
+   Окремого екрана немає: перший екран показується в стані «завантажується».
+   Фото відкривається знизу рівно на стільки, скільки відсотків; по краю фото
+   їде червона лінія; у слоті H1 рахуються цифри 000→100. На 100 цифри йдуть
+   у маску, з'являються H1, хедер, Clutch і бокова панель / нижні кнопки.
+   Клас .ldr на <html> ставить інлайн-скрипт до першого кадру (лише перший
+   візит за сесію, не при «менше руху»); js/loader.js рахує відсоток (--p),
+   ставить .ldr-out на 100 і знімає все через 2.6 с. Без JS — звичайний екран.
+   ========================================================================= */
+.ldr-line,.ldr-stage,.ldr-cnt{display:none}
+
+/* ---- стан «завантажується» ---- */
+.ldr .st{overflow:hidden!important}
+.ldr .st .pst,.ldr .st .sh{clip-path:inset(calc((1 - var(--p,0)) * 100%) 0 0 0)}
+.ldr .st .pst{transform:scale(1.08);transform-origin:60% 50%}
+.ldr.ldr-go .st .pst{transform:scale(1);transition:transform 3.6s var(--mo-out)}
+.ldr .st .grain{opacity:0}
+
+.ldr .ldr-line{display:block;position:absolute;left:0;right:0;z-index:5;height:2px;background:#e22121;pointer-events:none;
+  top:calc((1 - var(--p,0)) * 100% - 1px);transform-origin:0 50%}
+.ldr .ldr-stage{display:block;position:absolute;right:var(--pad-x);z-index:5;pointer-events:none;
+  top:max(104px,calc((1 - var(--p,0)) * 100% - 24px));
+  font-size:12px;line-height:120%;font-weight:500;letter-spacing:.04em;color:#8a8a8a;
+  animation:ldrFade .25s var(--mo-out) .15s both!important}
+
+.ldr .ldr-cnt{display:flex;flex-direction:column;gap:8px;position:absolute;left:0;bottom:0;pointer-events:none}
+.ldr-lbl,.ldr-num{display:flex;overflow:hidden}
+.ldr-lbl > span{display:block;font-size:12px;line-height:120%;font-weight:500;letter-spacing:.04em;color:#8a8a8a}
+:root .ldr-num{align-items:flex-start;font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:80px;line-height:100%;letter-spacing:-.04em;color:#ffffff}
+.ldr-d{display:block;width:.64em;text-align:center}
+:root .ldr-pc{display:block;font-size:32px;line-height:100%;color:#e22121;margin:4px 0 0 4px;letter-spacing:0}
+
+/* поява лічильника: з маски, розряди по черзі */
+/* у макеті .st * {animation:none!important} — тому тут теж !important */
+.ldr .ldr-lbl > span,.ldr .ldr-d,.ldr .ldr-pc{animation:ldrIn .45s var(--mo-ease) both!important}
+.ldr .ldr-d:nth-child(2){animation-delay:.04s!important}
+.ldr .ldr-d:nth-child(3){animation-delay:.08s!important}
+.ldr .ldr-pc{animation-delay:.12s!important}
+
+/* поки вантажиться — сховано все, крім лого */
+.ldr:not(.ldr-out) .st h1{animation:none!important;clip-path:inset(100% 0 0 0)!important}
+.ldr:not(.ldr-out) .st h1 > span{animation:none!important;opacity:0!important}
+.ldr:not(.ldr-out) .st [data-mo="slide"]{animation:none!important;opacity:0!important}
+.ldr .st-hd header nav > *,.ldr .st-hd header > div,.ldr .st-hd .nav-burger{opacity:0;transform:translateY(-12px)}
+.ldr .rb-stack{transform:translateX(calc(100% + 24px))}
+
+/* ---- 100%: лічильник іде, перший екран збирається ---- */
+.ldr-out .ldr-line{transform:scaleX(0);transition:transform .45s var(--mo-ease) .1s}
+.ldr-out .ldr-stage{opacity:0;transition:opacity .25s var(--mo-out)}
+.ldr-out .ldr-lbl > span,.ldr-out .ldr-d,.ldr-out .ldr-pc{transform:translateY(-120%);transition:transform .45s var(--mo-ease) .05s;animation:none!important}
+.ldr-out .ldr-d:nth-child(1){transition-delay:.1s}
+.ldr-out .ldr-d:nth-child(2){transition-delay:.14s}
+.ldr-out .ldr-d:nth-child(3){transition-delay:.18s}
+.ldr-out .ldr-pc{transition-delay:.22s}
+
+.ldr-out .st h1.in{animation-delay:.35s!important}
+.ldr-out .st h1.in > span{animation-delay:.7s!important}
+.ldr-out .st [data-mo="slide"].in{animation-delay:.85s!important}
+.ldr-out .st .grain{opacity:1;transition:opacity .7s var(--mo-out) .35s}
+
+.ldr-out .st-hd header nav > *,.ldr-out .st-hd header > div,.ldr-out .st-hd .nav-burger{opacity:1;transform:none;
+  transition:opacity .45s var(--mo-out),transform .45s var(--mo-ease)}
+.ldr-out .st-hd header nav > :nth-child(1){transition-delay:.25s}
+.ldr-out .st-hd header nav > :nth-child(2){transition-delay:.32s}
+.ldr-out .st-hd header nav > :nth-child(3){transition-delay:.39s}
+.ldr-out .st-hd header nav > :nth-child(4){transition-delay:.46s}
+.ldr-out .st-hd header nav > :nth-child(5){transition-delay:.53s}
+.ldr-out .st-hd header nav > :nth-child(n+6){transition-delay:.6s}
+.ldr-out .st-hd header > div,.ldr-out .st-hd .nav-burger{transition-delay:.6s}
+.ldr-out .rb-stack{transform:none;transition:transform .45s var(--mo-ease) 1.15s}
+
+@keyframes ldrIn{from{transform:translateY(110%)}to{transform:none}}
+@keyframes ldrFade{from{opacity:0}to{opacity:1}}
+
+/* ---- адаптив ---- */
+@media (max-width:1279px){
+  :root .ldr-num{font-size:72px}
+  :root .ldr-pc{font-size:28px}
+}
+@media (max-width:767px){
+  /* лінія й етап рахуються від висоти першого екрана (100svh) */
+  .ldr .ldr-stage{right:var(--pad-x);top:max(80px,calc((1 - var(--p,0)) * 100% - 24px))}
+  :root .ldr-num{font-size:64px}
+  :root .ldr-pc{font-size:24px}
+  .ldr-lbl > span{font-size:12px}
+}
+@media (max-width:359px){
+  :root .ldr-num{font-size:56px}
+}
+
+/* якщо меню відкрили під час завантаження — пункти видно одразу */
+.ldr body.nav-open .st-hd header nav > *,.ldr body.nav-open .st-hd header > div,.ldr body.nav-open .rb-stack{opacity:1;transform:none}
