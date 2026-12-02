@@ -19,9 +19,13 @@
   /* однакова висота рядка: усе, що лишається під стопкою, від 260 до 400px.
      / --z — бо на екранах >1920 сторінку масштабує html{zoom} */
   --srv-h:clamp(260px, calc(100vh / var(--z,1) - var(--srv-top) - (var(--n) - 1) * var(--srv-step) - 16px), 400px);
+  /* пауза на кожній картці: стільки ще треба проскролити, поки відкрита картка стоїть на місці,
+     перш ніж під'їде наступна. Без неї картка змінювалась кожні ~200px скролу — не встигали прочитати
+     й побачити кейс. Рядок сітки вищий за картку на цю величину, сама картка лишається --srv-h */
+  --srv-hold:clamp(240px, calc(50vh / var(--z,1)), 480px);
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  grid-template-rows:repeat(var(--n),var(--srv-h)) 240px;
+  grid-template-rows:repeat(var(--n),calc(var(--srv-h) + var(--srv-hold))) 240px;
 }
 .srv-wrap{grid-column:1;margin-bottom:calc((var(--n) - 1 - var(--i)) * var(--srv-step));pointer-events:none}
 .srv-row{
@@ -106,7 +110,7 @@
 
 /* ======================= ПЛАНШЕТ (768–1023) ======================= */
 @media (min-width:768px) and (max-width:1023px){
-  .srv-list{--srv-ttl:24px;--srv-h:180px}
+  .srv-list{--srv-ttl:24px;--srv-h:180px;--srv-hold:clamp(160px, 30vh, 320px)}
   .srv-row{
     grid-template-columns:minmax(0,1fr) 40px;
     grid-template-areas:"head head" "chips go";
