@@ -20,16 +20,15 @@
 .ldr .ldr-line{display:block;position:absolute;left:0;right:0;z-index:5;height:2px;background:#e22121;pointer-events:none;
   top:calc((1 - var(--p,0)) * 100% - 1px);transform-origin:0 50%}
 
-.ldr .ldr-cnt{display:flex;flex-direction:column;gap:8px;position:absolute;left:0;bottom:0;pointer-events:none}
-.ldr-lbl,.ldr-num{display:flex;overflow:hidden}
-.ldr-lbl > span{display:block;font-size:12px;line-height:120%;font-weight:500;letter-spacing:.04em;color:#8a8a8a}
+.ldr .ldr-cnt{display:flex;flex-direction:column;position:absolute;left:0;bottom:0;pointer-events:none}
+.ldr-num{display:flex;overflow:hidden}
 :root .ldr-num{align-items:flex-start;font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:80px;line-height:100%;letter-spacing:-.04em;color:#ffffff}
 .ldr-d{display:block;width:.64em;text-align:center}
 :root .ldr-pc{display:block;font-size:32px;line-height:100%;color:#e22121;margin:4px 0 0 4px;letter-spacing:0}
 
 /* поява лічильника: з маски, розряди по черзі */
 /* у макеті .st * {animation:none!important} — тому тут теж !important */
-.ldr .ldr-lbl > span,.ldr .ldr-d,.ldr .ldr-pc{animation:ldrIn .45s var(--mo-ease) both!important}
+.ldr .ldr-d,.ldr .ldr-pc{animation:ldrIn .45s var(--mo-ease) both!important}
 .ldr .ldr-d:nth-child(2){animation-delay:.04s!important}
 .ldr .ldr-d:nth-child(3){animation-delay:.08s!important}
 .ldr .ldr-pc{animation-delay:.12s!important}
@@ -43,7 +42,7 @@
 
 /* ---- 100%: лічильник іде, перший екран збирається ---- */
 .ldr-out .ldr-line{transform:scaleX(0);transition:transform .45s var(--mo-ease) .1s}
-.ldr-out .ldr-lbl > span,.ldr-out .ldr-d,.ldr-out .ldr-pc{transform:translateY(-120%);transition:transform .45s var(--mo-ease) .05s;animation:none!important}
+.ldr-out .ldr-d,.ldr-out .ldr-pc{transform:translateY(-120%);transition:transform .45s var(--mo-ease) .05s;animation:none!important}
 .ldr-out .ldr-d:nth-child(1){transition-delay:.1s}
 .ldr-out .ldr-d:nth-child(2){transition-delay:.14s}
 .ldr-out .ldr-d:nth-child(3){transition-delay:.18s}
@@ -77,7 +76,6 @@
   /* лінія рахується від висоти першого екрана (100svh) */
   :root .ldr-num{font-size:64px}
   :root .ldr-pc{font-size:24px}
-  .ldr-lbl > span{font-size:12px}
 }
 @media (max-width:359px){
   :root .ldr-num{font-size:56px}
