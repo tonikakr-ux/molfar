@@ -45,7 +45,7 @@ img{max-width:100%}
 .tk-grid{width:auto!important}
 
 /* Довгі тексти — body-long (150%) */
-#v2-seo p,#v2-faq details p{line-height:150%!important}
+#v2-seo p,#v2-faq details p{line-height:var(--line-height-long)!important}
 
 /* ---------- ≥1600: колонка 1440 і обмеження рядка (колишній 1920.html) ---------- */
 @media (min-width:1600px){
@@ -94,8 +94,8 @@ img{max-width:100%}
 
   /* сервіси */
   #v2-services .wrap{height:auto!important}
-  .sx-list{grid-template-columns:minmax(0,1fr)!important}
-  .sx-list li:nth-last-child(2) a{border-bottom:0!important}
+  
+  
 
   /* портфоліо */
   .pf-head{flex-wrap:wrap;padding-bottom:var(--space-12)!important}
@@ -154,8 +154,7 @@ img{max-width:100%}
 /* ====================== ШИРОКИЙ ПЛАНШЕТ (1024–1279) ====================== */
 @media (min-width:1024px) and (max-width:1279px){
   /* колонка мітки вужча: заголовку більше місця */
-  .wrap:not(.sa-g) > div:has(> div > .ey) > div:first-child,
-  #v2-about .wrap:first-child > div:first-child,#v2-faq .wrap > div:first-child,#v2-seo .wrap > div:first-child{width:200px!important;flex:0 0 200px!important}
+  .wrap:not(.sa-g) > div:has(> div > .ey) > div:first-child,#v2-about .wrap:first-child > div:first-child,#v2-faq .wrap > div:first-child,#v2-seo .wrap > div:first-child{width:200px!important;flex:0 0 200px!important}
   .pf-head .ey{width:200px!important}
   #v2-partners > div:first-child{grid-template-columns:200px minmax(0,1fr)!important}
   #v2-partners > a.split{margin-left:var(--space-55)!important}
@@ -169,10 +168,8 @@ img{max-width:100%}
 /* =========================== ≤1023: вузький планшет =========================== */
 @media (max-width:1023px){
   /* шапки секцій «мітка | заголовок | кнопка» → у стовпчик */
-  .wrap:not(.sa-g) > div:has(> div > .ey),
-  #v2-faq .wrap,#v2-seo .wrap,#v2-about .wrap:first-child{flex-wrap:wrap!important;row-gap:var(--space-4)!important}
-  .wrap:not(.sa-g) > div:has(> div > .ey) > div:first-child,
-  #v2-faq .wrap > div:first-child,#v2-seo .wrap > div:first-child,#v2-about .wrap:first-child > div:first-child{width:100%!important;flex:0 0 100%!important}
+  .wrap:not(.sa-g) > div:has(> div > .ey),#v2-faq .wrap,#v2-seo .wrap,#v2-about .wrap:first-child{flex-wrap:wrap!important;row-gap:var(--space-4)!important}
+  .wrap:not(.sa-g) > div:has(> div > .ey) > div:first-child,#v2-faq .wrap > div:first-child,#v2-seo .wrap > div:first-child,#v2-about .wrap:first-child > div:first-child{width:100%!important;flex:0 0 100%!important}
   #v2-faq .wrap > div:nth-child(2),#v2-seo .wrap > div:nth-child(2){flex:1 1 100%!important;max-width:100%!important}
   .wrap:not(.sa-g) > div:has(> div > .ey) > h2{flex:1 1 0!important;min-width:0}
 
@@ -190,9 +187,9 @@ img{max-width:100%}
   .st > div.pos-b76{right:var(--pad-x);width:auto!important;bottom:168px!important}
   .st > div.pos-b57{left:var(--pad-x)!important;right:auto!important;bottom:40px!important;max-width:calc(100% - 2 * var(--pad-x))}
   /* послуги: фото зверху, все в одну колонку (як на мобайлі) */
-  .sx-open{grid-template-columns:minmax(0,1fr)!important;row-gap:var(--space-5)}
-  .sx-open > *{grid-column:1 / -1!important}
-  .sx-ph2{min-height:240px!important}
+  
+  
+  
 
   /* форма: поля в одну колонку */
   .fd > div:first-child > div:first-child{height:360px!important}
@@ -250,9 +247,9 @@ img{max-width:100%}
   /* сервіси */
   #v2-services summary{padding:var(--space-5)!important;gap:var(--space-4)!important}
   #v2-services .ttl{font-size:20px!important}
-  .sx-open{grid-template-columns:minmax(0,1fr)!important;row-gap:var(--space-5);padding:0 var(--space-5) var(--space-5)!important}
-  .sx-open > *{grid-column:1 / -1!important}
-  .sx-ph2{min-height:180px!important}
+  
+  
+  
 
   /* портфоліо */
   .pf-head{padding-bottom:var(--space-8)!important}
@@ -279,7 +276,7 @@ img{max-width:100%}
   .tk-tabs .tc-tab{flex:none;padding:0 var(--space-3)!important}
   .tk-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .ai-row{flex-direction:column;align-items:flex-start!important;gap:var(--space-4)!important}
-  .ai-row .mq2{width:100%;flex:none}
+  
 
   /* як ми працюємо */
   #v2-process-compact{padding:var(--section-padding-y) 0!important}
@@ -343,7 +340,7 @@ img{max-width:100%}
   .ind-track.m-b .ind-card.on .ind-body > *{animation:indIn .4s cubic-bezier(.2,.7,.2,1) both}
   @keyframes indIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .ind-track.m-b ~ .ind-ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-4);margin-top:calc(-1 * var(--space-4))}
-  .ind-cnt{font-size:14px;line-height:120%;color:var(--muted-text-color);white-space:nowrap}
+  .ind-cnt{font-size:14px;line-height:var(--line-height-base);color:var(--muted-text-color);white-space:nowrap}
   .ind-cnt b{color:var(--main-text-color);font-weight:500}
   .ind-prog{display:block;height:2px;background:var(--gray-84-bg-color)}
   .ind-prog i{display:block;height:2px;width:12.5%;background:var(--main-color);transition:width .35s cubic-bezier(.4,0,.2,1)}
@@ -380,7 +377,7 @@ img{max-width:100%}
   body.nav-open::after{content:"";position:fixed;inset:0;z-index:44;background:rgba(20,20,20,.64)}
   /* «Обговорити проєкт» уже є в хедері, тож у меню лише кабінет і мова */
   .nav-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);margin-top:var(--space-5)}
-  .nav-ic{display:flex;align-items:center;gap:var(--space-3);min-height:48px;padding:var(--space-3) var(--space-4);background:var(--gray-15-bg-color);border:1px solid var(--gray-22-border-color);color:var(--inverse-text-color);font-size:14px;line-height:120%;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+  .nav-ic{display:flex;align-items:center;gap:var(--space-3);min-height:48px;padding:var(--space-3) var(--space-4);background:var(--gray-15-bg-color);border:1px solid var(--gray-22-border-color);color:var(--inverse-text-color);font-size:14px;line-height:var(--line-height-base);text-decoration:none;box-sizing:border-box;white-space:nowrap}
   .nav-ic svg{flex:none}
 
   /* ---------- нижня плаваюча панель: меню | стікі-кнопки ---------- */

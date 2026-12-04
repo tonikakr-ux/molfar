@@ -23,9 +23,9 @@
 
 .ldr .ldr-cnt{display:flex;flex-direction:column;position:absolute;left:0;bottom:0;pointer-events:none}
 .ldr-num{display:flex;overflow:hidden}
-:root .ldr-num{align-items:flex-start;font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:80px;line-height:100%;letter-spacing:-.04em;color:var(--inverse-text-color)}
+:root .ldr-num{align-items:flex-start;font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:80px;line-height:var(--line-height-base);letter-spacing:-.04em;color:var(--inverse-text-color)}
 .ldr-d{display:block;width:.64em;text-align:center}
-:root .ldr-pc{display:block;font-size:32px;line-height:100%;color:var(--accent-text-color);margin:var(--space-1) 0 0 var(--space-1);letter-spacing:0}
+:root .ldr-pc{display:block;font-size:32px;line-height:var(--line-height-base);color:var(--accent-text-color);margin:var(--space-1) 0 0 var(--space-1);letter-spacing:0}
 
 /* поява лічильника: з маски, розряди по черзі */
 /* у макеті .st * {animation:none!important} — тому тут теж !important */
@@ -61,7 +61,7 @@
 .ldr-out .st-hd header nav > :nth-child(3){transition-delay:.39s}
 .ldr-out .st-hd header nav > :nth-child(4){transition-delay:.46s}
 .ldr-out .st-hd header nav > :nth-child(5){transition-delay:.53s}
-.ldr-out .st-hd header nav > :nth-child(n+6){transition-delay:.6s}
+.ldr-out .st-hd header nav > :nth-child(n/**/+6){transition-delay:.6s}
 .ldr-out .st-hd header > div,.ldr-out .st-hd .nav-burger,.ldr-out .st-hd .ai-m{transition-delay:.6s}
 .ldr-out .rb-stack{transform:none;transition:transform .45s var(--mo-ease) 1.15s}
 

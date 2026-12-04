@@ -42,8 +42,8 @@
 /* плашка Clutch на першому екрані */
 .mo [data-mo="slide"]{opacity:0}
 .mo [data-mo="slide"].in{animation:moSlideL var(--mo-section) var(--mo-ease) both}
-.mo-d1{animation-delay:.07s!important}.mo-d2{animation-delay:.14s!important}.mo-d3{animation-delay:.21s!important}
-.mo-d4{animation-delay:.28s!important}.mo-d5{animation-delay:.35s!important}.mo-d6{animation-delay:.42s!important}
+
+
 .mo-stat{box-shadow:none!important}
 /* перший екран: макет вимикав анімацію в .st — повертаємо лише нашу */
 .mo .st h1.in{animation:moUp var(--mo-section) var(--mo-ease) both!important}

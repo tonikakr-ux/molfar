@@ -46,11 +46,11 @@
 .srv-main{display:flex;flex-direction:column;min-width:0}
 /* номер над назвою: тонкий, світло-сірий, у форматі /01 */
 .srv-head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1)}
-.srv-num{font-size:12px;font-weight:300;line-height:120%;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--gray-62-text-color);transition:color .25s cubic-bezier(.7,0,.2,1)}
+.srv-num{font-size:12px;font-weight:300;line-height:var(--line-height-base);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--gray-62-text-color);transition:color .25s cubic-bezier(.7,0,.2,1)}
 .srv-on .srv-num{color:var(--accent-text-color)}
 
 /* NAMU Pro має одне накреслення, тому «жирніше» — тонким обведенням кольором тексту */
-.srv-ttl{margin:0;font-size:var(--srv-ttl);line-height:120%}
+.srv-ttl{margin:0;font-size:var(--srv-ttl);line-height:var(--line-height-base)}
 .srv-ttl a{-webkit-text-stroke:.5px currentColor}
 .srv-ttl a{display:inline-block;white-space:nowrap;color:var(--main-text-color);text-decoration:none;transition:color .25s cubic-bezier(.7,0,.2,1),transform .45s cubic-bezier(.7,0,.2,1)}
 @media (hover:hover) and (pointer:fine){
@@ -60,7 +60,7 @@
 
 /* підпослуги тегами; до 6 видно всі, далі «+N». Починаються нижче смужки, тож у стопці не визирають */
 .srv-chips{display:flex;flex-wrap:wrap;gap:var(--space-1);max-width:520px;margin-top:var(--space-6)}
-.srv-chip{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-3);background:var(--card-bg-color);color:var(--main-text-color);font-size:14px;line-height:120%;text-decoration:none;transition:background .2s,color .2s}
+.srv-chip{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-3);background:var(--card-bg-color);color:var(--main-text-color);font-size:14px;line-height:var(--line-height-base);text-decoration:none;transition:background .2s,color .2s}
 .srv-chip--more{color:var(--second-text-color)}
 .srv-on .srv-chip{background:var(--bg-color)}
 @media (hover:hover) and (pointer:fine){
@@ -68,7 +68,7 @@
 }
 
 /* кількість проєктів: правий верхній кут картки */
-.srv-count{position:absolute;top:var(--srv-pt);right:40px;font-size:12px;font-weight:500;line-height:120%;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-62-text-color)}
+.srv-count{position:absolute;top:var(--srv-pt);right:40px;font-size:12px;font-weight:500;line-height:var(--line-height-base);letter-spacing:.04em;text-transform:uppercase;color:var(--gray-62-text-color)}
 
 /* фото кейсу й стрілка: по центру картки по висоті; стрілка — на рівні низу фото */
 .srv-side{grid-column:2 / 4;align-self:center;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) 40px;column-gap:var(--space-6);align-items:end;min-width:0}

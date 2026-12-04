@@ -11,8 +11,7 @@
 @media (min-width:1280px){
   .st-hd header nav[aria-label]{gap:var(--space-6)!important}
   .st-hd header nav a.h6-nv{position:relative;text-decoration:none!important;transition:color .25s var(--mo-ease)}
-  .st-hd header nav a.h6-nv::before,
-  .st-hd header nav a.h6-nv::after{content:"";position:absolute;top:50%;width:4px;height:16px;margin-top:calc(-1 * var(--space-2));box-sizing:border-box;
+  .st-hd header nav a.h6-nv::before,.st-hd header nav a.h6-nv::after{content:"";position:absolute;top:50%;width:4px;height:16px;margin-top:calc(-1 * var(--space-2));box-sizing:border-box;
     border:2px solid var(--border-active-color);opacity:0;pointer-events:none;
     transition:transform .45s var(--mo-ease),opacity .2s var(--mo-out),border-color .3s var(--mo-ease) .3s}
   /* старт: обидві половинки в центрі пункту, разом — квадрат 8×8 */
@@ -22,19 +21,14 @@
 }
 @media (min-width:1280px) and (hover:hover) and (pointer:fine){
   .st-hd header nav a.h6-nv:hover{color:var(--inverse-text-color)!important}
-  .st-hd header nav a.h6-nv:hover::before,
-  .st-hd header nav a.h6-nv:hover::after{opacity:1;transform:translateX(0);border-color:var(--white-border-color)}
+  .st-hd header nav a.h6-nv:hover::before,.st-hd header nav a.h6-nv:hover::after{opacity:1;transform:translateX(0);border-color:var(--white-border-color)}
   .st-hd header nav:has(a.h6-nv:hover) a.h6-nv:not(:hover){color:var(--muted-text-color)!important}
   .st-hd header nav a.h6-nv:hover svg{transform:rotate(135deg);color:var(--accent-text-color)}
   /* клавіатура: той самий кінцевий стан без анімації */
-  .st-hd header nav a.h6-nv:focus-visible::before,
-  .st-hd header nav a.h6-nv:focus-visible::after{opacity:1;transform:none;border-color:var(--white-border-color);transition:none}
+  .st-hd header nav a.h6-nv:focus-visible::before,.st-hd header nav a.h6-nv:focus-visible::after{opacity:1;transform:none;border-color:var(--white-border-color);transition:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .st-hd header nav a.h6-nv,
-  .st-hd header nav a.h6-nv::before,
-  .st-hd header nav a.h6-nv::after,
-  .st-hd header nav a.h6-nv svg{transition:none!important}
+  .st-hd header nav a.h6-nv,.st-hd header nav a.h6-nv::before,.st-hd header nav a.h6-nv::after,.st-hd header nav a.h6-nv svg{transition:none!important}
 }
 
 /* ---------- 1280–1439: щоб усе влазило ----------

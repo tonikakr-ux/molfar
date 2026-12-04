@@ -141,6 +141,13 @@
   --white-border-color: #ffffff;
   --white-shadow-color: #ffffff;
 
+  /* Типографіка: база 16px / 120% */
+  --font-main: "e-Ukraine", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-accent: "NAMU Pro", "e-Ukraine", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-size-base: 16px;
+  --line-height-base: 120%;
+  --line-height-long: 150%;
+
   /* Радіуси */
   --small-radius: 0;
   --main-radius: 0;

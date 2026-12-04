@@ -19,7 +19,7 @@
   body.nav-open .st-hd header nav .nav-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--mo-ease)}
   body.nav-open .st-hd header nav.svc-open .nav-sub{grid-template-rows:1fr}
   .nav-sub > ul{min-height:0;overflow:hidden;list-style:none;margin:0;padding:0}
-  .nav-sub a{display:block;padding:var(--space-3) 0 var(--space-3) var(--space-4);font-size:14px;line-height:120%;color:var(--main-text-color)!important;text-decoration:none;border-bottom:1px solid var(--gray-89-border-color)}
+  .nav-sub a{display:block;padding:var(--space-3) 0 var(--space-3) var(--space-4);font-size:14px;line-height:var(--line-height-base);color:var(--main-text-color)!important;text-decoration:none;border-bottom:1px solid var(--gray-89-border-color)}
   .st-hd header nav > a.h6-nv[aria-controls] svg{transition:transform .25s var(--mo-ease)}
   .st-hd header nav.svc-open > a.h6-nv[aria-controls] svg{transform:rotate(45deg)}
 }
@@ -47,9 +47,9 @@
   /* пункти */
   body.nav-open .st-hd header nav a.h6-nv{display:grid!important;grid-template-columns:48px minmax(0,1fr) 24px;align-items:center;gap:0!important;height:auto!important;
     padding:var(--space-6) 0!important;border-bottom:1px solid var(--gray-19-border-color)!important;color:var(--inverse-text-color)!important;text-decoration:none!important;white-space:normal;
-    font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:32px!important;line-height:120%;text-transform:uppercase;letter-spacing:-.01em;
+    font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:32px!important;line-height:var(--line-height-base);text-transform:uppercase;letter-spacing:-.01em;
     counter-increment:nv;animation:mmIn .45s var(--mo-ease) both}
-  body.nav-open .st-hd header nav a.h6-nv::before{content:"/0" counter(nv);font-family:"e-Ukraine",Arial,sans-serif!important;font-size:12px;font-weight:300;line-height:120%;letter-spacing:0;text-transform:none;color:var(--muted-text-color)}
+  body.nav-open .st-hd header nav a.h6-nv::before{content:"/0" counter(nv);font-family:"e-Ukraine",Arial,sans-serif!important;font-size:12px;font-weight:300;line-height:var(--line-height-base);letter-spacing:0;text-transform:none;color:var(--muted-text-color)}
   body.nav-open .st-hd header nav a.h6-nv svg{width:24px;height:24px;justify-self:end}
   body.nav-open .st-hd header nav a.h6-nv:hover{color:var(--inverse-text-color)!important;text-decoration:none!important}
   body.nav-open .st-hd header nav.svc-open > a.h6-nv[aria-controls]{border-bottom-color:transparent!important}
@@ -58,7 +58,7 @@
   body.nav-open .st-hd header nav a.h6-nv:nth-of-type(3){animation-delay:.14s}
   body.nav-open .st-hd header nav a.h6-nv:nth-of-type(4){animation-delay:.21s}
   body.nav-open .st-hd header nav a.h6-nv:nth-of-type(5){animation-delay:.28s}
-  body.nav-open .st-hd header nav a.h6-nv:nth-of-type(n+6){animation-delay:.35s}
+  body.nav-open .st-hd header nav a.h6-nv:nth-of-type(n/**/+6){animation-delay:.35s}
 
   /* дропдаун послуг: лише назви */
   .nav-sub > ul{border-bottom:1px solid var(--gray-19-border-color);padding-left:var(--space-12)}
@@ -73,7 +73,7 @@
   /* закріплений низ: кнопка на всю ширину, під нею іконки дій */
   body.nav-open .st-hd header nav::after{content:"";position:fixed;left:0;right:0;bottom:0;z-index:2;height:calc(220px + env(safe-area-inset-bottom));background:var(--dark-bg-color);border-top:1px solid var(--gray-19-border-color);pointer-events:none}
   body.nav-open .st-hd header nav .nav-cta{display:grid;grid-template-columns:minmax(0,1fr) 56px;position:fixed;left:20px;right:20px;bottom:calc(148px + env(safe-area-inset-bottom));z-index:3;height:56px;text-decoration:none}
-  .nav-cta__l{display:flex;align-items:center;padding:0 var(--space-5);background:var(--card-bg-color);color:var(--main-text-color)!important;font-size:16px;line-height:120%;white-space:nowrap}
+  .nav-cta__l{display:flex;align-items:center;padding:0 var(--space-5);background:var(--card-bg-color);color:var(--main-text-color)!important;font-size:16px;line-height:var(--line-height-base);white-space:nowrap}
   .nav-cta__t{display:grid;place-items:center;background:var(--main-color);color:var(--inverse-text-color)!important}
   body.nav-open .st-hd header nav .nav-social{position:fixed;left:20px;right:20px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:3;margin:0}
   .st-hd nav a.nav-soc{min-height:48px;background:var(--graphite-bg-color)!important;border-color:var(--border-strong-color)!important;color:var(--inverse-text-color)!important}

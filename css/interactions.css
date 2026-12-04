@@ -159,7 +159,7 @@ details.fq > summary:hover svg{color:var(--accent-text-color)}
 .ai-ex-btn:hover img{opacity:1;transform:scale(1.08)}
 }
 .ai-ex-btn:focus-visible{outline:2px solid var(--border-active-color);outline-offset:2px}
-.ai-toast{position:fixed;left:50%;bottom:32px;z-index:1000;max-width:calc(100% - 32px);padding:var(--space-3) var(--space-5);background:var(--gray-12-bg-color);border:1px solid var(--divider-dark-color);border-left:2px solid var(--border-active-color);color:var(--inverse-text-color);font-size:14px;line-height:140%;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.ai-toast{position:fixed;left:50%;bottom:32px;z-index:1000;max-width:calc(100% - 32px);padding:var(--space-3) var(--space-5);background:var(--gray-12-bg-color);border:1px solid var(--divider-dark-color);border-left:2px solid var(--border-active-color);color:var(--inverse-text-color);font-size:14px;line-height:var(--line-height-base);transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .ai-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:480px){.ai-ex-b{gap:var(--space-1)}.ai-ex-btn{width:44px}}
 @media (prefers-reduced-motion:reduce){.ai-ex-btn img,.ai-toast{transition:none}}
