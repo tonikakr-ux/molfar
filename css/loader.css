@@ -37,7 +37,7 @@
 .ldr:not(.ldr-out) .st h1{animation:none!important;clip-path:inset(100% 0 0 0)!important}
 .ldr:not(.ldr-out) .st h1 > span{animation:none!important;opacity:0!important}
 .ldr:not(.ldr-out) .st [data-mo="slide"]{animation:none!important;opacity:0!important}
-.ldr .st-hd header nav > *,.ldr .st-hd header > div,.ldr .st-hd .nav-burger{opacity:0;transform:translateY(-12px)}
+.ldr .st-hd header nav > *,.ldr .st-hd header > div,.ldr .st-hd .nav-burger,.ldr .st-hd .ai-m{opacity:0;transform:translateY(-12px)}
 .ldr .rb-stack{transform:translateX(calc(100% + 24px))}
 
 /* ---- 100%: лічильник іде, перший екран збирається ---- */
@@ -53,7 +53,7 @@
 .ldr-out .st [data-mo="slide"].in{animation-delay:.85s!important}
 .ldr-out .st .grain{opacity:1;transition:opacity .7s var(--mo-out) .35s}
 
-.ldr-out .st-hd header nav > *,.ldr-out .st-hd header > div,.ldr-out .st-hd .nav-burger{opacity:1;transform:none;
+.ldr-out .st-hd header nav > *,.ldr-out .st-hd header > div,.ldr-out .st-hd .nav-burger,.ldr-out .st-hd .ai-m{opacity:1;transform:none;
   transition:opacity .45s var(--mo-out),transform .45s var(--mo-ease)}
 .ldr-out .st-hd header nav > :nth-child(1){transition-delay:.25s}
 .ldr-out .st-hd header nav > :nth-child(2){transition-delay:.32s}
@@ -61,7 +61,7 @@
 .ldr-out .st-hd header nav > :nth-child(4){transition-delay:.46s}
 .ldr-out .st-hd header nav > :nth-child(5){transition-delay:.53s}
 .ldr-out .st-hd header nav > :nth-child(n+6){transition-delay:.6s}
-.ldr-out .st-hd header > div,.ldr-out .st-hd .nav-burger{transition-delay:.6s}
+.ldr-out .st-hd header > div,.ldr-out .st-hd .nav-burger,.ldr-out .st-hd .ai-m{transition-delay:.6s}
 .ldr-out .rb-stack{transform:none;transition:transform .45s var(--mo-ease) 1.15s}
 
 @keyframes ldrIn{from{transform:translateY(110%)}to{transform:none}}

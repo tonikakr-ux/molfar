@@ -42,7 +42,8 @@
 /* ---------- Хедер ---------- */
 .st-hd header nav a.h6-nv{transition:color .2s;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
 @media (hover:hover) and (pointer:fine){
-.st-hd header nav a.h6-nv:hover{color:#ffffff!important;text-decoration:underline #e22121 1px!important;text-underline-offset:4px!important}
+/* ховер пунктів меню на десктопі — css/nav-brk.css (квадрат → дужки) */
+.st-hd header nav a.h6-nv:hover{color:#ffffff!important}
 }
 .st-hd header > div > div > a{transition:background .2s,color .2s}
 @media (hover:hover) and (pointer:fine){
