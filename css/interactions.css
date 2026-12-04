@@ -150,25 +150,26 @@ details.fq > summary:hover svg{color:var(--accent-text-color)}
 .ai-ex > .lb{white-space:nowrap}
 .ai-ex-b{display:flex;gap:var(--space-2)}
 .ai-ex-btn{display:flex;align-items:center;justify-content:center;width:48px;height:40px;background:var(--gray-12-bg-color);border:1px solid var(--divider-dark-color);transition:background-color .2s,border-color .2s}
-.ai-ex-btn img{width:20px;height:20px;display:block;opacity:.9;transition:opacity .2s,filter .2s,transform .2s}
+.ai-ex-btn img{width:20px;height:20px;display:block;filter:brightness(.9);transition:filter .2s,transform .2s}
 @media (hover:hover) and (pointer:fine){
 .ai-ex-btn:hover{background:var(--gray-15-bg-color);border-color:var(--gray-54-border-color)}
 }
-.ai-ex-btn:focus-visible img{opacity:1;transform:scale(1.08)}
+.ai-ex-btn:focus-visible img{filter:none;transform:scale(1.08)}
 @media (hover:hover) and (pointer:fine){
-.ai-ex-btn:hover img{opacity:1;transform:scale(1.08)}
+.ai-ex-btn:hover img{filter:none;transform:scale(1.08)}
 }
 .ai-ex-btn:focus-visible{outline:2px solid var(--border-active-color);outline-offset:2px}
-.ai-toast{position:fixed;left:50%;bottom:32px;z-index:1000;max-width:calc(100% - 32px);padding:var(--space-3) var(--space-5);background:var(--gray-12-bg-color);border:1px solid var(--divider-dark-color);border-left:2px solid var(--border-active-color);color:var(--inverse-text-color);font-size:14px;line-height:var(--line-height-base);transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
-.ai-toast.on{opacity:1;transform:translate(-50%,0)}
+.ai-toast{position:fixed;left:var(--space-4);right:var(--space-4);margin-inline:auto;width:max-content;bottom:32px;z-index:1000;padding:var(--space-3) var(--space-5);background:var(--gray-12-bg-color);border:1px solid var(--divider-dark-color);border-left:2px solid var(--border-active-color);color:var(--inverse-text-color);font-size:14px;line-height:var(--line-height-base);transform:translateY(12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.ai-toast.on{opacity:1;transform:none}
 @media (max-width:480px){.ai-ex-b{gap:var(--space-1)}.ai-ex-btn{width:44px}}
 @media (prefers-reduced-motion:reduce){.ai-ex-btn img,.ai-toast{transition:none}}
 
 /* лінія прогресу під горизонтальними стрічками (js/hscroll.js) */
-.hs-bar{position:relative;height:2px;background:var(--gray-84-bg-color);overflow:hidden;opacity:0;transition:opacity .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.hs-bar{position:relative;height:2px;overflow:hidden;opacity:0;transition:opacity .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .hs-bar[hidden]{display:none}
 .hs-bar.on{opacity:1;transition-duration:.15s}
-.hs-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--main-color);will-change:transform}
+.hs-bar::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--gray-84-bg-color)}
+.hs-bar i{position:absolute;left:0;top:0;height:2px;background:var(--main-color);will-change:transform}
 .pf-row > .hs-bar{grid-column:1 / -1;margin-right:var(--pad-x)}
 @media (prefers-reduced-motion:reduce){.hs-bar{transition:none}}
 

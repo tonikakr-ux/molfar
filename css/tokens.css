@@ -148,6 +148,16 @@
   --line-height-base: 120%;
   --line-height-long: 150%;
 
+  /* Неактивні кнопки квізу (суцільні кольори замість opacity .35) */
+  --disabled-bg-color: #e7e7e8;
+  --disabled-text-color: #a5a5a6;
+  --disabled-dark-bg-color: #a5a5a6;
+  --disabled-dark-text-color: #f1f1f1;
+  --disabled-accent-bg-color: #e7a3a4;
+
+  /* Розміри компонентів */
+  --hero-aside-w: 418px;
+
   /* Радіуси */
   --small-radius: 0;
   --main-radius: 0;

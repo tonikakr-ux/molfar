@@ -80,7 +80,7 @@ img{max-width:100%}
   .nav-burger svg{display:block;width:24px;height:24px}
   body.nav-open .st-hd header nav{display:flex!important;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0!important;padding:var(--space-2) var(--pad-x) var(--space-6);background:var(--dark-bg-color);z-index:30}
   body.nav-open .st-hd header nav .h6-nv{height:auto!important;padding:var(--space-4) 0;border-bottom:1px solid var(--gray-19-border-color);font-size:16px!important}
-  .st > div.pos-b76{width:calc(100% - 2 * var(--pad-x) - 418px - 40px)!important;bottom:64px!important}
+  .st > div.pos-b76{right:calc(var(--pad-x) + var(--hero-aside-w) + var(--space-10));width:auto!important;bottom:64px!important}
   .st > div.pos-b57{right:var(--pad-x)!important;bottom:56px!important}
   .st-hd header > a:first-child{margin-right:auto}
   .st h1{width:auto!important}
@@ -130,7 +130,8 @@ img{max-width:100%}
   /* партнери */
   #v2-partners > div:first-child{grid-template-columns:minmax(0,1fr)!important;row-gap:var(--space-6)}
   #v2-partners > a.split{margin-left:0!important}
-  .pB-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:1px;background:var(--gray-26-bg-color)}
+  .pB-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0;background:var(--gray-26-bg-color)}
+  #v2-partners .pB-row .pl-tile{box-shadow:1px 0 0 var(--gray-26-bg-color),0 1px 0 var(--gray-26-bg-color)}
   #v2-partners .pB-row .pl-tile{background:var(--dark-bg-color)!important;width:auto!important}
   @media (hover:hover) and (pointer:fine){
 #v2-partners .pB-row .pl-tile:hover{background:var(--gray-12-bg-color)!important}
@@ -492,7 +493,7 @@ img{max-width:100%}
   #v2-partners{margin-top:var(--space-16)!important}
 
   /* лінія прогресу під стрічками відгуків і блогу не займає місця в потоці: стоїть на 12px під картками */
-  #v2-testimonials .hs-bar,#v2-blog .hs-bar{top:12px!important;margin:calc(-1 * var(--space-8)) 0 -2px!important}
+  #v2-testimonials .hs-bar,#v2-blog .hs-bar{top:12px!important;height:0;overflow:visible;margin:calc(-1 * var(--space-8)) 0 0!important}
 
   /* контакти: більше білого поля над міткою, заголовок → форма 32, форма → менеджер 32 */
   #v2-form .fd{padding:var(--space-10) var(--space-5) var(--space-8)!important;row-gap:var(--space-8)!important}
@@ -546,7 +547,7 @@ img{max-width:100%}
    ===================================================================== */
 @media (max-width:767px){
   .pf-tag,.pf-row .pf-tag{color:var(--inverse-text-color)!important;background:var(--black-bg-color)!important}
-  .pl-tile img{filter:none!important;opacity:1!important}
+  .pl-tile img{filter:none!important}
 }
 
 }

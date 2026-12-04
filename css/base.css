@@ -394,8 +394,8 @@ details[name="svc"][open] summary{color:var(--second-text-color)}
 @media (hover:hover) and (pointer:fine){
 .qz-back:hover{background:var(--gray-84-bg-color)}
 }
-.qz-back.off{opacity:.35;pointer-events:none}
-.qz-next.off{opacity:.35;pointer-events:none}
+.qz-back.off{pointer-events:none}
+.qz-next.off{pointer-events:none}
 .qz-sum li{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) 0;border-top:1px solid var(--divider-dark-color);font-size:14px;line-height:var(--line-height-base);color:var(--gray-73-2-text-color)}
 .qz-sum li b{font-weight:500;color:var(--inverse-text-color);text-align:right}
 
@@ -644,9 +644,9 @@ details[open] .ttl{color:var(--main-text-color)}
 
 
 
-.pl-tile img{filter:grayscale(1);opacity:.75;transition:filter .25s cubic-bezier(.7,0,.2,1),opacity .25s cubic-bezier(.7,0,.2,1)}
+.pl-tile img{filter:grayscale(1) brightness(.75);transition:filter .25s cubic-bezier(.7,0,.2,1)}
 @media (hover:hover) and (pointer:fine){
-.pl-tile:hover img{filter:none;opacity:1}
+.pl-tile:hover img{filter:none}
 }
 .pl-tile{height:72px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--gray-26-border-color);color:var(--gray-49-text-color);text-align:center;padding:0 var(--space-2)}
 
@@ -681,7 +681,7 @@ details[open] .ttl{color:var(--main-text-color)}
 .sa-p{margin:0;font-size:16px;line-height:var(--line-height-base);color:var(--gray-73-2-text-color)}
 .sa-row{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-top:1px solid var(--divider-dark-color);position:relative}
 .sa-row:last-child{border-bottom:1px solid var(--divider-dark-color)}
-.sa-hd{display:grid;grid-template-columns:56px 1fr;align-items:center;height:64px}
+.sa-hd{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;height:64px}
 
 .sa-t{font-size:20px;line-height:var(--line-height-base);font-weight:500;text-transform:uppercase;color:var(--gray-49-text-color);transition:color .3s}
 @media (hover:hover) and (pointer:fine){
@@ -777,7 +777,7 @@ details.fq>p{padding-left:var(--space-6)!important}
 .sa-n{position:absolute;left:0;top:0;bottom:0;width:64px;display:flex;align-items:center;justify-content:center;background:var(--graphite-bg-color);color:var(--muted-text-color);font-family:&quot;Helvetica Neue&quot;,Helvetica,Arial,sans-serif;font-size:12px;line-height:var(--line-height-base);font-weight:500;letter-spacing:.07em;transition:background .3s,color .3s}
 .sa-row.on .sa-n{background:var(--graphite-bg-color);color:var(--inverse-text-color);box-shadow:inset 3px 0 0 var(--accent-shadow-color)}
 .sa-bar{display:none!important}
-.sa-hd{grid-template-columns:1fr!important;padding-left:var(--space-6)}
+.sa-hd{grid-template-columns:minmax(0,1fr)!important;padding-left:var(--space-6)}
 .sa-d p{padding-left:var(--space-6)!important}
 
 /* Технології (перенесено з частини 1) */

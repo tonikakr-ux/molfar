@@ -52,7 +52,7 @@
 /* NAMU Pro має одне накреслення, тому «жирніше» — тонким обведенням кольором тексту */
 .srv-ttl{margin:0;font-size:var(--srv-ttl);line-height:var(--line-height-base)}
 .srv-ttl a{-webkit-text-stroke:.5px currentColor}
-.srv-ttl a{display:inline-block;white-space:nowrap;color:var(--main-text-color);text-decoration:none;transition:color .25s cubic-bezier(.7,0,.2,1),transform .45s cubic-bezier(.7,0,.2,1)}
+.srv-ttl a{display:inline-flex;white-space:nowrap;color:var(--main-text-color);text-decoration:none;transition:color .25s cubic-bezier(.7,0,.2,1),transform .45s cubic-bezier(.7,0,.2,1)}
 @media (hover:hover) and (pointer:fine){
 .srv-row:hover .srv-ttl a{transform:translateX(8px)}
 .srv-ttl a:hover{color:var(--accent-text-color)}
