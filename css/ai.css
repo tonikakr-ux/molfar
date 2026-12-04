@@ -95,7 +95,7 @@ body.ai-open .ai-pn__line{transform:scaleX(1)}
   .ai-pn__in{padding:0 var(--pad-x,var(--space-10)) var(--space-8);gap:var(--space-4)}
   .ai-f{grid-template-columns:24px minmax(0,1fr) auto;gap:var(--space-3);min-height:64px;padding:var(--space-2) 0;position:relative}
   .ai-f__ic{width:24px;height:24px;background:none;color:var(--accent-text-color)}
-  .ai-f__in{font-size:18px}
+  .ai-f__in{font-size:16px}
   .ai-f__go{width:40px;height:40px}
   .ai-pn__line{display:none}
   .ai-f::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--main-color);transform-origin:0 50%;transform:scaleX(0);transition:transform .7s var(--mo-ease) .2s}

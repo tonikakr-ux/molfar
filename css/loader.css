@@ -70,16 +70,16 @@
 
 /* ---- адаптив ---- */
 @media (max-width:1279px){
-  :root .ldr-num{font-size:72px}
-  :root .ldr-pc{font-size:28px}
+  :root .ldr-num{font-size:80px}
+  :root .ldr-pc{font-size:32px}
 }
 @media (max-width:767px){
   /* лінія рахується від висоти першого екрана (100svh) */
-  :root .ldr-num{font-size:64px}
+  :root .ldr-num{font-size:48px}
   :root .ldr-pc{font-size:24px}
 }
 @media (max-width:359px){
-  :root .ldr-num{font-size:56px}
+  :root .ldr-num{font-size:48px}
 }
 
 /* якщо меню відкрили під час завантаження — пункти видно одразу */

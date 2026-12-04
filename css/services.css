@@ -92,7 +92,7 @@
 
 /* ноутбуки: менша назва, щоб відкрита картка вміщалася під стопкою */
 @media (min-width:1024px) and (max-height:939px){
-  .srv-list{--srv-ttl:28px}
+  .srv-list{--srv-ttl:24px}
 }
 @media (min-width:1024px) and (max-height:819px){
   .srv-list{--srv-ttl:24px;--srv-pt:16px}
