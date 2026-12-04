@@ -14,3 +14,14 @@
   new MutationObserver(function () { if (!document.body.classList.contains('nav-open')) set(false); })
     .observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
+
+/* Molfar — ховер меню «квадрат → дужки» (css/nav-brk.css): ширина кожного пункту в --w,
+   щоб половинки квадрата стартували з центру пункту. */
+(function () {
+  var items = document.querySelectorAll('.st-hd header nav a.h6-nv');
+  if (!items.length) return;
+  var set = function () { items.forEach(function (a) { a.style.setProperty('--w', a.offsetWidth + 'px'); }); };
+  set();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+  window.addEventListener('resize', set);
+})();

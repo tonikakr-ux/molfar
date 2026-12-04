@@ -1,0 +1,55 @@
+/* =========================================================================
+   Molfar — ховер пунктів меню, варіант B «Квадрат → дужки» (04.12.2026)
+   Десктоп (≥1280), лише миша. Червоний квадрат 8×8 у центрі пункту
+   розрізається навпіл, половинки роз'їжджаються до країв і стають дужками
+   «[ Портфоліо ]», у кінці дужки білі. Сусідні пункти тьмяніють (#8a8a8a),
+   «+» біля «Послуг» повертається на 135° і стає червоним.
+   Ширину пункту (--w) ставить js/menu.js. Дужки стоять на 14px за текстом,
+   у проміжку між пунктами (на десктопі він 24px замість 16), тож ховер не змінює ширину меню.
+   ========================================================================= */
+@media (min-width:1280px){
+  .st-hd header nav[aria-label]{gap:24px!important}
+  .st-hd header nav a.h6-nv{position:relative;text-decoration:none!important;transition:color .25s var(--mo-ease)}
+  .st-hd header nav a.h6-nv::before,
+  .st-hd header nav a.h6-nv::after{content:"";position:absolute;top:50%;width:4px;height:16px;margin-top:-8px;box-sizing:border-box;
+    border:2px solid #e22121;opacity:0;pointer-events:none;
+    transition:transform .45s var(--mo-ease),opacity .2s var(--mo-out),border-color .3s var(--mo-ease) .3s}
+  /* старт: обидві половинки в центрі пункту, разом — квадрат 8×8 */
+  .st-hd header nav a.h6-nv::before{left:-14px;border-right:0;transform:translateX(calc(var(--w,0px) / 2 + 10px))}
+  .st-hd header nav a.h6-nv::after{right:-14px;border-left:0;transform:translateX(calc(var(--w,0px) / -2 - 10px))}
+  .st-hd header nav a.h6-nv svg{transition:transform .45s var(--mo-ease),color .25s var(--mo-ease)}
+}
+@media (min-width:1280px) and (hover:hover) and (pointer:fine){
+  .st-hd header nav a.h6-nv:hover{color:#ffffff!important}
+  .st-hd header nav a.h6-nv:hover::before,
+  .st-hd header nav a.h6-nv:hover::after{opacity:1;transform:translateX(0);border-color:#ffffff}
+  .st-hd header nav:has(a.h6-nv:hover) a.h6-nv:not(:hover){color:#8a8a8a!important}
+  .st-hd header nav a.h6-nv:hover svg{transform:rotate(135deg);color:#e22121}
+  /* клавіатура: той самий кінцевий стан без анімації */
+  .st-hd header nav a.h6-nv:focus-visible::before,
+  .st-hd header nav a.h6-nv:focus-visible::after{opacity:1;transform:none;border-color:#ffffff;transition:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .st-hd header nav a.h6-nv,
+  .st-hd header nav a.h6-nv::before,
+  .st-hd header nav a.h6-nv::after,
+  .st-hd header nav a.h6-nv svg{transition:none!important}
+}
+
+/* ---------- 1280–1439: щоб усе влазило ----------
+   З клітинкою AI хедер на 1280 не вміщався (і без неї бракувало ~30px: лого
+   стискалося і впритул стояло до меню). Тут: проміжок між пунктами 16px і дужки
+   на 10px від тексту, лого 32px без фіксованої ширини, клітинки кабінету/мови/AI
+   48px, кнопка «Обговорити проєкт» за шириною тексту. */
+@media (min-width:1280px) and (max-width:1439px){
+  .st-hd header nav[aria-label]{gap:16px!important;margin-right:12px!important}
+  .st-hd header nav a.h6-nv::before{left:-10px;transform:translateX(calc(var(--w,0px) / 2 + 6px))}
+  .st-hd header nav a.h6-nv::after{right:-10px;transform:translateX(calc(var(--w,0px) / -2 - 6px))}
+  .st-hd header > a:first-child{width:auto!important;margin-right:16px}
+  .st-hd header > div{gap:8px!important}
+  .st-hd header > a:first-child img{height:32px!important}
+  .st-hd header > div > div > a,.st-hd header .ai-btn{width:48px!important}
+  .st-hd header .hd-cta{flex:none}
+  .st-hd header .hd-cta > span:first-child{width:auto!important;padding:0 16px!important;white-space:nowrap}
+  .st-hd header .hd-cta > span:last-child{width:48px!important}
+}
