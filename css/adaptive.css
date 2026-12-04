@@ -375,7 +375,7 @@ img{max-width:100%}
   body.nav-open .st-hd{z-index:50!important}
   body.nav-open .st-hd header nav{position:fixed!important;top:auto!important;left:12px!important;right:12px!important;bottom:calc(80px + env(safe-area-inset-bottom))!important;padding:var(--space-2) var(--space-5) var(--space-5)!important;border:1px solid var(--divider-dark-color);max-height:calc(100svh - 104px);overflow-y:auto;box-sizing:border-box}
   body.nav-open .st-hd header nav .h6-nv{padding:var(--space-4) 0!important}
-  body.nav-open::after{content:"";position:fixed;inset:0;z-index:44;background:rgba(20,20,20,.64)}
+  body.nav-open::after{content:"";position:fixed;inset:0;z-index:44;background:var(--overlay-backdrop-64)}
   /* «Обговорити проєкт» уже є в хедері, тож у меню лише кабінет і мова */
   .nav-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);margin-top:var(--space-5)}
   .nav-ic{display:flex;align-items:center;gap:var(--space-3);min-height:48px;padding:var(--space-3) var(--space-4);background:var(--gray-15-bg-color);border:1px solid var(--gray-22-border-color);color:var(--inverse-text-color);font-size:14px;line-height:var(--line-height-base);text-decoration:none;box-sizing:border-box;white-space:nowrap}
@@ -535,9 +535,9 @@ img{max-width:100%}
 @media (max-width:767px){
   body.nav-open .st-hd header nav{border-color:var(--gray-89-border-color)!important}
   .st-hd nav a.nav-ic,.st-hd nav a.nav-soc{background:var(--bg-color)!important;border-color:var(--gray-95-border-color)!important;color:var(--main-text-color)!important}
-  .nav-soc svg [fill="#ffffff"]{fill:var(--main-text-color)}
-  .nav-soc svg [stroke="#ffffff"]{stroke:var(--main-text-color)}
-  .nav-soc svg [fill="#141414"]{fill:var(--gray-95-text-color)}
+  .nav-soc svg .icon--inverse[fill="currentColor"]{fill:var(--main-text-color)}
+  .nav-soc svg .icon--inverse[stroke="currentColor"]{stroke:var(--main-text-color)}
+  .nav-soc svg .icon--dark[fill="currentColor"]{fill:var(--gray-95-text-color)}
 }
 
 /* =====================================================================

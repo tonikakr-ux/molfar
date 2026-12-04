@@ -45,7 +45,7 @@ body.ai-open{overflow:hidden}
 body.ai-open .st-hd{z-index:90!important}
 body.ai-open .st-hd header{background:var(--dark-bg-color)}
 
-.ai-dim{position:fixed;left:0;right:0;bottom:0;top:var(--ai-top,96px);z-index:88;background:rgba(20,20,20,.72);opacity:0;pointer-events:none;transition:opacity .45s var(--mo-out)}
+.ai-dim{position:fixed;left:0;right:0;bottom:0;top:var(--ai-top,96px);z-index:88;background:var(--overlay-backdrop-72);opacity:0;pointer-events:none;transition:opacity .45s var(--mo-out)}
 body.ai-open .ai-dim{opacity:1;pointer-events:auto}
 
 /* ---------- панель ---------- */

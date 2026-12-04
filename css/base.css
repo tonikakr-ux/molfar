@@ -982,4 +982,9 @@ input,textarea,select,option,input::placeholder,textarea::placeholder{font-weigh
 /* Зображення: пропорції з атрибутів width/height (CLS = 0), без деформації */
 img{max-width:100%;height:auto;object-fit:contain}
 .pf-imgs img,.bl-card__img img,.srv-media img{object-fit:cover}
+
+/* SVG-іконки: fill/stroke = currentColor, колір задає клас */
+.icon--accent{color:var(--accent-text-color)}
+.icon--inverse{color:var(--inverse-text-color)}
+.icon--dark{color:var(--dark-text-color)}
 }

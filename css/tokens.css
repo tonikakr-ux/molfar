@@ -155,6 +155,10 @@
   --disabled-dark-text-color: #f1f1f1;
   --disabled-accent-bg-color: #e7a3a4;
 
+  /* Затемнення під меню та AI-панеллю (rgba дозволено гайдом лише тут і в тінях) */
+  --overlay-backdrop-64: rgba(20, 20, 20, .64);
+  --overlay-backdrop-72: rgba(20, 20, 20, .72);
+
   /* Розміри компонентів */
   --hero-aside-w: 418px;
 
