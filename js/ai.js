@@ -101,7 +101,7 @@
 
   /* <1280: кнопка «AI-пошук» у хедері */
   var mbtn = document.createElement('button');
-  mbtn.type = 'button'; mbtn.className = 'ai-m';
+  mbtn.type = 'button'; mbtn.className = 'ai-m'; mbtn.setAttribute('aria-label', 'AI-пошук');
   mbtn.setAttribute('aria-expanded', 'false'); mbtn.setAttribute('aria-controls', 'ai-pn');
   mbtn.innerHTML = ICON + X + '<span class="ai-m__lbl">AI-пошук</span><span class="ai-m__close">Закрити</span>';
   var burger = header.querySelector('.nav-burger');

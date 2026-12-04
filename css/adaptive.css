@@ -540,3 +540,13 @@ img{max-width:100%}
   .nav-soc svg [stroke="#ffffff"]{stroke:#272727}
   .nav-soc svg [fill="#141414"]{fill:#f1f1f1}
 }
+
+/* =====================================================================
+   Правки мобайлу 04.12.2026
+   Теги кейсів — чорні з білим текстом; логотипи партнерів — кольорові
+   (на телефоні немає ховера, тож сірий фільтр не знімався ніколи).
+   ===================================================================== */
+@media (max-width:767px){
+  .pf-tag,.pf-row .pf-tag{color:#ffffff!important;background:#000000!important}
+  .pl-tile img{filter:none!important;opacity:1!important}
+}
