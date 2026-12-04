@@ -1,3 +1,4 @@
+@layer site{
 /* =========================================================================
    Molfar — адаптив головної
    Шар поверх макета з Claude Design. Брейкпоінти:
@@ -39,7 +40,7 @@ img{max-width:100%}
 #v2-services h3.ttl{margin:0}
 
 /* декоративні лінії біля статистики й логотипів — до країв екрана */
-.ab-hv [style*="left:-80px"],.pB-row [style*="left:-80px"]{left:calc(-1 * var(--pad-x))!important;right:calc(-1 * var(--pad-x))!important}
+.ab-hv .pos-l80,.pB-row .pos-l80{left:calc(-1 * var(--pad-x))!important;right:calc(-1 * var(--pad-x))!important}
 /* сітка технологій — на ширину контейнера (у макеті було 1281px) */
 .tk-grid{width:auto!important}
 
@@ -79,8 +80,8 @@ img{max-width:100%}
   .nav-burger svg{display:block;width:24px;height:24px}
   body.nav-open .st-hd header nav{display:flex!important;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0!important;padding:8px var(--pad-x) 24px;background:#141414;z-index:30}
   body.nav-open .st-hd header nav .h6-nv{height:auto!important;padding:16px 0;border-bottom:1px solid #303030;font-size:16px!important}
-  .st > div[style*="bottom:76px"]{width:calc(100% - 2 * var(--pad-x) - 418px - 40px)!important;bottom:64px!important}
-  .st > div[style*="bottom: 57px"]{right:var(--pad-x)!important;bottom:56px!important}
+  .st > div.pos-b76{width:calc(100% - 2 * var(--pad-x) - 418px - 40px)!important;bottom:64px!important}
+  .st > div.pos-b57{right:var(--pad-x)!important;bottom:56px!important}
   .st-hd header > a:first-child{margin-right:auto}
   .st h1{width:auto!important}
   .st h1 br{display:none}
@@ -89,7 +90,7 @@ img{max-width:100%}
 
   /* about */
   #v2-about .wrap > div:nth-child(2){flex:1 1 auto!important;width:auto!important;margin-left:0!important}
-  .ab-hv [style*="repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .ab-hv .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 
   /* сервіси */
   #v2-services .wrap{height:auto!important}
@@ -186,8 +187,8 @@ img{max-width:100%}
   .tk-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 
   /* перший екран: заголовок, під ним плашка Clutch */
-  .st > div[style*="bottom:76px"]{right:var(--pad-x);width:auto!important;bottom:168px!important}
-  .st > div[style*="bottom: 57px"]{left:var(--pad-x)!important;right:auto!important;bottom:40px!important;max-width:calc(100% - 2 * var(--pad-x))}
+  .st > div.pos-b76{right:var(--pad-x);width:auto!important;bottom:168px!important}
+  .st > div.pos-b57{left:var(--pad-x)!important;right:auto!important;bottom:40px!important;max-width:calc(100% - 2 * var(--pad-x))}
   /* послуги: фото зверху, все в одну колонку (як на мобайлі) */
   .sx-open{grid-template-columns:minmax(0,1fr)!important;row-gap:20px}
   .sx-open > *{grid-column:1 / -1!important}
@@ -195,7 +196,7 @@ img{max-width:100%}
 
   /* форма: поля в одну колонку */
   .fd > div:first-child > div:first-child{height:360px!important}
-  .fd form > div[style*="1fr 1fr"]{grid-template-columns:minmax(0,1fr)!important}
+  .fd form > div.grid-2{grid-template-columns:minmax(0,1fr)!important}
 
   /* смуга Clutch в один ряд */
   #v2-testimonials .wrap > div:nth-child(2){padding:20px 24px!important;gap:16px!important}
@@ -234,17 +235,17 @@ img{max-width:100%}
   .nav-burger{margin-left:auto}
   .st{height:640px!important}
   .st .pst,.st .sh{height:100%!important}
-  .st > div[style*="bottom:76px"]{left:var(--pad-x)!important;right:var(--pad-x);width:auto!important;bottom:168px!important}
+  .st > div.pos-b76{left:var(--pad-x)!important;right:var(--pad-x);width:auto!important;bottom:168px!important}
   .st h1{width:auto!important;font-size:32px!important}
   .st h1 br{display:none}
-  .st > div[style*="bottom: 57px"]{left:var(--pad-x)!important;right:var(--pad-x)!important;bottom:24px!important;width:auto!important}
-  .st > div[style*="bottom: 57px"] a{padding:12px 16px!important;gap:12px!important}
+  .st > div.pos-b57{left:var(--pad-x)!important;right:var(--pad-x)!important;bottom:24px!important;width:auto!important}
+  .st > div.pos-b57 a{padding:12px 16px!important;gap:12px!important}
   .rb-stack{display:none!important}
 
   /* about / статистика */
-  .ab-hv [style*="repeat(4"] > div[style*="min-height:240px"]{padding:20px!important;gap:24px!important;min-height:0!important}
-  .ab-hv [style*="repeat(4"] b{font-size:48px!important}
-  .ab-hv [style*="repeat(4"] img{height:24px!important;width:auto!important}
+  .ab-hv .grid-4 > div.ab-stat{padding:20px!important;gap:24px!important;min-height:0!important}
+  .ab-hv .grid-4 b{font-size:48px!important}
+  .ab-hv .grid-4 img{height:24px!important;width:auto!important}
 
   /* сервіси */
   #v2-services summary{padding:20px!important;gap:16px!important}
@@ -267,7 +268,7 @@ img{max-width:100%}
 
   /* квіз */
   #v2-quiz .wrap > div:nth-child(2) > div{padding:20px!important;gap:24px!important}
-  #v2-quiz .wrap > div:nth-child(2) > div > div[style*="1fr 1fr"]{grid-template-columns:minmax(0,1fr)!important}
+  #v2-quiz .wrap > div:nth-child(2) > div > div.grid-2{grid-template-columns:minmax(0,1fr)!important}
   #v2-quiz aside{padding:20px!important}
   .qz-next{width:auto!important;flex:1;min-height:52px}
   #v2-quiz h3{font-size:20px!important}
@@ -301,7 +302,7 @@ img{max-width:100%}
   .fd{row-gap:40px;padding:20px!important;margin:0 var(--pad-x)!important}
   .fd > div:first-child{order:2}
   .fd > div:first-child > div:first-child{height:320px!important}
-  .fd form > div[style*="1fr 1fr"]{grid-template-columns:minmax(0,1fr)!important}
+  .fd form > div.grid-2{grid-template-columns:minmax(0,1fr)!important}
 
   /* FAQ */
   #v2-faq .wrap > div:nth-child(2) > div:first-child{flex-wrap:wrap}
@@ -395,8 +396,8 @@ img{max-width:100%}
 
   /* ---------- перший екран: заголовок і Clutch — одна група внизу ---------- */
   .st{display:flex!important;flex-direction:column;justify-content:flex-end;gap:24px;padding:96px var(--pad-x) calc(32px + 68px + env(safe-area-inset-bottom));box-sizing:border-box;height:max(600px,100svh)!important}
-  .st > div[style*="bottom:76px"],.st > div[style*="bottom: 57px"]{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important}
-  .st > div[style*="bottom: 57px"]{align-self:stretch;max-width:none!important}
+  .st > div.pos-b76,.st > div.pos-b57{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important}
+  .st > div.pos-b57{align-self:stretch;max-width:none!important}
 
   /* ---------- шапки секцій: [мітка + заголовок] → 32px → кнопка ---------- */
   .wrap:not(.sa-g) > div:has(> div > .ey){row-gap:16px!important}
@@ -549,4 +550,6 @@ img{max-width:100%}
 @media (max-width:767px){
   .pf-tag,.pf-row .pf-tag{color:#ffffff!important;background:#000000!important}
   .pl-tile img{filter:none!important;opacity:1!important}
+}
+
 }

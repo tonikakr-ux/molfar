@@ -1,3 +1,4 @@
+@layer site{
 /* =========================================================================
    Molfar — меню (02.12.2026, варіант «Мобайл B»)
    ≤1279: «Послуги» розкриваються дропдауном у самому меню (js/menu.js).
@@ -88,4 +89,6 @@
 @media (prefers-reduced-motion:reduce){
   body.nav-open .st-hd header nav a.h6-nv{animation:none}
   body.nav-open .st-hd header nav .nav-sub{transition:none}
+}
+
 }

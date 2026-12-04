@@ -1,3 +1,4 @@
+@layer site{
 /* =========================================================================
    Molfar — ховер пунктів меню, варіант B «Квадрат → дужки» (04.12.2026)
    Десктоп (≥1280), лише миша. Червоний квадрат 8×8 у центрі пункту
@@ -52,4 +53,6 @@
   .st-hd header .hd-cta{flex:none}
   .st-hd header .hd-cta > span:first-child{width:auto!important;padding:0 16px!important;white-space:nowrap}
   .st-hd header .hd-cta > span:last-child{width:48px!important}
+}
+
 }

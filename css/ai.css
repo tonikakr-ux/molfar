@@ -1,3 +1,4 @@
+@layer site{
 /* =========================================================================
    Molfar — AI-асистент у хедері, варіант A4 (04.12.2026)
    Макет: полотно «Molfar — меню та лоадер», сторінка «AI-асистент», A4.
@@ -120,4 +121,6 @@ body.ai-open .ai-pn__line{transform:scaleX(1)}
 @media (max-width:767px){
   body.nav-open .st-hd header .ai-m{width:52px;height:50px;padding:0;margin-left:8px;justify-content:center;gap:0}
   body.nav-open .st-hd header .ai-m__lbl,body.nav-open .st-hd header .ai-m__close{display:none!important}
+}
+
 }

@@ -1,3 +1,4 @@
+@layer site{
 /* =========================================================================
    Molfar — система руху «Точність»
    Одна крива, три темпи, рух лише по осях і з маски, червоний — останнім.
@@ -54,8 +55,8 @@
 .mo .st .in.mo-done,.mo .st h1.in.mo-done > span{animation:none!important}
 
 /* ---- статистика: лічильник + червона лінія-прогрес ---- */
-.ab-hv [style*="min-height:240px"]{position:relative}
-.ab-hv [style*="min-height:240px"] b{font-variant-numeric:tabular-nums}
+.ab-hv .ab-stat{position:relative}
+.ab-hv .ab-stat b{font-variant-numeric:tabular-nums}
 .mo-line{position:absolute;left:0;right:0;top:0;height:2px;background:#e22121;transform-origin:left;transform:scaleX(0);pointer-events:none}
 .mo-plus{display:inline-block;opacity:0;transform:translateY(8px);transition:opacity var(--mo-micro) var(--mo-out),transform var(--mo-el) var(--mo-ease)}
 .mo-plus.on{opacity:1;transform:none}
@@ -113,3 +114,5 @@ summary:hover svg.c path{stroke-dashoffset:24}
 .mo .ey--brk .ey-br__r::after{animation:moBrFill var(--mo-micro) var(--mo-ease) .45s both paused}
 .mo .ey--brk .ey-b__t{animation:moBrMid var(--mo-el) var(--mo-ease) .5s both paused}
 .mo .ey--brk.in .ey-br,.mo .ey--brk.in .ey-br__r,.mo .ey--brk.in .ey-br__r::after,.mo .ey--brk.in .ey-b__t{animation-play-state:running}
+
+}

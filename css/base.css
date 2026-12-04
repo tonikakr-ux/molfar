@@ -1,3 +1,6 @@
+/* Шари: усе, крім sections.css, лежить у @layer site; sections.css без шару й тому має пріоритет, як колишні інлайн-стилі. */
+@layer site;
+@layer site{
 /* ── block 1 (з index.html) ── */
 body{margin:0;background:#f1f1f1}
 a{color:#272727}@media (hover:hover) and (pointer:fine){
@@ -343,7 +346,7 @@ details[open]>summary .num{color:#e22121}
 /* шрифт тексту: Onest; заголовки й підписи — Helvetica Neue */
 body *{font-family:Onest,"Helvetica Neue",Helvetica,Arial,sans-serif}
 h1,h1 *,h2,h2 *,h3,h3 *,.up,.up *,.ey,.mono,.h6-mono,.lb,.num,.tnum,.ttl,.sa-t,.sa-no,.ind-s,.ind-v,.ind-no,.ind-lb,.ap-pr b,.pf-more,.th-no,
-[style*="uppercase"],[style*="uppercase"] *,ul[aria-label="Факти про Molfar"] li>span:first-child,.ft-big,.ft-word{font-family:"e-Ukraine","Helvetica Neue",Helvetica,Arial,sans-serif!important}
+.t-upper,.t-upper *,ul[aria-label="Факти про Molfar"] li>span:first-child,.ft-big,.ft-word{font-family:"e-Ukraine","Helvetica Neue",Helvetica,Arial,sans-serif!important}
 
 /* AI-блок: біжучі стрічки */
 .aiw{background:#141414;color:#ffffff;position:relative;overflow:hidden}
@@ -426,9 +429,9 @@ h1,h1 *,h2,h2 *,h3,h3 *,.up,.up *,.ey,.mono,.h6-mono,.lb,.num,.tnum,.ttl,.sa-t,.
 }
 
 /* Про нас: картки статистики біліють при наведенні */
-.ab-hv [style*="min-height:240px"]{transition:background .25s}
+.ab-hv .ab-stat{transition:background .25s}
 @media (hover:hover) and (pointer:fine){
-.ab-hv [style*="min-height:240px"]:hover{background:#ffffff}
+.ab-hv .ab-stat:hover{background:#ffffff}
 }
 
 
@@ -475,15 +478,15 @@ details[open] .plus path,.pr-row.on .plus path,.seo-more[open]>summary .plus pat
 @font-face{font-family:"e-Ukraine";src:url(../fonts/e-Ukraine-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 body,body *{font-family:"e-Ukraine","Helvetica Neue",Helvetica,Arial,sans-serif!important}
 /* заголовки й цифри статистики — NAMU Pro, одна вага */
-:root h1,:root h1 *,:root h2,:root h2 *,:root h3,:root h3 *,:root h4,:root h4 *,:root .up,:root .up *,:root .ttl,:root .sa-t,:root .ind-s,:root .ft-big,:root .ft-word,:root .ai-big,:root .ai2.tx span,:root .pf-name,:root ul[aria-label="Факти про Molfar"] li>span:first-child,:root b[style*="font-size:80px"],:root span[style*="font-size:48px"],:root .ap-pr b{font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:400!important}
+:root h1,:root h1 *,:root h2,:root h2 *,:root h3,:root h3 *,:root h4,:root h4 *,:root .up,:root .up *,:root .ttl,:root .sa-t,:root .ind-s,:root .ft-big,:root .ft-word,:root .ai-big,:root .ai2.tx span,:root .pf-name,:root ul[aria-label="Факти про Molfar"] li>span:first-child,:root b.t-80,:root span.t-48,:root .ap-pr b{font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:400!important}
 /* мітки, теги, лічильники — e-Ukraine Medium */
 :root .ey,:root .mono,:root .h6-mono,:root .lb,:root .num,:root .tnum,:root .pf-tag,:root .ind-no,:root .ind-lb,:root .th-no,:root .tk-n,:root .sa-no,:root .ind-v{font-family:"e-Ukraine","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:500!important}
 .ey{font-size:12px!important;line-height:120%!important;letter-spacing:.04em!important}
 .mono,.h6-mono,.pf-tag,.tk-n{font-size:12px!important;letter-spacing:.04em!important}
 /* текст: Light 16/26 */
 p{font-weight:300!important}
-p[style*="font-size:16px"],p[style*="font-size: 16px"],li[style*="font-size:16px"]{font-size:16px!important;line-height:120%!important}
-p[style*="font-size:16px"],p[style*="font-size: 16px"]{font-size:14px!important;line-height:120%!important}
+p.t-16,p.t-16,li.t-16{font-size:16px!important;line-height:120%!important}
+p.t-16,p.t-16{font-size:14px!important;line-height:120%!important}
 /* кнопки — Medium 16; навігація — Regular 18 */
 .split .l,.split .l *,.qz-back,.qz-back *{font-size:16px!important;font-weight:400!important}
 .split .l .crumb{font-weight:400!important}
@@ -815,7 +818,7 @@ details[open]>summary .num{color:#e22121}
 /* шрифт тексту: Onest; заголовки й підписи — Helvetica Neue */
 body *{font-family:Onest,"Helvetica Neue",Helvetica,Arial,sans-serif}
 h1,h1 *,h2,h2 *,h3,h3 *,.up,.up *,.ey,.mono,.h6-mono,.lb,.num,.tnum,.ttl,.sa-t,.sa-no,.ind-s,.ind-v,.ind-no,.ind-lb,.ap-pr b,.pf-more,.th-no,
-[style*="uppercase"],[style*="uppercase"] *,ul[aria-label="Факти про Molfar"] li>span:first-child,.ft-big,.ft-word{font-family:"e-Ukraine","Helvetica Neue",Helvetica,Arial,sans-serif!important}
+.t-upper,.t-upper *,ul[aria-label="Факти про Molfar"] li>span:first-child,.ft-big,.ft-word{font-family:"e-Ukraine","Helvetica Neue",Helvetica,Arial,sans-serif!important}
 /* футер */
 .ft{background:#141414;color:#ffffff;position:relative;overflow:hidden}
 .ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -938,15 +941,15 @@ details[open] .plus path,.pr-row.on .plus path,.seo-more[open]>summary .plus pat
 @font-face{font-family:"e-Ukraine";src:url(../fonts/e-Ukraine-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 body,body *{font-family:"e-Ukraine","Helvetica Neue",Helvetica,Arial,sans-serif!important}
 /* заголовки й цифри статистики — NAMU Pro, одна вага */
-:root h1,:root h1 *,:root h2,:root h2 *,:root h3,:root h3 *,:root h4,:root h4 *,:root .up,:root .up *,:root .ttl,:root .sa-t,:root .ind-s,:root .ft-big,:root .ft-word,:root .ai-big,:root .ai2.tx span,:root .pf-name,:root ul[aria-label="Факти про Molfar"] li>span:first-child,:root b[style*="font-size:80px"],:root span[style*="font-size:48px"],:root .ap-pr b{font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:400!important}
+:root h1,:root h1 *,:root h2,:root h2 *,:root h3,:root h3 *,:root h4,:root h4 *,:root .up,:root .up *,:root .ttl,:root .sa-t,:root .ind-s,:root .ft-big,:root .ft-word,:root .ai-big,:root .ai2.tx span,:root .pf-name,:root ul[aria-label="Факти про Molfar"] li>span:first-child,:root b.t-80,:root span.t-48,:root .ap-pr b{font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:400!important}
 /* мітки, теги, лічильники — e-Ukraine Medium */
 :root .ey,:root .mono,:root .h6-mono,:root .lb,:root .num,:root .tnum,:root .pf-tag,:root .ind-no,:root .ind-lb,:root .th-no,:root .tk-n,:root .sa-no,:root .ind-v{font-family:"e-Ukraine","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:500!important}
 .ey{font-size:12px!important;line-height:120%!important;letter-spacing:.04em!important}
 .mono,.h6-mono,.pf-tag,.tk-n{font-size:12px!important;letter-spacing:.04em!important}
 /* текст: Light 16/26 */
 p{font-weight:300!important}
-p[style*="font-size:16px"],p[style*="font-size: 16px"],li[style*="font-size:16px"]{font-size:16px!important;line-height:120%!important}
-p[style*="font-size:16px"],p[style*="font-size: 16px"]{font-size:14px!important;line-height:120%!important}
+p.t-16,p.t-16,li.t-16{font-size:16px!important;line-height:120%!important}
+p.t-16,p.t-16{font-size:14px!important;line-height:120%!important}
 /* кнопки — Medium 16; навігація — Regular 18 */
 .split .l,.split .l *,.qz-back,.qz-back *{font-size:16px!important;font-weight:400!important}
 .split .l .crumb{font-weight:400!important}
@@ -1071,3 +1074,5 @@ input,textarea,select,option,input::placeholder,textarea::placeholder,.qz-in,.qz
 
 /* ── block 7 (з index.html) ── */
 .ey::before{width:10px !important;height:10px !important}
+
+}

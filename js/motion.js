@@ -47,7 +47,7 @@
   window.addEventListener('resize', progress); progress();
 
   /* --- статистика: підготувати лічильники --- */
-  var stats = $$('.ab-hv [style*="min-height:240px"]').map(function (card) {
+  var stats = $$('.ab-hv .ab-stat').map(function (card) {
     var b = card.querySelector('b'), txt = b && b.firstChild;
     if (!txt || txt.nodeType !== 3) return null;
     var raw = txt.textContent.trim(), to = parseFloat(raw), dec = (raw.split('.')[1] || '').length;
@@ -75,7 +75,7 @@
 
   /* --- розмітити, що анімується --- */
   function mark(sel, type) { $$(sel).forEach(function (el) { el.setAttribute('data-mo', type); }); }
-  mark('.ab-hv [style*="min-height:240px"], #v2-about p, #v2-services details, .pf-row, .ind-track, .tk-bar, .ai-row, ' +
+  mark('.ab-hv .ab-stat, #v2-about p, #v2-services details, .pf-row, .ind-track, .tk-bar, .ai-row, ' +
        '.sa-row, #v2-testimonials .wrap > div:nth-child(2), .tc-col, .lg-mq, .pl-tile, .fd, details.fq, .seo-box, ' +
        '.ft > div:first-child > div, .fl6 > div > div, #v2-quiz .wrap > div:nth-child(2)', 'rise');
   var g0 = document.querySelector('.tk-grid'); if (g0) g0.setAttribute('data-mo', 'rise');
