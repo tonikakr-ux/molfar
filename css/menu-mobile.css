@@ -1,3 +1,4 @@
+@layer site{
 /* =========================================================================
    Molfar — меню (02.12.2026, варіант «Мобайл B»)
    ≤1279: «Послуги» розкриваються дропдауном у самому меню (js/menu.js).
@@ -8,17 +9,17 @@
    «Обговорити проєкт» прибрано — вона тепер у меню.
    ========================================================================= */
 .nav-sub,.nav-cta{display:none}
-/* у макеті .st-hd nav a, span {color:#dcdcdc!important} — перебиваємо точніше */
-.st-hd nav .nav-sub a{color:#272727!important}
-.st-hd nav .nav-cta .nav-cta__l{color:#272727!important}
-.st-hd nav .nav-cta .nav-cta__t{color:#ffffff!important}
+/* у макеті .st-hd nav a, span {color:var(--gray-86-text-color)!important} — перебиваємо точніше */
+.st-hd nav .nav-sub a{color:var(--main-text-color)!important}
+.st-hd nav .nav-cta .nav-cta__l{color:var(--main-text-color)!important}
+.st-hd nav .nav-cta .nav-cta__t{color:var(--inverse-text-color)!important}
 
 /* ---------- дропдаун «Послуги» (планшет і мобайл) ---------- */
 @media (max-width:1279px){
   body.nav-open .st-hd header nav .nav-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--mo-ease)}
   body.nav-open .st-hd header nav.svc-open .nav-sub{grid-template-rows:1fr}
   .nav-sub > ul{min-height:0;overflow:hidden;list-style:none;margin:0;padding:0}
-  .nav-sub a{display:block;padding:12px 0 12px 16px;font-size:14px;line-height:120%;color:#272727!important;text-decoration:none;border-bottom:1px solid #e4e4e4}
+  .nav-sub a{display:block;padding:var(--space-3) 0 var(--space-3) var(--space-4);font-size:14px;line-height:var(--line-height-base);color:var(--main-text-color)!important;text-decoration:none;border-bottom:1px solid var(--gray-89-border-color)}
   .st-hd header nav > a.h6-nv[aria-controls] svg{transition:transform .25s var(--mo-ease)}
   .st-hd header nav.svc-open > a.h6-nv[aria-controls] svg{transform:rotate(45deg)}
 }
@@ -34,58 +35,60 @@
   body.nav-open .rb-stack{z-index:60!important}
 
   /* хедер меню закріплений угорі, навіть якщо сторінку вже прокрутили */
-  body.nav-open .st-hd header{position:fixed!important;left:0;right:0;top:0;z-index:2;background:#141414;border-bottom:1px solid #303030;box-sizing:border-box}
+  body.nav-open .st-hd header{position:fixed!important;left:0;right:0;top:0;z-index:2;background:var(--dark-bg-color);border-bottom:1px solid var(--gray-19-border-color);box-sizing:border-box}
   body.nav-open .st-hd header > a:first-child,body.nav-open .st-hd header > div{position:relative;z-index:2}
   body.nav-open .st-hd header > div > div{display:flex!important}
 
   body.nav-open .st-hd header nav{position:fixed!important;top:72px!important;left:0!important;right:0!important;bottom:0!important;z-index:1;
     display:block!important;max-height:none!important;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
-    padding:8px 20px calc(244px + env(safe-area-inset-bottom))!important;border:0!important;background:#141414!important;counter-reset:nv}
+    padding:var(--space-2) var(--space-5) calc(244px + env(safe-area-inset-bottom))!important;border:0!important;background:var(--dark-bg-color)!important;counter-reset:nv}
   body.nav-open .st-hd header nav::-webkit-scrollbar{display:none}
 
   /* пункти */
   body.nav-open .st-hd header nav a.h6-nv{display:grid!important;grid-template-columns:48px minmax(0,1fr) 24px;align-items:center;gap:0!important;height:auto!important;
-    padding:24px 0!important;border-bottom:1px solid #303030!important;color:#ffffff!important;text-decoration:none!important;white-space:normal;
-    font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:32px!important;line-height:120%;text-transform:uppercase;letter-spacing:-.01em;
+    padding:var(--space-6) 0!important;border-bottom:1px solid var(--gray-19-border-color)!important;color:var(--inverse-text-color)!important;text-decoration:none!important;white-space:normal;
+    font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:32px!important;line-height:var(--line-height-base);text-transform:uppercase;letter-spacing:-.01em;
     counter-increment:nv;animation:mmIn .45s var(--mo-ease) both}
-  body.nav-open .st-hd header nav a.h6-nv::before{content:"/0" counter(nv);font-family:"e-Ukraine",Arial,sans-serif!important;font-size:12px;font-weight:300;line-height:120%;letter-spacing:0;text-transform:none;color:#8a8a8a}
+  body.nav-open .st-hd header nav a.h6-nv::before{content:"/0" counter(nv);font-family:"e-Ukraine",Arial,sans-serif!important;font-size:12px;font-weight:300;line-height:var(--line-height-base);letter-spacing:0;text-transform:none;color:var(--muted-text-color)}
   body.nav-open .st-hd header nav a.h6-nv svg{width:24px;height:24px;justify-self:end}
-  body.nav-open .st-hd header nav a.h6-nv:hover{color:#ffffff!important;text-decoration:none!important}
+  body.nav-open .st-hd header nav a.h6-nv:hover{color:var(--inverse-text-color)!important;text-decoration:none!important}
   body.nav-open .st-hd header nav.svc-open > a.h6-nv[aria-controls]{border-bottom-color:transparent!important}
-  body.nav-open .st-hd header nav.svc-open > a.h6-nv[aria-controls]::before{color:#e22121}
+  body.nav-open .st-hd header nav.svc-open > a.h6-nv[aria-controls]::before{color:var(--accent-text-color)}
   body.nav-open .st-hd header nav a.h6-nv:nth-of-type(2){animation-delay:.07s}
   body.nav-open .st-hd header nav a.h6-nv:nth-of-type(3){animation-delay:.14s}
   body.nav-open .st-hd header nav a.h6-nv:nth-of-type(4){animation-delay:.21s}
   body.nav-open .st-hd header nav a.h6-nv:nth-of-type(5){animation-delay:.28s}
-  body.nav-open .st-hd header nav a.h6-nv:nth-of-type(n+6){animation-delay:.35s}
+  body.nav-open .st-hd header nav a.h6-nv:nth-of-type(n/**/+6){animation-delay:.35s}
 
   /* дропдаун послуг: лише назви */
-  .nav-sub > ul{border-bottom:1px solid #303030;padding-left:48px}
+  .nav-sub > ul{border-bottom:1px solid var(--gray-19-border-color);padding-left:var(--space-12)}
   body.nav-open .st-hd header nav:not(.svc-open) .nav-sub > ul{border-bottom-color:transparent}
-  .st-hd nav .nav-sub a{color:#ffffff!important}
-  .nav-sub a{padding:16px 0;font-size:16px;border-bottom:1px solid #1e1e1e}
-  .nav-sub li:last-child a{border-bottom:0;padding-bottom:24px}
+  .st-hd nav .nav-sub a{color:var(--inverse-text-color)!important}
+  .nav-sub a{padding:var(--space-4) 0;font-size:16px;border-bottom:1px solid var(--gray-12-border-color)}
+  .nav-sub li:last-child a{border-bottom:0;padding-bottom:var(--space-6)}
 
   /* кабінет і мова — іконками в хедері, текстові кнопки не потрібні */
   .st-hd nav .nav-extra{display:none!important}
 
   /* закріплений низ: кнопка на всю ширину, під нею іконки дій */
-  body.nav-open .st-hd header nav::after{content:"";position:fixed;left:0;right:0;bottom:0;z-index:2;height:calc(220px + env(safe-area-inset-bottom));background:#141414;border-top:1px solid #303030;pointer-events:none}
+  body.nav-open .st-hd header nav::after{content:"";position:fixed;left:0;right:0;bottom:0;z-index:2;height:calc(220px + env(safe-area-inset-bottom));background:var(--dark-bg-color);border-top:1px solid var(--gray-19-border-color);pointer-events:none}
   body.nav-open .st-hd header nav .nav-cta{display:grid;grid-template-columns:minmax(0,1fr) 56px;position:fixed;left:20px;right:20px;bottom:calc(148px + env(safe-area-inset-bottom));z-index:3;height:56px;text-decoration:none}
-  .nav-cta__l{display:flex;align-items:center;padding:0 20px;background:#ffffff;color:#272727!important;font-size:16px;line-height:120%;white-space:nowrap}
-  .nav-cta__t{display:grid;place-items:center;background:#e22121;color:#ffffff!important}
+  .nav-cta__l{display:flex;align-items:center;padding:0 var(--space-5);background:var(--card-bg-color);color:var(--main-text-color)!important;font-size:16px;line-height:var(--line-height-base);white-space:nowrap}
+  .nav-cta__t{display:grid;place-items:center;background:var(--main-color);color:var(--inverse-text-color)!important}
   body.nav-open .st-hd header nav .nav-social{position:fixed;left:20px;right:20px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:3;margin:0}
-  .st-hd nav a.nav-soc{min-height:48px;background:#272727!important;border-color:#272727!important;color:#ffffff!important}
-  .st-hd nav .nav-soc svg [fill="#ffffff"]{fill:#ffffff}
-  .st-hd nav .nav-soc svg [stroke="#ffffff"]{stroke:#ffffff}
-  .st-hd nav .nav-soc svg [fill="#141414"]{fill:#272727}
+  .st-hd nav a.nav-soc{min-height:48px;background:var(--graphite-bg-color)!important;border-color:var(--border-strong-color)!important;color:var(--inverse-text-color)!important}
+  .st-hd nav .nav-soc svg .icon--inverse[fill="currentColor"]{fill:var(--inverse-text-color)}
+  .st-hd nav .nav-soc svg .icon--inverse[stroke="currentColor"]{stroke:var(--inverse-text-color)}
+  .st-hd nav .nav-soc svg .icon--dark[fill="currentColor"]{fill:var(--main-text-color)}
 }
 @media (max-width:767px) and (max-height:640px){
   /* низький екран: пункти трохи щільніші */
-  body.nav-open .st-hd header nav a.h6-nv{padding:16px 0!important;font-size:24px!important}
+  body.nav-open .st-hd header nav a.h6-nv{padding:var(--space-4) 0!important;font-size:24px!important}
 }
 @keyframes mmIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   body.nav-open .st-hd header nav a.h6-nv{animation:none}
   body.nav-open .st-hd header nav .nav-sub{transition:none}
+}
+
 }

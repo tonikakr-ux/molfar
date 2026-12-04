@@ -1,0 +1,26 @@
+/* Кнопки MOLFAR 2.0: три розміри.
+   L — .split (60px, на <768 — 56px, на ≤359 — 48px)
+   M — .ind-btn, .bl-btn, кнопки квізу, кнопка в хедері (48px)
+   S — .pf-more, .bl-ghost, квадратні кнопки-іконки (40px)
+   Висоту задає квадрат з іконкою (aspect-ratio: 1 / 1) або падінги, ширину — текст і падінги.
+   Жодних height/width на самих кнопках. На всю ширину — width: 100% у місці використання. */
+:root{--btn-l:60px;--btn-m:48px;--btn-s:40px}
+@media (max-width:767px){:root{--btn-l:56px}}
+@media (max-width:359px){:root{--btn-l:48px}}
+
+/* квадрат з іконкою */
+.split .t,.ind-btn i,.bl-btn__icon,.bl-ghost__icon,.pf-more i,.hd-cta > span:last-child{aspect-ratio:1 / 1;align-self:flex-start;flex:none}
+.split .t{width:var(--btn-l)}
+.ind-btn i,.bl-btn__icon,.hd-cta > span:last-child,.qz-next .t{width:var(--btn-m)}
+.bl-ghost__icon,.pf-more i{width:var(--btn-s)}
+
+/* M без квадрата: падінги 12px + іконка 24px */
+.qz-back{padding-block:var(--space-3)}
+.qz-back svg{width:24px;height:24px}
+
+/* квадратні кнопки-іконки — S */
+.fd__sm-btn,.fd__sm-btn--v2,.ai-ex-btn,.ft-up{width:var(--btn-s);aspect-ratio:1 / 1;box-sizing:border-box;flex:none}
+.nav-burger{width:var(--btn-m);aspect-ratio:1 / 1;box-sizing:border-box}
+
+/* поле поруч із кнопкою L у футері — тієї ж висоти */
+.qf input{height:var(--btn-l)}

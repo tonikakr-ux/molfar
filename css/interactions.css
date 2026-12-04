@@ -1,3 +1,4 @@
+@layer site{
 /* =========================================================================
    Molfar — ховери та інтерактив головної
    Кольори — з токенів MOLFAR 2.0. Тіней немає, активний стан — червона лінія.
@@ -5,11 +6,11 @@
 
 /* ---------- Галузі: стан керує JS (.on), без «провалів» між картками ---------- */
 /* Варіант B: замість скляної плашки — суцільна панель #141414 унизу відкритої картки */
-.ind-track{gap:4px!important}
-.ind-card .ind-body{top:auto!important;left:0!important;right:0!important;bottom:0!important;display:grid!important;grid-template-columns:minmax(0,1fr);align-items:end;column-gap:24px;row-gap:12px;padding:24px 28px;background:#141414}
+.ind-track{gap:var(--space-1)!important}
+.ind-card .ind-body{top:auto!important;left:0!important;right:0!important;bottom:0!important;display:grid!important;grid-template-columns:minmax(0,1fr);align-items:end;column-gap:var(--space-6);row-gap:var(--space-3);padding:var(--space-6) var(--space-7);background:var(--dark-bg-color)}
 .ind-card .ind-lb{grid-column:1;margin:0!important}
 .ind-card .ind-s{grid-column:1;max-width:none}
-.ind-card .ind-btn{grid-column:1;margin:4px 0 0}
+.ind-card .ind-btn{grid-column:1;margin:var(--space-1) 0 0}
 @media (min-width:1600px){
   .ind-card .ind-body{grid-template-columns:minmax(0,1fr) auto}
   .ind-card .ind-btn{grid-column:2;grid-row:1 / span 2;margin:0}
@@ -24,13 +25,13 @@
   .ind-track.js .ind-card.on .ind-body{opacity:1!important;transition-delay:.35s!important}
   .ind-track.js .ind-card:not(.on) .ind-body{opacity:0!important;transition-delay:0s!important}
   .ind-track.js .ind-card.on .ind-bg::after{background:transparent!important}
-  .ind-track.js .ind-card:not(.on) .ind-bg::after{background:#141414!important}
+  .ind-track.js .ind-card:not(.on) .ind-bg::after{background:var(--dark-bg-color)!important}
   @media (hover:hover) and (pointer:fine){
-.ind-track.js .ind-card:not(.on):hover .ind-bg::after{background:#1f1f1f!important}
+.ind-track.js .ind-card:not(.on):hover .ind-bg::after{background:var(--gray-12-2-bg-color)!important}
 }
   .ind-track.js .ind-card.on .ind-v,.ind-track.js .ind-card.on .ind-no{opacity:0!important}
-  .ind-track.js .ind-card:not(.on) .ind-v,.ind-track.js .ind-card:not(.on) .ind-no{opacity:1!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;color:#8a8a8a!important}
-  .ind-track.js .ind-card:not(.on) .ind-v{transform:translateX(-50%) rotate(180deg)!important;color:#ffffff!important}
+  .ind-track.js .ind-card:not(.on) .ind-v,.ind-track.js .ind-card:not(.on) .ind-no{opacity:1!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;color:var(--muted-text-color)!important}
+  .ind-track.js .ind-card:not(.on) .ind-v{transform:translateX(-50%) rotate(180deg)!important;color:var(--inverse-text-color)!important}
 }
 @media (min-width:900px) and (max-width:1439px){
   .ind-track.js .ind-card{flex-basis:64px!important}
@@ -43,98 +44,98 @@
 .st-hd header nav a.h6-nv{transition:color .2s;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
 @media (hover:hover) and (pointer:fine){
 /* ховер пунктів меню на десктопі — css/nav-brk.css (квадрат → дужки) */
-.st-hd header nav a.h6-nv:hover{color:#ffffff!important}
+.st-hd header nav a.h6-nv:hover{color:var(--inverse-text-color)!important}
 }
 .st-hd header > div > div > a{transition:background .2s,color .2s}
 @media (hover:hover) and (pointer:fine){
-.st-hd header > div > div > a:hover{background:#ffffff;color:#272727!important}
+.st-hd header > div > div > a:hover{background:var(--card-bg-color);color:var(--main-text-color)!important}
 }
 
 /* плашка Clutch на першому екрані */
 .st a[href="https://clutch.co"]{transition:background .2s,border-color .2s}
 @media (hover:hover) and (pointer:fine){
-.st a[href="https://clutch.co"]:hover{background:#303030!important;border-color:#575757!important}
+.st a[href="https://clutch.co"]:hover{background:var(--gray-19-bg-color)!important;border-color:var(--gray-34-border-color)!important}
 }
 
 /* ---------- Послуги ---------- */
 #v2-services details > summary{cursor:pointer;transition:background .2s}
 @media (hover:hover) and (pointer:fine){
-#v2-services details:not([open]) > summary:hover{background:#fafafa}
+#v2-services details:not([open]) > summary:hover{background:var(--card-hover-bg-color)}
 }
 #v2-services details > summary svg{transition:color .2s}
 @media (hover:hover) and (pointer:fine){
-#v2-services details > summary:hover svg{color:#e22121}
+#v2-services details > summary:hover svg{color:var(--accent-text-color)}
 }
 
 /* ---------- Технології та «Як ми працюємо» ---------- */
 .sa-row{transition:background .2s}
 @media (hover:hover) and (pointer:fine){
-.sa-row:not(.on):hover{background:#1e1e1e}
-.sa-row:not(.on):hover .sa-t{color:#ffffff!important}
+.sa-row:not(.on):hover{background:var(--gray-12-bg-color)}
+.sa-row:not(.on):hover .sa-t{color:var(--inverse-text-color)!important}
 }
 
 /* ---------- Відгуки: реверс як у портфоліо ---------- */
 figure.tc{cursor:default}
 @media (hover:hover) and (pointer:fine){
-figure.tc:hover{background:#141414!important;color:#ffffff;border-top-color:#e22121!important}
-figure.tc:hover b,figure.tc:hover p,figure.tc:hover blockquote{color:#ffffff!important}
-figure.tc:hover .mono{color:#b8b8b8!important}
-figure.tc:hover [aria-label="Логотип компанії"]{border-color:#434343!important;color:#8a8a8a!important}
+figure.tc:hover{background:var(--dark-bg-color)!important;color:var(--inverse-text-color);border-top-color:var(--border-active-color)!important}
+figure.tc:hover b,figure.tc:hover p,figure.tc:hover blockquote{color:var(--inverse-text-color)!important}
+figure.tc:hover .mono{color:var(--gray-72-2-text-color)!important}
+figure.tc:hover [aria-label="Логотип компанії"]{border-color:var(--gray-26-border-color)!important;color:var(--muted-text-color)!important}
 }
 
 /* ---------- Форма: соцмережі менеджера ---------- */
 .sm-btn{transition:background .2s,color .2s}
 @media (hover:hover) and (pointer:fine){
-.sm-btn:hover{background:#e22121!important;color:#ffffff!important}
+.sm-btn:hover{background:var(--main-color)!important;color:var(--inverse-text-color)!important}
 }
 
 /* фірмовий дропдаун «Як з вами зв'язатися» */
 .dd{position:relative}
 .dd select{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none}
-.dd-btn{all:unset;box-sizing:border-box;width:100%;height:52px;padding:0 48px 0 16px;display:flex;align-items:center;background:#f1f1f1;color:#272727;font-size:16px;font-weight:300;border-bottom:2px solid #f1f1f1;cursor:pointer;position:relative;transition:background .2s,border-color .2s}
+.dd-btn{all:unset;box-sizing:border-box;width:100%;height:52px;padding:0 var(--space-12) 0 var(--space-4);display:flex;align-items:center;background:var(--bg-color);color:var(--main-text-color);font-size:16px;font-weight:300;border-bottom:2px solid var(--gray-95-border-color);cursor:pointer;position:relative;transition:background .2s,border-color .2s}
 @media (hover:hover) and (pointer:fine){
-.dd-btn:hover{background:#ebebeb;border-bottom-color:#ebebeb}
+.dd-btn:hover{background:var(--gray-92-bg-color);border-bottom-color:var(--gray-92-border-color)}
 }
-.dd-btn:focus-visible{outline:2px solid #272727;outline-offset:2px}
-.dd.open .dd-btn{background:#ebebeb;border-bottom-color:#e22121}
+.dd-btn:focus-visible{outline:2px solid var(--border-strong-color);outline-offset:2px}
+.dd.open .dd-btn{background:var(--gray-92-bg-color);border-bottom-color:var(--border-active-color)}
 .dd-btn > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dd-btn svg{position:absolute;right:16px;top:50%;width:24px;height:24px;margin-top:-12px;transition:transform .2s}
+.dd-btn svg{position:absolute;right:16px;top:50%;width:24px;height:24px;margin-top:calc(-1 * var(--space-3));transition:transform .2s}
 .dd.open .dd-btn svg{transform:rotate(180deg)}
-.dd-list{display:none;position:absolute;left:0;right:0;top:100%;z-index:20;margin:0;padding:4px 0;list-style:none;background:#ffffff;border:1px solid #c9c9c9;border-top:0}
+.dd-list{display:none;position:absolute;left:0;right:0;top:100%;z-index:20;margin:0;padding:var(--space-1) 0;list-style:none;background:var(--card-bg-color);border:1px solid var(--gray-79-border-color);border-top:0}
 .dd.open .dd-list{display:block}
-.dd-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;font-size:16px;font-weight:300;color:#272727;cursor:pointer}
-.dd-opt.hl{background:#f1f1f1}
+.dd-opt{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-4);font-size:16px;font-weight:300;color:var(--main-text-color);cursor:pointer}
+.dd-opt.hl{background:var(--bg-color)}
 @media (hover:hover) and (pointer:fine){
-.dd-opt:hover{background:#f1f1f1}
+.dd-opt:hover{background:var(--bg-color)}
 }
-.dd-opt[aria-selected="true"]{box-shadow:inset 3px 0 0 #e22121;font-weight:500}
-.dd-opt[aria-selected="true"]::after{content:"";width:8px;height:8px;background:#e22121;flex:none}
+.dd-opt[aria-selected="true"]{box-shadow:inset 3px 0 0 var(--accent-shadow-color);font-weight:500}
+.dd-opt[aria-selected="true"]::after{content:"";width:8px;height:8px;background:var(--main-color);flex:none}
 
 /* ---------- FAQ ---------- */
 details.fq > summary{cursor:pointer;transition:background .2s}
 @media (hover:hover) and (pointer:fine){
-details.fq:not([open]) > summary:hover{background:#fafafa}
+details.fq:not([open]) > summary:hover{background:var(--card-hover-bg-color)}
 }
 details.fq .fq-n{transition:background .2s,color .2s}
 @media (hover:hover) and (pointer:fine){
-details.fq:not([open]):hover .fq-n{background:#d6d6d6;color:#141414}
+details.fq:not([open]):hover .fq-n{background:var(--gray-84-bg-color);color:var(--dark-text-color)}
 }
 details.fq > summary svg{transition:color .2s}
 @media (hover:hover) and (pointer:fine){
-details.fq > summary:hover svg{color:#e22121}
+details.fq > summary:hover svg{color:var(--accent-text-color)}
 }
 
 /* ---------- SEO «Читати більше» ---------- */
 .seo-btn{transition:color .2s,border-color .2s}
 @media (hover:hover) and (pointer:fine){
-.seo-btn:hover{color:#e22121!important;border-bottom-color:#e22121!important}
+.seo-btn:hover{color:var(--accent-text-color)!important;border-bottom-color:var(--border-active-color)!important}
 }
 
 /* ---------- Футер: стрілка вгору ---------- */
 .ft-up{transition:background .2s}
 .ft-up svg{transition:transform .2s}
 @media (hover:hover) and (pointer:fine){
-.ft-up:hover{background:#c01b1b!important}
+.ft-up:hover{background:var(--main-color-hover)!important}
 .ft-up:hover svg{transform:translateY(-4px)}
 }
 
@@ -145,32 +146,35 @@ details.fq > summary:hover svg{color:#e22121}
 
 
 /* Футер: «Запитати AI» — кнопки відкривають асистента з готовим запитом про Molfar */
-.ai-ex{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid #313131}
+.ai-ex{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-3) 0;border-top:1px solid var(--divider-dark-color)}
 .ai-ex > .lb{white-space:nowrap}
-.ai-ex-b{display:flex;gap:8px}
-.ai-ex-btn{display:flex;align-items:center;justify-content:center;width:48px;height:40px;background:#1e1e1e;border:1px solid #313131;transition:background-color .2s,border-color .2s}
-.ai-ex-btn img{width:20px;height:20px;display:block;opacity:.9;transition:opacity .2s,filter .2s,transform .2s}
+.ai-ex-b{display:flex;gap:var(--space-2)}
+.ai-ex-btn{display:flex;align-items:center;justify-content:center;background:var(--gray-12-bg-color);border:1px solid var(--divider-dark-color);transition:background-color .2s,border-color .2s}
+.ai-ex-btn img{width:20px;height:20px;display:block;filter:brightness(.9);transition:filter .2s,transform .2s}
 @media (hover:hover) and (pointer:fine){
-.ai-ex-btn:hover{background:#262626;border-color:#8a8a8a}
+.ai-ex-btn:hover{background:var(--gray-15-bg-color);border-color:var(--gray-54-border-color)}
 }
-.ai-ex-btn:focus-visible img{opacity:1;transform:scale(1.08)}
+.ai-ex-btn:focus-visible img{filter:none;transform:scale(1.08)}
 @media (hover:hover) and (pointer:fine){
-.ai-ex-btn:hover img{opacity:1;transform:scale(1.08)}
+.ai-ex-btn:hover img{filter:none;transform:scale(1.08)}
 }
-.ai-ex-btn:focus-visible{outline:2px solid #e22121;outline-offset:2px}
-.ai-toast{position:fixed;left:50%;bottom:32px;z-index:1000;max-width:calc(100% - 32px);padding:12px 20px;background:#1e1e1e;border:1px solid #313131;border-left:2px solid #e22121;color:#ffffff;font-size:14px;line-height:140%;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
-.ai-toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:480px){.ai-ex-b{gap:4px}.ai-ex-btn{width:44px}}
+.ai-ex-btn:focus-visible{outline:2px solid var(--border-active-color);outline-offset:2px}
+.ai-toast{position:fixed;left:var(--space-4);right:var(--space-4);margin-inline:auto;width:max-content;bottom:32px;z-index:1000;padding:var(--space-3) var(--space-5);background:var(--gray-12-bg-color);border:1px solid var(--divider-dark-color);border-left:2px solid var(--border-active-color);color:var(--inverse-text-color);font-size:14px;line-height:var(--line-height-base);transform:translateY(12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.ai-toast.on{opacity:1;transform:none}
+@media (max-width:480px){.ai-ex-b{gap:var(--space-1)}.ai-ex-btn{}}
 @media (prefers-reduced-motion:reduce){.ai-ex-btn img,.ai-toast{transition:none}}
 
 /* лінія прогресу під горизонтальними стрічками (js/hscroll.js) */
-.hs-bar{position:relative;height:2px;background:#d6d6d6;overflow:hidden;opacity:0;transition:opacity .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.hs-bar{position:relative;height:2px;overflow:hidden;opacity:0;transition:opacity .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .hs-bar[hidden]{display:none}
 .hs-bar.on{opacity:1;transition-duration:.15s}
-.hs-bar i{position:absolute;left:0;top:0;bottom:0;background:#e22121;will-change:transform}
+.hs-bar::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--gray-84-bg-color)}
+.hs-bar i{position:absolute;left:0;top:0;height:2px;background:var(--main-color);will-change:transform}
 .pf-row > .hs-bar{grid-column:1 / -1;margin-right:var(--pad-x)}
 @media (prefers-reduced-motion:reduce){.hs-bar{transition:none}}
 
 /* Галузі: у мітці відкритої картки без номера «[01]»; категорія світло-сіра й тонша (Regular 400) */
 .ind-card .ind-lbn{display:none!important}
-.ind-card .ind-lb,.ind-card.on .ind-lb,.ind-track .ind-card .ind-lb{color:#a1a1a1!important;font-weight:400!important}
+.ind-card .ind-lb,.ind-card.on .ind-lb,.ind-track .ind-card .ind-lb{color:var(--gray-63-text-color)!important;font-weight:400!important}
+
+}

@@ -1,0 +1,168 @@
+/* Токени дизайн-системи MOLFAR 2.0 (за CLAUDE_DESIGN_GUIDELINES.md). Значення — з макету.
+   Назви: --<роль>-color для основних, --<тон>-<роль>-color для решти, --overlay-* — затемнення на фото. */
+:root{
+  /* Відступи (кратно 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-15: 60px;
+  --space-16: 64px;
+  --space-17: 68px;
+  --space-18: 72px;
+  --space-20: 80px;
+  --space-22: 88px;
+  --space-24: 96px;
+  --space-30: 120px;
+  --space-55: 220px;
+  --space-80: 320px;
+  --space-130: 520px;
+  --gap-space-xs: var(--space-1);
+  --gap-space-sm: var(--space-2);
+  --gap-space: var(--space-3);
+  --gap-space-md: var(--space-4);
+  --gap-space-lg: var(--space-6);
+  --gap-space-xl: var(--space-8);
+  --container-padding-x: var(--space-5);
+
+  /* Кольори */
+  --accent-text-color: #e22121;
+  --bg-color: #f1f1f1;
+  --border-active-color: #e22121;
+  --border-color: #e6e6e9;
+  --border-strong-color: #272727;
+  --card-bg-color: #ffffff;
+  --card-hover-bg-color: #fafafa;
+  --dark-bg-color: #141414;
+  --divider-dark-color: #313131;
+  --inverse-text-color: #ffffff;
+  --main-color: #e22121;
+  --main-color-hover: #c01b1b;
+  --main-text-color: #272727;
+  --muted-text-color: #8a8a8a;
+  --second-bg-color: #e4e4e4;
+  --second-text-color: #57575f;
+  --accent-active-bg-color: #c41b1b;
+  --accent-shadow-color: #e22121;
+  --black-bg-color: #000000;
+  --dark-border-color: #141414;
+  --dark-shadow-color: #141414;
+  --dark-text-color: #141414;
+  --graphite-bg-color: #272727;
+  --gray-11-bg-color: #1b1b1b;
+  --gray-12-2-bg-color: #1f1f1f;
+  --gray-12-bg-color: #1e1e1e;
+  --gray-12-border-color: #1e1e1e;
+  --gray-12-text-color: #1e1e1e;
+  --gray-15-bg-color: #262626;
+  --gray-15-border-color: #262626;
+  --gray-16-bg-color: #2a2a2a;
+  --gray-17-border-color: #2a2a2f;
+  --gray-19-2-bg-color: #313131;
+  --gray-19-bg-color: #303030;
+  --gray-19-border-color: #303030;
+  --gray-20-bg-color: #333333;
+  --gray-22-bg-color: #373737;
+  --gray-22-border-color: #373737;
+  --gray-23-bg-color: #3a3a3a;
+  --gray-26-bg-color: #434343;
+  --gray-26-border-color: #434343;
+  --gray-31-text-color: #4f4f4f;
+  --gray-34-border-color: #575757;
+  --gray-36-border-color: #57575f;
+  --gray-40-text-color: #666666;
+  --gray-44-text-color: #707070;
+  --gray-45-2-text-color: #707076;
+  --gray-45-text-color: #727272;
+  --gray-49-text-color: #7e7e7e;
+  --gray-54-border-color: #8a8a8a;
+  --gray-55-text-color: #8a8a90;
+  --gray-57-text-color: #8e8e93;
+  --gray-59-text-color: #969696;
+  --gray-62-text-color: #9e9e9e;
+  --gray-63-text-color: #a1a1a1;
+  --gray-7-bg-color: #131313;
+  --gray-72-2-text-color: #b8b8b8;
+  --gray-72-text-color: #b4b4ba;
+  --gray-73-2-text-color: #b9b9b9;
+  --gray-73-bg-color: #bababa;
+  --gray-78-border-color: #c4c4c8;
+  --gray-78-text-color: #c4c4c8;
+  --gray-79-border-color: #c9c9c9;
+  --gray-80-border-color: #cdcdcd;
+  --gray-82-text-color: #d0d0d0;
+  --gray-83-bg-color: #d3d3d3;
+  --gray-83-border-color: #d3d3d3;
+  --gray-83-shadow-color: #d3d3d3;
+  --gray-84-2-border-color: #d4d4d8;
+  --gray-84-3-bg-color: #d4d4d6;
+  --gray-84-bg-color: #d6d6d6;
+  --gray-85-2-bg-color: #d9d9d9;
+  --gray-85-bg-color: #dadada;
+  --gray-86-text-color: #dcdcdc;
+  --gray-88-bg-color: #e0e0e0;
+  --gray-88-border-color: #e0e0e0;
+  --gray-89-border-color: #e4e4e4;
+  --gray-90-2-bg-color: #e6e6e6;
+  --gray-90-3-bg-color: #e9e8e4;
+  --gray-90-bg-color: #e4e4e6;
+  --gray-90-border-color: #e4e4e6;
+  --gray-91-bg-color: #e6e6e9;
+  --gray-92-2-bg-color: #e9e9ea;
+  --gray-92-bg-color: #ebebeb;
+  --gray-92-border-color: #ebebeb;
+  --gray-93-bg-color: #eeeeee;
+  --gray-95-border-color: #f1f1f1;
+  --gray-95-text-color: #f1f1f1;
+  --gray-96-bg-color: #f5f5f5;
+  --gray-97-bg-color: #f7f7f7;
+  --overlay-accent-0: #e2212100;
+  --overlay-black-0: #00000000;
+  --overlay-black-15: #00000026;
+  --overlay-black-20: #00000033;
+  --overlay-black-70: #000000b3;
+  --overlay-black-75: #000000bf;
+  --overlay-black-85: #000000d9;
+  --overlay-dark-0: #14141400;
+  --overlay-dark-20: #14141433;
+  --overlay-dark-70: #141414b3;
+  --overlay-dark-80: #141414cc;
+  --overlay-dark-90: #141414e6;
+  --overlay-gray-95-0: #f1f1f100;
+  --white-border-color: #ffffff;
+  --white-shadow-color: #ffffff;
+
+  /* Типографіка: база 16px / 120% */
+  --font-main: "e-Ukraine", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-accent: "NAMU Pro", "e-Ukraine", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-size-base: 16px;
+  --line-height-base: 120%;
+  --line-height-long: 150%;
+
+  /* Неактивні кнопки квізу (суцільні кольори замість opacity .35) */
+  --disabled-bg-color: #e7e7e8;
+  --disabled-text-color: #a5a5a6;
+  --disabled-dark-bg-color: #a5a5a6;
+  --disabled-dark-text-color: #f1f1f1;
+  --disabled-accent-bg-color: #e7a3a4;
+
+  /* Затемнення під меню та AI-панеллю (rgba дозволено гайдом лише тут і в тінях) */
+  --overlay-backdrop-64: rgba(20, 20, 20, .64);
+  --overlay-backdrop-72: rgba(20, 20, 20, .72);
+
+  /* Розміри компонентів */
+  --hero-aside-w: 418px;
+
+  /* Радіуси */
+  --small-radius: 0;
+  --main-radius: 0;
+}
