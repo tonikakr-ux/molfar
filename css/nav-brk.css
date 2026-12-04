@@ -46,7 +46,7 @@
   .st-hd header > div > div > a,.st-hd header .ai-btn{width:48px!important}
   .st-hd header .hd-cta{flex:none}
   .st-hd header .hd-cta > span:first-child{width:auto!important;padding:0 var(--space-4)!important;white-space:nowrap}
-  .st-hd header .hd-cta > span:last-child{width:48px!important}
+  .st-hd header .hd-cta > span:last-child{}
 }
 
 }

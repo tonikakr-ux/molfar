@@ -72,7 +72,7 @@ img{max-width:100%}
 
   /* хедер: меню ховається в бургер */
   .st-hd header nav{display:none!important}
-  .nav-burger{display:flex;align-items:center;justify-content:center;width:50px;height:50px;margin-left:var(--space-2);background:var(--gray-15-bg-color);color:var(--inverse-text-color);border:1px solid var(--gray-22-border-color);box-sizing:border-box;cursor:pointer;flex:none;transition:background .2s,color .2s}
+  .nav-burger{display:flex;align-items:center;justify-content:center;margin-left:var(--space-2);background:var(--gray-15-bg-color);color:var(--inverse-text-color);border:1px solid var(--gray-22-border-color);box-sizing:border-box;cursor:pointer;flex:none;transition:background .2s,color .2s}
   body.nav-open .nav-burger{background:var(--card-bg-color);color:var(--main-text-color)}
 @media (hover:hover) and (pointer:fine){
 .nav-burger:hover{background:var(--card-bg-color);color:var(--main-text-color)}
@@ -199,7 +199,7 @@ img{max-width:100%}
   /* смуга Clutch в один ряд */
   #v2-testimonials .wrap > div:nth-child(2){padding:var(--space-5) var(--space-6)!important;gap:var(--space-4)!important}
   #v2-testimonials .wrap > div:nth-child(2) > div:first-child{gap:var(--space-4)!important}
-  #v2-testimonials .wrap > div:nth-child(2) > a.split{width:auto!important;height:60px!important}
+  #v2-testimonials .wrap > div:nth-child(2) > a.split{width:auto!important;}
   #v2-testimonials .wrap > div:nth-child(2) > a.split .l{width:auto!important;padding:0 var(--space-5)!important}
 }
 
@@ -221,9 +221,9 @@ img{max-width:100%}
 @media (max-width:767px){
   section h2,.pf-h2{font-size:var(--h2-size)!important}
   .wrap:not(.sa-g) > div:has(> div > .ey) > h2{flex:1 1 100%!important}
-  .split{width:100%!important;height:56px!important}
+  .split{width:100%!important;}
   .split .l{padding:0 var(--space-5)!important}
-  .split .t{width:56px!important}
+  .split .t{}
 
   /* хедер + перший екран */
   .st-hd header{height:72px!important}
@@ -268,7 +268,7 @@ img{max-width:100%}
   #v2-quiz .wrap > div:nth-child(2) > div{padding:var(--space-5)!important;gap:var(--space-6)!important}
   #v2-quiz .wrap > div:nth-child(2) > div > div.grid-2{grid-template-columns:minmax(0,1fr)!important}
   #v2-quiz aside{padding:var(--space-5)!important}
-  .qz-next{width:auto!important;flex:1;min-height:52px}
+  .qz-next{width:auto!important;flex:1;}
   #v2-quiz h3{font-size:20px!important}
 
   /* технології */
@@ -366,9 +366,9 @@ img{max-width:100%}
   .st-hd header > div{display:flex!important;margin-left:auto;gap:0!important}
   .st-hd header > div > div{display:none!important}
   .st-hd header > a:first-child img{height:24px!important}
-  .hd-cta{height:36px!important}
+  .hd-cta{}
   .hd-cta > span:first-child{width:auto!important;padding:0 var(--space-3)!important;font-size:14px!important;white-space:nowrap}
-  .hd-cta > span:last-child{width:36px!important}
+  .hd-cta > span:last-child{}
   .hd-cta svg{width:20px;height:20px}
 
   /* ---------- меню: шторка над нижньою панеллю ---------- */
@@ -504,7 +504,7 @@ img{max-width:100%}
 @media (max-width:359px){
   .split .l{padding:0 var(--space-4)!important}
   .split .l,.split .l *{font-size:14px!important}
-  .split .t{width:48px!important}
+  .split .t{}
 }
 
 /* адаптив: заголовок «Створюємо цифрові продукти, які…» без примусового переносу */
