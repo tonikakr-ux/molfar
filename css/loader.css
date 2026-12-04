@@ -18,14 +18,14 @@
 .ldr.ldr-go .st .pst{transform:scale(1);transition:transform 3.6s var(--mo-out)}
 .ldr .st .grain{opacity:0}
 
-.ldr .ldr-line{display:block;position:absolute;left:0;right:0;z-index:5;height:2px;background:#e22121;pointer-events:none;
+.ldr .ldr-line{display:block;position:absolute;left:0;right:0;z-index:5;height:2px;background:var(--main-color);pointer-events:none;
   top:calc((1 - var(--p,0)) * 100% - 1px);transform-origin:0 50%}
 
 .ldr .ldr-cnt{display:flex;flex-direction:column;position:absolute;left:0;bottom:0;pointer-events:none}
 .ldr-num{display:flex;overflow:hidden}
-:root .ldr-num{align-items:flex-start;font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:80px;line-height:100%;letter-spacing:-.04em;color:#ffffff}
+:root .ldr-num{align-items:flex-start;font-family:"NAMU Pro","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:80px;line-height:100%;letter-spacing:-.04em;color:var(--inverse-text-color)}
 .ldr-d{display:block;width:.64em;text-align:center}
-:root .ldr-pc{display:block;font-size:32px;line-height:100%;color:#e22121;margin:4px 0 0 4px;letter-spacing:0}
+:root .ldr-pc{display:block;font-size:32px;line-height:100%;color:var(--accent-text-color);margin:var(--space-1) 0 0 var(--space-1);letter-spacing:0}
 
 /* поява лічильника: з маски, розряди по черзі */
 /* у макеті .st * {animation:none!important} — тому тут теж !important */

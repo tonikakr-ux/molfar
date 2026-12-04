@@ -13,97 +13,97 @@
 .ai-ic--turn .ai-ic__big{transform:rotate(90deg)}
 
 /* ---------- кнопки в хедері ---------- */
-.ai-btn{position:relative;width:52px;display:grid;place-items:center;padding:0;border:0;border-right:1px solid #373737;background:#262626;color:#ffffff;cursor:pointer;transition:background .25s var(--mo-ease),color .25s var(--mo-ease)}
+.ai-btn{position:relative;width:52px;display:grid;place-items:center;padding:0;border:0;border-right:1px solid var(--gray-22-border-color);background:var(--gray-15-bg-color);color:var(--inverse-text-color);cursor:pointer;transition:background .25s var(--mo-ease),color .25s var(--mo-ease)}
 .ai-btn .ai-x,.ai-m .ai-x{display:none}
-body.ai-open .ai-btn{background:#ffffff;color:#141414}
+body.ai-open .ai-btn{background:var(--card-bg-color);color:var(--dark-text-color)}
 body.ai-open .ai-btn .ai-ic,body.ai-open .ai-m .ai-ic{display:none}
 body.ai-open .ai-btn .ai-x,body.ai-open .ai-m .ai-x{display:block}
-@media (hover:hover) and (pointer:fine){ .ai-btn:hover{background:#ffffff;color:#141414} }
+@media (hover:hover) and (pointer:fine){ .ai-btn:hover{background:var(--card-bg-color);color:var(--dark-text-color)} }
 
-.ai-m{display:none;position:relative;align-items:center;gap:8px;height:48px;padding:0 16px;margin-left:auto;border:1px solid #373737;box-sizing:border-box;background:#262626;color:#ffffff;cursor:pointer;font:500 16px/120% "e-Ukraine",Arial,sans-serif;white-space:nowrap;flex:none}
-.ai-m .ai-ic{color:#e22121}
+.ai-m{display:none;position:relative;align-items:center;gap:var(--space-2);height:48px;padding:0 var(--space-4);margin-left:auto;border:1px solid var(--gray-22-border-color);box-sizing:border-box;background:var(--gray-15-bg-color);color:var(--inverse-text-color);cursor:pointer;font:500 16px/120% "e-Ukraine",Arial,sans-serif;white-space:nowrap;flex:none}
+.ai-m .ai-ic{color:var(--accent-text-color)}
 .ai-m__close{display:none}
 body.ai-open .ai-m__lbl{display:none}
 body.ai-open .ai-m__close{display:inline}
 
 /* підказка під клітинкою AI */
-.ai-tip{position:absolute;top:calc(100% + 12px);left:0;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#ffffff;color:#141414;font-size:14px;line-height:120%;white-space:nowrap;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path .45s var(--mo-ease)}
-.ai-tip kbd{display:grid;place-items:center;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border:1px solid #e0e0e0;font:500 12px/120% "e-Ukraine",Arial,sans-serif}
+.ai-tip{position:absolute;top:calc(100% + 12px);left:0;display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);background:var(--card-bg-color);color:var(--dark-text-color);font-size:14px;line-height:120%;white-space:nowrap;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path .45s var(--mo-ease)}
+.ai-tip kbd{display:grid;place-items:center;min-width:20px;height:20px;padding:0 var(--space-1);box-sizing:border-box;border:1px solid var(--gray-88-border-color);font:500 12px/120% "e-Ukraine",Arial,sans-serif}
 .ai-tip.is-on{clip-path:inset(0)}
 
 @media (max-width:1279px){
   .ai-btn{display:none}
   .ai-m{display:flex}
-  .st-hd header .ai-m + .nav-burger{margin-left:8px!important}
+  .st-hd header .ai-m + .nav-burger{margin-left:var(--space-2)!important}
 }
 @media (max-width:767px){
-  .ai-m{height:40px;padding:0 12px;font-size:14px}
+  .ai-m{height:40px;padding:0 var(--space-3);font-size:14px}
 }
 
 /* ---------- відкритий стан: хедер графітовий над затемненням ---------- */
 body.ai-open{overflow:hidden}
 body.ai-open .st-hd{z-index:90!important}
-body.ai-open .st-hd header{background:#141414}
+body.ai-open .st-hd header{background:var(--dark-bg-color)}
 
 .ai-dim{position:fixed;left:0;right:0;bottom:0;top:var(--ai-top,96px);z-index:88;background:rgba(20,20,20,.72);opacity:0;pointer-events:none;transition:opacity .45s var(--mo-out)}
 body.ai-open .ai-dim{opacity:1;pointer-events:auto}
 
 /* ---------- панель ---------- */
 .ai-pn{position:fixed;left:var(--pad-x,80px);right:var(--pad-x,80px);top:var(--ai-top,96px);z-index:89;max-height:calc(100vh - var(--ai-top,96px) - 24px);overflow:auto;
-  background:#ffffff;color:#141414;font-family:"e-Ukraine",Arial,sans-serif;font-size:16px;line-height:120%;
+  background:var(--card-bg-color);color:var(--dark-text-color);font-family:"e-Ukraine",Arial,sans-serif;font-size:16px;line-height:120%;
   clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .45s var(--mo-ease),visibility 0s linear .45s}
 body.ai-open .ai-pn{clip-path:inset(0);visibility:visible;transition:clip-path .45s var(--mo-ease),visibility 0s}
-.ai-pn__line{display:block;height:2px;background:#e22121;transform-origin:0 50%;transform:scaleX(0);transition:transform .7s var(--mo-ease) .2s}
+.ai-pn__line{display:block;height:2px;background:var(--main-color);transform-origin:0 50%;transform:scaleX(0);transition:transform .7s var(--mo-ease) .2s}
 body.ai-open .ai-pn__line{transform:scaleX(1)}
-.ai-pn__in{display:flex;flex-direction:column;gap:24px;padding:24px 32px 32px}
+.ai-pn__in{display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-6) var(--space-8) var(--space-8)}
 
-.ai-f{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:16px;padding-bottom:24px;border-bottom:1px solid #e0e0e0;margin:0}
-.ai-f__ic{width:48px;height:48px;display:grid;place-items:center;background:#e22121;color:#ffffff}
-.ai-f__in{width:100%;min-width:0;height:auto;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0;padding:0;background:none!important;color:#141414;font:400 24px/120% "e-Ukraine",Arial,sans-serif;caret-color:#e22121}
-.ai-f__in::placeholder{color:#9e9e9e}
-.ai-f__go{width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;background:#141414;color:#ffffff;cursor:pointer}
-@media (hover:hover) and (pointer:fine){ .ai-f__go:hover{background:#e22121} }
+.ai-f{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:var(--space-4);padding-bottom:var(--space-6);border-bottom:1px solid var(--gray-88-border-color);margin:0}
+.ai-f__ic{width:48px;height:48px;display:grid;place-items:center;background:var(--main-color);color:var(--inverse-text-color)}
+.ai-f__in{width:100%;min-width:0;height:auto;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0;padding:0;background:none!important;color:var(--dark-text-color);font:400 24px/120% "e-Ukraine",Arial,sans-serif;caret-color:var(--accent-text-color)}
+.ai-f__in::placeholder{color:var(--gray-62-text-color)}
+.ai-f__go{width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;background:var(--dark-bg-color);color:var(--inverse-text-color);cursor:pointer}
+@media (hover:hover) and (pointer:fine){ .ai-f__go:hover{background:var(--main-color)} }
 
-.ai-chips{display:flex;flex-wrap:wrap;gap:8px}
-.ai-chip{padding:8px 16px;border:0;background:#f7f7f7;color:#141414;font:400 16px/120% "e-Ukraine",Arial,sans-serif;cursor:pointer;transition:background .25s var(--mo-ease)}
-@media (hover:hover) and (pointer:fine){ .ai-chip:hover{background:#e0e0e0} }
+.ai-chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.ai-chip{padding:var(--space-2) var(--space-4);border:0;background:var(--gray-97-bg-color);color:var(--dark-text-color);font:400 16px/120% "e-Ukraine",Arial,sans-serif;cursor:pointer;transition:background .25s var(--mo-ease)}
+@media (hover:hover) and (pointer:fine){ .ai-chip:hover{background:var(--gray-88-bg-color)} }
 
-.ai-out{display:flex;flex-direction:column;gap:24px}
-.ai-think{display:flex;gap:4px}
-.ai-think i{width:8px;height:8px;background:#d6d6d6}
-.ai-think i.on{background:#e22121}
+.ai-out{display:flex;flex-direction:column;gap:var(--space-6)}
+.ai-think{display:flex;gap:var(--space-1)}
+.ai-think i{width:8px;height:8px;background:var(--gray-84-bg-color)}
+.ai-think i.on{background:var(--main-color)}
 
 /* відповідь: кожен шматок піднімається з маски */
 .ai-mk{display:block;overflow:hidden}
 .ai-up{display:block;transform:translateY(110%);transition:transform .45s var(--mo-ease)}
 .ai-up.in{transform:none}
-.ai-ans{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px;padding-bottom:24px;border-bottom:1px solid #e0e0e0}
+.ai-ans{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--space-12);padding-bottom:var(--space-6);border-bottom:1px solid var(--gray-88-border-color)}
 .ai-ans__t{max-width:720px;font-size:24px;line-height:130%}
 .ai-cta{display:flex;height:48px;text-decoration:none}
-.ai-cta__l{display:flex;align-items:center;padding:0 24px;background:#141414;color:#ffffff;white-space:nowrap}
-.ai-cta__t{width:48px;display:grid;place-items:center;background:#e22121;color:#ffffff}
-.ai-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.ai-cat__n{display:block;padding-bottom:12px;font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#707070}
-.ai-cat__a{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e0e0e0;color:#141414;text-decoration:none;transition:color .25s var(--mo-ease)}
-@media (hover:hover) and (pointer:fine){ .ai-cat__a:hover{color:#e22121} }
-.ai-note{font-size:12px;color:#9e9e9e}
+.ai-cta__l{display:flex;align-items:center;padding:0 var(--space-6);background:var(--dark-bg-color);color:var(--inverse-text-color);white-space:nowrap}
+.ai-cta__t{width:48px;display:grid;place-items:center;background:var(--main-color);color:var(--inverse-text-color)}
+.ai-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6)}
+.ai-cat__n{display:block;padding-bottom:var(--space-3);font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-44-text-color)}
+.ai-cat__a{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:var(--space-3);padding:var(--space-3) 0;border-top:1px solid var(--gray-88-border-color);color:var(--dark-text-color);text-decoration:none;transition:color .25s var(--mo-ease)}
+@media (hover:hover) and (pointer:fine){ .ai-cat__a:hover{color:var(--accent-text-color)} }
+.ai-note{font-size:12px;color:var(--gray-62-text-color)}
 
 /* ---------- <1280: екран пошуку на всю ширину ---------- */
 @media (max-width:1279px){
   .ai-pn{left:0;right:0;bottom:0;max-height:none}
   .ai-dim{display:none}
-  .ai-pn__in{padding:0 var(--pad-x,40px) 32px;gap:16px}
-  .ai-f{grid-template-columns:24px minmax(0,1fr) auto;gap:12px;min-height:64px;padding:8px 0;position:relative}
-  .ai-f__ic{width:24px;height:24px;background:none;color:#e22121}
+  .ai-pn__in{padding:0 var(--pad-x,var(--space-10)) var(--space-8);gap:var(--space-4)}
+  .ai-f{grid-template-columns:24px minmax(0,1fr) auto;gap:var(--space-3);min-height:64px;padding:var(--space-2) 0;position:relative}
+  .ai-f__ic{width:24px;height:24px;background:none;color:var(--accent-text-color)}
   .ai-f__in{font-size:18px}
   .ai-f__go{width:40px;height:40px}
   .ai-pn__line{display:none}
-  .ai-f::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#e22121;transform-origin:0 50%;transform:scaleX(0);transition:transform .7s var(--mo-ease) .2s}
+  .ai-f::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--main-color);transform-origin:0 50%;transform:scaleX(0);transition:transform .7s var(--mo-ease) .2s}
   body.ai-open .ai-f::after{transform:scaleX(1)}
   .ai-chips{flex-direction:column;gap:0}
-  .ai-chip{min-height:48px;padding:0;text-align:left;background:none;border-top:1px solid #e0e0e0}
-  .ai-chip:last-child{border-bottom:1px solid #e0e0e0}
-  .ai-ans{grid-template-columns:minmax(0,1fr);gap:16px}
+  .ai-chip{min-height:48px;padding:0;text-align:left;background:none;border-top:1px solid var(--gray-88-border-color)}
+  .ai-chip:last-child{border-bottom:1px solid var(--gray-88-border-color)}
+  .ai-ans{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
   .ai-ans__t{font-size:20px}
   .ai-cta__l{flex:1}
   .ai-cats{grid-template-columns:minmax(0,1fr)}
@@ -119,7 +119,7 @@ body.ai-open .ai-pn__line{transform:scaleX(1)}
 
 /* ---------- мобайл, відкрите меню: AI — лише значок, клітинка як кабінет і мова ---------- */
 @media (max-width:767px){
-  body.nav-open .st-hd header .ai-m{width:52px;height:50px;padding:0;margin-left:8px;justify-content:center;gap:0}
+  body.nav-open .st-hd header .ai-m{width:52px;height:50px;padding:0;margin-left:var(--space-2);justify-content:center;gap:0}
   body.nav-open .st-hd header .ai-m__lbl,body.nav-open .st-hd header .ai-m__close{display:none!important}
 }
 
