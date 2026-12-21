@@ -78,7 +78,7 @@
 .services__srv-wrap--v6{--i:5;grid-row:6 / -1}
 .services__srv-wrap--v7{--i:6;grid-row:7 / -1}
 .services__srv-spacer{grid-row:8}
-.cases__pf{order:60}
+.cases__pf{order:66}
 .cases__pf-more{font-size:12px}
 .industries__section{order:40;padding-top:var(--space-30);padding-bottom:var(--space-30);overflow:hidden}
 .industries__wrap{display:flex;flex-direction:column;gap:var(--space-15)}
@@ -96,7 +96,7 @@
 .industries__ind-bg--v6{background:var(--gray-23-bg-color) url(../img/ind-furniture.jpg) center 55% / cover no-repeat}
 .industries__ind-bg--v7{background:var(--gray-23-bg-color) url(../img/ind-industrial.jpg) center / cover no-repeat}
 .industries__ind-bg--v8{background:var(--gray-23-bg-color) url(../img/ind-logistics.jpg) center 50% / cover no-repeat}
-.quiz__section{order:65;padding-top:0;padding-bottom:var(--space-30)}
+.quiz__section{order:60;padding-top:0;padding-bottom:var(--space-30)}
 .quiz__wrap{display:flex;flex-direction:column;gap:var(--space-15)}
 .quiz__div{display:flex;align-items:flex-start;gap:var(--space-5)}
 .quiz__div--v2{width:300px;flex:none;padding-top:var(--space-4)}
