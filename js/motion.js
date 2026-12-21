@@ -46,25 +46,31 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
   window.addEventListener('resize', progress); progress();
 
-  /* --- статистика: підготувати лічильники --- */
-  var stats = $$('.ab-hv .ab-stat').map(function (card) {
-    var b = card.querySelector('b'), txt = b && b.firstChild;
+  /* --- статистика: підготувати лічильники ---
+     Головна: «Про нас» (.ab-stat, число в <b>, «+» у <span>).
+     Аудит: «Коли звертаються» (.au-reason, номер «/01» у .au-reason__n — префікс і нулі зберігаються). */
+  var stats = $$('.ab-hv .ab-stat, .au-reason').map(function (card) {
+    var b = card.querySelector('b, .au-reason__n'), txt = b && b.firstChild;
     if (!txt || txt.nodeType !== 3) return null;
-    var raw = txt.textContent.trim(), to = parseFloat(raw), dec = (raw.split('.')[1] || '').length;
+    var m = txt.textContent.trim().match(/^(\D*)(\d+(?:\.\d+)?)$/);
+    if (!m) return null;
+    var pre = m[1], raw = m[2], to = parseFloat(raw), dec = (raw.split('.')[1] || '').length;
+    var pad = /^0\d/.test(raw) ? raw.split('.')[0].length : 0;
     var plus = b.querySelector('span'); if (plus && plus.textContent.trim()) plus.classList.add('mo-plus'); else plus = null;
     var line = document.createElement('i'); line.className = 'mo-line'; card.appendChild(line);
     card.classList.add('mo-stat');
-    return { card: card, txt: txt, to: to, dec: dec, plus: plus, line: line };
+    return { card: card, txt: txt, to: to, dec: dec, pre: pre, pad: pad, plus: plus, line: line };
   }).filter(Boolean);
-  function finalStats() { stats.forEach(function (s) { s.txt.textContent = s.to.toFixed(s.dec); s.line.style.transform = 'none'; if (s.plus) s.plus.classList.add('on'); }); }
+  function fmt(s, v) { var t = v.toFixed(s.dec); while (s.pad && t.length < s.pad) t = '0' + t; return s.pre + t; }
+  function finalStats() { stats.forEach(function (s) { s.txt.textContent = fmt(s, s.to); s.line.style.transform = 'none'; if (s.plus) s.plus.classList.add('on'); }); }
   function runStats() {
     var ease = function (t) { return 1 - Math.pow(1 - t, 4); };
     stats.forEach(function (s, i) {
-      s.txt.textContent = (0).toFixed(s.dec);
+      s.txt.textContent = fmt(s, 0);
       var start = performance.now() + i * 120, dur = 1400;
       (function tick(now) {
         var t = Math.min(1, Math.max(0, (now - start) / dur)), e = ease(t);
-        s.txt.textContent = (s.to * e).toFixed(s.dec);
+        s.txt.textContent = s.dec ? fmt(s, s.to * e) : fmt(s, Math.round(s.to * e));
         s.line.style.transform = 'scaleX(' + e + ')';
         if (t < 1) requestAnimationFrame(tick); else if (s.plus) s.plus.classList.add('on');
       })(performance.now());
