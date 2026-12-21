@@ -1,0 +1,151 @@
+/* Molfar — сторінка «Аудит сайту» (audit.html).
+   Лише стилі нових секцій сторінки. Хедер, футер, FAQ, кроки, форма, кнопки (.split, .pf-more, .bl-btn),
+   теги (.pf-tag), картки (.bl-card), мітки (.ey) і рух (data-mo) — спільні з головною, тут не перевизначаються.
+   Підключається останнім. Правила, що мають перебити !important з адаптиву головної, лежать у @layer site
+   з вищою специфічністю (важливі оголошення шару сильніші за нешарові). */
+
+/* ---------- Порядок секцій у .page__div (flex-колонка, як на головній) ---------- */
+.au-reasons{order:20}
+.au-audits{order:30}
+/* «Як ми працюємо» — order 84 з головної */
+.au-cases{order:100}
+/* FAQ — order 132 з головної; форма йде після FAQ */
+.au-page .form__section{order:135}
+
+/* ---------- Шапка секції: мітка зліва (300px) + H2, як «Галузі» на головній ---------- */
+.au-head{display:flex;align-items:flex-start;gap:var(--space-5)}
+.au-head > div:first-child{width:241px;flex:none;padding-top:var(--space-3)}
+.au-head > h2{flex:1;margin:0;min-width:0}
+.au-head > h2 > span{color:var(--second-text-color)}
+.au-head__act{display:flex;gap:var(--space-1);flex:none;align-self:flex-end}
+
+/* ---------- Перший екран: компонент .st з головної, нижчий, з фото аудиту ---------- */
+.au-hero .hero__pst{height:100%;background:var(--dark-bg-color) url(../img/audit/hero-audit.webp) 70% center / cover no-repeat}
+.au-hero .hero__sh{height:100%;background:linear-gradient(90deg,var(--overlay-dark-90) 0,var(--overlay-dark-70) 40%,var(--overlay-dark-0) 75%)}
+.au-hero__txt{display:flex;flex-direction:column;gap:var(--space-6)}
+.au-hero__crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin:0;padding:0;list-style:none;font-size:12px;line-height:var(--line-height-base);color:var(--gray-63-text-color)}
+.au-hero__crumbs a{color:inherit;text-decoration:none}
+.au-hero__crumbs [aria-current]{color:var(--inverse-text-color)}
+.au-hero__crumbs svg{display:block}
+.au-hero__lead{margin:0;max-width:640px;font-size:16px;line-height:var(--line-height-long);color:var(--gray-86-text-color)}
+.au-hero .split{align-self:flex-start}
+@media (hover:hover) and (pointer:fine){.au-hero__crumbs a:hover{color:var(--inverse-text-color)}}
+
+@layer site{
+  html body .st.au-hero{height:560px!important}
+  html body .st.au-hero > div.au-hero__txt{left:var(--pad-x)!important;right:var(--pad-x)!important;bottom:var(--space-16)!important;width:auto!important;max-width:760px}
+  html body .st.au-hero h1{width:auto!important}
+  @media (max-width:1023px){
+    html body .st.au-hero{height:520px!important}
+  }
+  @media (max-width:767px){
+    html body .st.au-hero{height:auto!important;min-height:560px;padding-top:var(--space-24)!important;padding-bottom:var(--space-10)!important}
+    html body .st.au-hero > div.au-hero__txt{left:auto!important;right:auto!important;bottom:auto!important;max-width:none}
+    html body .au-hero .hero__sh{background:linear-gradient(180deg,var(--overlay-dark-20) 0,var(--overlay-dark-90) 65%)!important}
+    html body .au-hero .split{align-self:stretch}
+  }
+}
+
+/* ---------- Коли звертаються: картки як статистика на головній ---------- */
+.au-reasons{padding-top:var(--space-30);padding-bottom:0}
+.au-reasons .wrap{display:flex;flex-direction:column;gap:var(--space-15)}
+.au-reasons__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--gray-83-border-color);background:var(--card-bg-color)}
+.au-reason{display:flex;flex-direction:column;gap:var(--space-10);min-height:240px;padding:var(--space-8);box-shadow:inset 0 2px 0 var(--accent-shadow-color)}
+.au-reason + .au-reason{border-left:1px solid var(--gray-83-border-color)}
+.au-reason__n{font-family:var(--font-accent);font-size:48px;line-height:var(--line-height-base);color:var(--dark-text-color);letter-spacing:-1px}
+.au-reason__body{display:flex;flex-direction:column;gap:var(--space-2);margin-top:auto;padding-top:var(--space-5);border-top:1px solid var(--gray-83-border-color)}
+.au-reason__title{margin:0;font-size:20px;line-height:var(--line-height-base);text-transform:uppercase}
+.au-reason__text{margin:0;font-size:14px;line-height:var(--line-height-long);color:var(--second-text-color)}
+.au-reason__rec{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);margin-top:var(--space-4)}
+.au-reason__cap{font-size:12px;line-height:var(--line-height-base);color:var(--muted-text-color)}
+.au-reason .pf-more{min-height:var(--btn-s);margin-top:0!important}
+
+/* ---------- Види аудиту: картки на основі .bl-card, стрічка як у блогу ---------- */
+.au-audits{padding-top:var(--space-30);padding-bottom:var(--space-30)}
+.au-audits .wrap{display:flex;flex-direction:column;gap:var(--space-12)}
+.au-arrow{display:grid;place-items:center;width:var(--btn-s);aspect-ratio:1 / 1;padding:0;border:0;background:var(--second-bg-color);color:var(--dark-text-color);cursor:pointer;transition:background-color .25s,color .25s}
+.au-arrow--prev svg{transform:rotate(180deg)}
+.au-arrow[aria-disabled="true"]{background:var(--disabled-bg-color);color:var(--disabled-text-color);cursor:default}
+@media (hover:hover) and (pointer:fine){.au-arrow:not([aria-disabled="true"]):hover{background:var(--main-color);color:var(--inverse-text-color)}}
+.au-rail{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(320px,31%);gap:var(--space-1);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.au-rail::-webkit-scrollbar{display:none}
+.au-rail:focus-visible{outline:2px solid var(--border-strong-color);outline-offset:2px}
+.au-card{scroll-snap-align:start;min-height:600px}
+.au-card .bl-card__body{gap:0}
+.au-card__top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:33px;padding-bottom:var(--space-4);border-bottom:1px solid var(--border-color)}
+.au-card__n{font-size:12px;font-weight:300;line-height:var(--line-height-base);color:var(--muted-text-color)}
+.au-card__title{margin:var(--space-6) 0 0;font-size:24px;line-height:var(--line-height-base);text-transform:uppercase;min-height:2.4em}
+.au-card__desc{margin:var(--space-3) 0 0;font-size:14px;line-height:var(--line-height-long);color:var(--second-text-color)}
+.au-card__inc{margin-top:var(--space-6)}
+.au-card__cap{display:block;font-size:12px;font-weight:500;line-height:var(--line-height-base);text-transform:uppercase;letter-spacing:.07em;color:var(--second-text-color)}
+.au-card__list{display:grid;gap:var(--space-2);margin:var(--space-3) 0 0;padding:0;list-style:none;font-size:14px;line-height:var(--line-height-long)}
+.au-card__list li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:var(--space-2);align-items:start}
+.au-card__list svg{display:block;width:100%;height:auto;margin-top:var(--space-1);color:var(--main-color)}
+.au-card__price{display:flex;flex-direction:column;gap:var(--space-2);margin-top:auto;padding-top:var(--space-8)}
+.au-card__amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--space-2);margin:0}
+.au-card__from{font-size:14px;line-height:var(--line-height-base);color:var(--second-text-color)}
+.au-card__sum{font-family:var(--font-accent);font-size:48px;line-height:var(--line-height-base);letter-spacing:-1px;color:var(--dark-text-color)}
+.au-card__sum--free{font-size:32px;color:var(--accent-text-color)}
+.au-card__time{font-size:14px;line-height:var(--line-height-base);color:var(--second-text-color)}
+.au-card .bl-card__foot{padding-top:var(--space-6)}
+.au-card .bl-btn{text-decoration:none}
+.au-card.is-picked .bl-card__line{transform:scaleX(1)}
+
+/* ---------- Кейси: розкладка блогу головної, картки .bl-card ---------- */
+.au-cases{padding-top:0;padding-bottom:0}
+.au-cases .bl-wrap{display:flex;gap:var(--space-5)}
+.au-cases .bl-side{width:241px;flex:none;padding-top:var(--space-3)}
+.au-cases .bl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-12)}
+.au-cases .bl-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-8);align-items:start}
+.au-cases .bl-head h2{margin:0}
+.au-cases .bl-head h2 > span{color:var(--second-text-color)}
+.au-cases .bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-1)}
+.au-case .bl-card__img{display:grid;place-items:center;color:var(--gray-63-text-color);font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.au-case__tags{display:flex;flex-wrap:wrap;gap:var(--space-1);padding-bottom:var(--space-4);border-bottom:1px solid var(--border-color)}
+.au-case__tags .pf-tag{min-height:28px;color:var(--inverse-text-color);background:var(--black-bg-color)}
+
+/* ---------- Адаптив нових секцій (брейкпоінти головної: 1279 / 1023 / 767) ---------- */
+@media (max-width:1279px){
+  .au-reasons,.au-audits{padding-top:var(--space-24)}
+  .au-audits{padding-bottom:var(--space-24)}
+  .au-head > div:first-child{width:200px}
+  .au-reasons__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .au-reason:nth-child(3){border-left:0}
+  .au-reason:nth-child(n+3){border-top:1px solid var(--gray-83-border-color)}
+  .au-rail{grid-auto-columns:minmax(320px,42%);margin-right:calc(-1 * var(--pad-x));padding-right:var(--pad-x)}
+  .au-cases .bl-wrap{flex-wrap:wrap;row-gap:var(--space-4)}
+  .au-cases .bl-side{width:100%;padding-top:0}
+}
+@media (max-width:1023px){
+  .au-cases .bl-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(320px,42%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1 * var(--pad-x));padding-right:var(--pad-x)}
+  .au-cases .bl-grid::-webkit-scrollbar{display:none}
+  .au-cases .bl-card{scroll-snap-align:start}
+}
+@media (max-width:767px){
+  .au-reasons,.au-audits{padding-top:var(--space-16)}
+  .au-audits{padding-bottom:var(--space-16)}
+  .au-reasons .wrap,.au-audits .wrap{gap:var(--space-8)}
+  .au-head{flex-wrap:wrap;row-gap:var(--space-4)}
+  .au-head > div:first-child{width:100%;padding-top:0}
+  .au-head > h2{flex:1 1 100%;font-size:24px!important}
+  .au-head__act{display:none}
+  .au-reasons__grid{grid-template-columns:minmax(0,1fr)}
+  .au-reason{min-height:0;padding:var(--space-6) var(--space-5)}
+  .au-reason + .au-reason{border-left:0;border-top:1px solid var(--gray-83-border-color)}
+  .au-reason__n{font-size:40px}
+  .au-rail{grid-auto-columns:minmax(260px,84%)}
+  .au-card{min-height:0}
+  .au-card .bl-card__body{padding:var(--space-5)}
+  .au-card__title{font-size:20px}
+  .au-cases .bl-main{gap:var(--space-8)}
+  .au-cases .bl-head{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+  .au-cases .bl-head h2{font-size:24px!important}
+  .au-cases .bl-ghost{justify-self:start}
+  .au-cases .bl-grid{grid-auto-columns:minmax(260px,84%)}
+}
+
+/* ---------- «Як ми працюємо»: компонент головної, своє фото ---------- */
+.au-process__ph{background-image:url(../img/audit/process-team.webp);background-position:center}
+
+/* ---------- Форма: лід під заголовком ---------- */
+.fd__lead{margin:0;font-size:16px;line-height:var(--line-height-long);color:var(--second-text-color)}
