@@ -18,7 +18,9 @@
   /* ---------- довідник: що є на сайті ---------- */
   var S = '#v2-services', I = '#v2-industries', C = '#v2-cases', B = '#v2-blog';
   /* посилання на секції головної: на інших сторінках (audit.html) ведуть на index.html#… */
-  var page = function (h) { return h.charAt(0) === '#' && !document.getElementById(h.slice(1)) ? 'index.html' + h : h; };
+  /* сторінки в папках (blog/…): шлях до кореня беремо з адреси самого скрипта (../js/ai.js → ../) */
+  var root = ((document.currentScript && document.currentScript.getAttribute('src')) || '').match(/^(?:\.\.\/)*/)[0];
+  var page = function (h) { if (/^([a-z]+:|\/)/i.test(h)) return h; return h.charAt(0) !== '#' ? root + h : document.getElementById(h.slice(1)) ? h : root + 'index.html' + h; };
   var KB = [
     ['Послуги', 'Бізнес-аналітика', S, 'аналіт вимог дослідж стратег бізнес'],
     ['Послуги', 'Аудит продукту', 'audit.html', 'аудит перевір помилк ux юзабіл'],
@@ -172,13 +174,22 @@
     });
   };
   form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+  /* поле AI-агента на самій сторінці (блог): відкриває панель і одразу ставить запитання */
+  document.querySelectorAll('form[data-ai-ask]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var own = f.querySelector('input'), q = own.value.trim();
+      setOpen(true, own);
+      if (q) { input.value = q; submit(); }
+    });
+  });
 
   var render = function (d) {
     var cats = {};
     (d.links || []).forEach(function (l) { (cats[l.cat] = cats[l.cat] || []).push(l); });
     out.innerHTML =
       '<div class="ai-ans"><span class="ai-mk"><span class="ai-up ai-ans__t">' + esc(d.answer) + '</span></span>' +
-      '<span class="ai-mk"><span class="ai-up"><a class="ai-cta" href="#v2-form"><span class="ai-cta__l">Обговорити проєкт</span><span class="ai-cta__t">' + CH + '</span></a></span></span></div>' +
+      '<span class="ai-mk"><span class="ai-up"><a class="ai-cta" href="' + page('#v2-form') + '"><span class="ai-cta__l">Обговорити проєкт</span><span class="ai-cta__t">' + CH + '</span></a></span></span></div>' +
       '<div class="ai-cats">' + Object.keys(cats).map(function (c) {
         return '<div class="ai-mk"><div class="ai-up"><span class="ai-cat__n">' + esc(c) + '</span>' +
           cats[c].map(function (l) { return '<a class="ai-cat__a" href="' + esc(page(l.href)) + '"><span>' + esc(l.title) + '</span>' + CH + '</a>'; }).join('') +

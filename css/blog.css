@@ -1,0 +1,115 @@
+/* Molfar — блог (blog/): головна блогу, рубрики, теми.
+   Лише розкладка сторінки. Картка статті (.bl-card), перший екран із фото (.st.au-hero), хедер, футер
+   і рух (data-mo) — спільні з головною й хабами. Підключається останнім.
+   Макет: https://claude.ai/artifact/SFEJQfFPgEekvSbAUWsTx5 */
+
+/* ---------- Порядок секцій у .page__div ---------- */
+.bp-layout{order:20}
+.bp-sub{order:30}
+
+/* ---------- Перший екран: поле AI-агента замість кнопки (js/ai.js, data-ai-ask) ---------- */
+@media (min-width:768px){.bp-hero__h1--tag > span{white-space:nowrap}}
+.bp-ask{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:stretch;width:100%;max-width:640px;margin:0;background:var(--card-bg-color);color:var(--main-text-color)}
+.bp-ask__ic{display:grid;place-items:center;color:var(--accent-text-color)}
+.bp-ask__in{min-width:0;margin:0;padding:0 var(--space-4) 0 0;border:0;border-radius:0;background:transparent;color:inherit;font-family:inherit;font-size:16px;line-height:var(--line-height-base);-webkit-appearance:none;appearance:none}
+.bp-ask__in::placeholder{color:var(--gray-40-text-color);opacity:1}
+.bp-ask__in:focus{outline:none}
+.bp-ask:focus-within{outline:2px solid var(--main-color);outline-offset:2px}
+.bp-ask__go{display:grid;place-items:center;width:var(--btn-l);aspect-ratio:1 / 1;margin:0;padding:0;border:0;border-radius:0;background:var(--main-color);color:var(--inverse-text-color);cursor:pointer;transition:background-color .25s var(--mo-ease)}
+.bp-ask__go:focus-visible{outline:2px solid var(--white-border-color);outline-offset:-4px}
+
+/* ---------- Активний пункт «Блог» у меню: ті самі дужки, що й на ховер (css/nav-brk.css) ---------- */
+@layer site{
+  @media (min-width:1280px){
+    html body .st-hd header nav a.h6-nv[aria-current]::before,html body .st-hd header nav a.h6-nv[aria-current]::after{opacity:1;transform:none;border-color:var(--border-active-color)}
+  }
+}
+
+/* ---------- Розкладка ---------- */
+.bp-layout{display:grid;gap:var(--space-12);width:100%;padding-top:var(--space-24);padding-bottom:var(--space-24)}
+.bp-main{display:grid;gap:var(--space-20);min-width:0}
+
+/* ---------- Фільтр: рубрики й теми в одному рядку, активна — з червоною лінією ---------- */
+.bp-filter{min-width:0;border-bottom:1px solid var(--gray-79-border-color)}
+.bp-filter ul{display:flex;flex-wrap:wrap;gap:0 var(--space-8);margin:0;padding:0;list-style:none}
+.bp-filter a{position:relative;display:block;padding:var(--space-4) 0;font-family:var(--font-accent)!important;font-size:16px;line-height:var(--line-height-base);text-transform:uppercase;white-space:nowrap;color:var(--gray-40-text-color);text-decoration:none;transition:color .25s var(--mo-ease)}
+.bp-filter a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--main-color);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--mo-ease)}
+.bp-filter a[aria-current]{color:var(--main-text-color)}
+.bp-filter a[aria-current]::after{transform:none}
+
+/* ---------- Сітка статей: картка головної без змін ---------- */
+.bp-list{display:grid;gap:var(--space-10)}
+.bp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-1)}
+.bp-more{display:none}
+
+/* ---------- Закріплена стаття: та сама картка, горизонтально ---------- */
+.bp-featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bp-featured .bl-card__body{padding:var(--space-10)}
+.bp-featured .bl-card__title{font-size:32px;-webkit-line-clamp:5}
+.bp-featured__text{margin:var(--space-4) 0 0;font-size:16px;line-height:var(--line-height-long);color:var(--second-text-color)}
+
+/* ---------- Сторінки ---------- */
+.bp-pager ul{display:flex;flex-wrap:wrap;gap:var(--space-1);margin:0;padding:0;list-style:none}
+.bp-pager__a{display:grid;place-items:center;width:var(--btn-m);aspect-ratio:1 / 1;background:var(--second-bg-color);font-size:16px;line-height:var(--line-height-base);color:var(--main-text-color);text-decoration:none;transition:background-color .25s var(--mo-ease),color .25s var(--mo-ease)}
+.bp-pager__a[aria-current]{background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.bp-pager__a--next{background:var(--main-color);color:var(--inverse-text-color)}
+
+/* ---------- Підписка: темна плашка з червоною лінією ---------- */
+.bp-sub{padding-bottom:var(--space-30)}
+.bp-sub__box{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-6) var(--space-10);padding:var(--space-8) var(--space-10);border-top:2px solid var(--main-color);background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.bp-sub__txt{display:grid;gap:var(--space-3)}
+.bp-sub .blog-title__up{font-size:24px}
+.bp-sub__txt h2 > span{color:var(--gray-63-text-color)}
+.bp-sub__txt p{margin:0;font-size:16px;line-height:var(--line-height-long);color:var(--gray-86-text-color)}
+.bp-sub__act{display:flex;gap:var(--space-10)}
+.bp-sub__a{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:48px;border-bottom:2px solid currentColor;font-size:20px;line-height:var(--line-height-base);color:var(--inverse-text-color);text-decoration:none;transition:color .25s var(--mo-ease)}
+
+/* ---------- Фокус і ховери ---------- */
+.bp-filter a:focus-visible,.bp-pager__a:focus-visible,.bp-more:focus-visible{outline:2px solid var(--border-strong-color);outline-offset:2px}
+.bp-sub__a:focus-visible{outline:2px solid var(--white-border-color);outline-offset:4px}
+@media (hover:hover) and (pointer:fine){
+  .bp-ask__go:hover{background:var(--main-color-hover)}
+  .bp-filter a:hover{color:var(--main-text-color)}
+  .bp-filter a:hover::after{transform:none}
+  .bp-pager__a:hover{background:var(--main-color);color:var(--inverse-text-color)}
+  .bp-pager__a--next:hover{background:var(--main-color-hover)}
+  .bp-sub__a:hover{color:var(--accent-text-color)}
+}
+
+/* ---------- Адаптив (брейкпоінти сайту: 1279 / 1023 / 767) ---------- */
+@media (max-width:1279px){
+  .bp-layout{padding-top:var(--space-16)}
+  .bp-main{gap:var(--space-16)}
+  .bp-sub{padding-bottom:var(--space-24)}
+}
+@media (max-width:1023px){
+  .bp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bp-featured .bl-card__body{padding:var(--space-6)}
+  .bp-featured .bl-card__title{font-size:24px}
+  .bp-featured .bl-card__img{aspect-ratio:auto;min-height:100%}
+  .bp-featured .bl-card__img img{position:absolute;inset:0}
+  .bp-sub__box{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:767px){
+  .bp-ask{grid-template-columns:48px minmax(0,1fr) auto}
+  .bp-ask__in{padding-right:var(--space-2)}
+  .bp-layout{gap:var(--space-8);padding-top:var(--space-8);padding-bottom:var(--space-16)}
+  .bp-filter{margin-right:calc(-1 * var(--pad-x))}
+  .bp-filter ul{flex-wrap:nowrap;gap:var(--space-5);overflow-x:auto;scrollbar-width:none;padding-right:var(--pad-x)}
+  .bp-filter ul::-webkit-scrollbar{display:none}
+  .bp-filter a:focus-visible{outline-offset:-2px}
+  .bp-grid,.bp-featured{grid-template-columns:minmax(0,1fr)}
+  .bp-grid{gap:var(--space-4)}
+  .bp-grid.is-short > :nth-child(n+7){display:none}
+  .bp-more{display:block;margin:0;padding:var(--space-4) var(--space-5);border:0;border-radius:0;background:var(--second-bg-color);color:var(--main-text-color);font-family:inherit;font-size:16px;line-height:var(--line-height-base);cursor:pointer}
+  .bp-featured .bl-card__body{padding:var(--space-5)}
+  .bp-featured .bl-card__img{aspect-ratio:4 / 3;min-height:0}
+  .bp-list{gap:var(--space-8)}
+  .bp-page .blog-title__up{font-size:24px}
+  .bp-sub{padding-bottom:var(--space-16)}
+  .bp-sub__box{grid-template-columns:minmax(0,1fr);gap:var(--space-5);padding:var(--space-6) var(--space-5)}
+  .bp-sub__txt p{font-size:14px}
+  .bp-sub__act{display:grid;gap:var(--space-2)}
+  .bp-sub__a{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.bp-ask__go,.bp-filter a,.bp-filter a::after,.bp-pager__a,.bp-sub__a{transition:none}}

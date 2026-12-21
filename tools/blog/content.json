@@ -1,0 +1,249 @@
+{
+  "site": "https://molfar.net",
+  "per_page": 9,
+  "links": {
+    "linkedin": "https://www.linkedin.com/company/molfar-ukraine/",
+    "telegram": "#"
+  },
+  "blog": {
+    "h1": [
+      "Блог",
+      "Molfar"
+    ],
+    "lead": "Пояснюємо простими словами, як влаштовані CRM-системи, маркетинг, вебдизайн і контент-план та як вони працюють на бізнес.",
+    "title": "Блог про CRM, маркетинг, вебдизайн і контент | Molfar",
+    "description": "Блог Molfar: гайди, порівняння, кейси й новини про CRM-системи, маркетинг, вебдизайн і контент-план для бізнесу."
+  },
+  "categories": [
+    {
+      "slug": "news",
+      "name": "Новини",
+      "h1": [
+        "Новини",
+        "Molfar і digital"
+      ],
+      "lead": "Що змінюється у вебі, маркетингу й у нашій команді та що це означає для вашого бізнесу.",
+      "title": "Новини digital і компанії Molfar | Блог Molfar",
+      "description": "Новини Molfar і digital-ринку: оновлення у веброзробці, маркетингу, дизайні та CRM і їхнє значення для бізнесу."
+    },
+    {
+      "slug": "guides",
+      "name": "Гайди",
+      "h1": [
+        "Гайди",
+        "для бізнесу"
+      ],
+      "lead": "Покрокові пояснення: що таке CRM-система, з чого складається маркетинг, як працює вебдизайн і як скласти контент-план.",
+      "title": "Гайди з CRM, маркетингу, вебдизайну й контенту | Molfar",
+      "description": "Покрокові гайди для бізнесу: CRM-системи, маркетинг, вебдизайн і контент-план. Терміни, етапи та приклади простою мовою."
+    }
+  ],
+  "tags": [
+    {
+      "slug": "crm-system",
+      "name": "CRM-система",
+      "lead": "Усі матеріали блогу про CRM-системи."
+    },
+    {
+      "slug": "marketing",
+      "name": "Маркетинг",
+      "lead": "Усі матеріали блогу про маркетинг."
+    },
+    {
+      "slug": "web-design",
+      "name": "Вебдизайн",
+      "lead": "Усі матеріали блогу про вебдизайн."
+    },
+    {
+      "slug": "content-plan",
+      "name": "Контент-план",
+      "lead": "Усі матеріали блогу про контент-план."
+    }
+  ],
+  "articles": [
+    {
+      "status": "placeholder",
+      "pinned": true,
+      "category": "guides",
+      "tags": [
+        "crm-system"
+      ],
+      "title": "[Заголовок: гайд про CRM-систему]",
+      "cover": {
+        "src": "img/audit/process-team.webp",
+        "alt": "Команда за столом обговорює проєкт біля ноутбука",
+        "width": 1152,
+        "height": 864
+      },
+      "excerpt": "[Короткий опис закріпленої статті: одне-два речення про те, на яке питання вона відповідає.]"
+    },
+    {
+      "status": "placeholder",
+      "category": "guides",
+      "tags": [
+        "marketing"
+      ],
+      "title": "[Заголовок: гайд про маркетинг]",
+      "cover": {
+        "src": "img/blog/marketing.webp",
+        "alt": "Люди йдуть торговою галереєю",
+        "width": 757,
+        "height": 568
+      }
+    },
+    {
+      "status": "placeholder",
+      "category": "news",
+      "tags": [
+        "content-plan"
+      ],
+      "title": "[Заголовок: новина про контент-план]",
+      "cover": {
+        "src": "img/blog/speed.webp",
+        "alt": "Рука тримає смартфон на світлому фоні",
+        "width": 880,
+        "height": 660
+      }
+    },
+    {
+      "status": "placeholder",
+      "category": "news",
+      "tags": [
+        "crm-system"
+      ],
+      "title": "[Заголовок: новина про CRM-системи]",
+      "cover": {
+        "src": "img/blog/desk.webp",
+        "alt": "Робочий стіл із ноутбуком, кавою та документами",
+        "width": 880,
+        "height": 660
+      }
+    },
+    {
+      "status": "placeholder",
+      "category": "guides",
+      "tags": [
+        "web-design"
+      ],
+      "title": "[Заголовок: гайд про вебдизайн]",
+      "cover": {
+        "src": "img/blog/stack.webp",
+        "alt": "Код вебпроєкту на екрані ноутбука",
+        "width": 880,
+        "height": 660
+      }
+    },
+    {
+      "status": "placeholder",
+      "category": "news",
+      "tags": [
+        "marketing"
+      ],
+      "title": "[Заголовок: новина про маркетинг]",
+      "cover": {
+        "src": "img/blog/talk.webp",
+        "alt": "Доповідач виступає перед командою",
+        "width": 880,
+        "height": 660
+      }
+    },
+    {
+      "status": "placeholder",
+      "category": "guides",
+      "tags": [
+        "content-plan"
+      ],
+      "title": "[Заголовок: гайд про контент-план]",
+      "cover": {
+        "src": "img/blog/plan.webp",
+        "alt": "Нотатки й план на скляній дошці",
+        "width": 880,
+        "height": 660
+      }
+    },
+    {
+      "status": "placeholder",
+      "category": "guides",
+      "tags": [
+        "crm-system"
+      ],
+      "title": "[Заголовок: гайд із вибору CRM-системи]",
+      "cover": {
+        "src": "img/blog/estimate.webp",
+        "alt": "Двоє колег дивляться на планшет",
+        "width": 880,
+        "height": 660
+      }
+    },
+    {
+      "status": "placeholder",
+      "category": "guides",
+      "tags": [
+        "web-design"
+      ],
+      "title": "[Заголовок: гайд про редизайн сайту]",
+      "cover": {
+        "src": "img/blog/studio.webp",
+        "alt": "Дизайн-студія з робочими столами й комп’ютером",
+        "width": 818,
+        "height": 614
+      }
+    },
+    {
+      "status": "placeholder",
+      "category": "news",
+      "tags": [
+        "web-design"
+      ],
+      "title": "[Заголовок: новина про вебдизайн]",
+      "cover": {
+        "src": "img/blog/team.webp",
+        "alt": "П’ятеро людей на світлому фоні",
+        "width": 880,
+        "height": 660
+      }
+    },
+    {
+      "status": "placeholder",
+      "category": "guides",
+      "tags": [
+        "content-plan"
+      ],
+      "title": "[Заголовок: гайд зі складання контент-плану]",
+      "cover": {
+        "src": "img/blog/books.webp",
+        "alt": "Стоси надрукованих книжок на столах",
+        "width": 880,
+        "height": 660
+      }
+    },
+    {
+      "status": "placeholder",
+      "category": "guides",
+      "tags": [
+        "crm-system"
+      ],
+      "title": "[Заголовок: гайд із впровадження CRM-системи]",
+      "cover": {
+        "src": "img/blog/warehouse.webp",
+        "alt": "Склад із коробками й навантажувачем",
+        "width": 880,
+        "height": 660
+      }
+    },
+    {
+      "status": "placeholder",
+      "category": "guides",
+      "tags": [
+        "marketing"
+      ],
+      "title": "[Заголовок: гайд із вибору каналів маркетингу]",
+      "cover": {
+        "src": "img/blog/workshop.webp",
+        "alt": "Столярний цех із заготовками меблів",
+        "width": 880,
+        "height": 660
+      }
+    }
+  ]
+}
