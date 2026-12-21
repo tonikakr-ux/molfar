@@ -191,6 +191,7 @@
   .au-svc.done:hover .t{animation:auTile 2s var(--mo-out) infinite}
   .au-svc.done:hover .t:nth-child(2){animation-delay:.12s}.au-svc.done:hover .t:nth-child(3){animation-delay:.24s}.au-svc.done:hover .t:nth-child(4){animation-delay:.36s}
   .au-svc.done:hover .fr{animation:auRedraw 2s var(--mo-out) infinite}
+  .au-svc.done:hover .blink{animation:auBlink 1.6s steps(1) infinite} /* сторінки послуг: маркер блимає */
 }
 @keyframes auType{0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
 @keyframes auSpin{0%{transform:rotate(0) scale(1)}40%{transform:rotate(90deg) scale(1.4)}70%,100%{transform:rotate(90deg) scale(1)}}

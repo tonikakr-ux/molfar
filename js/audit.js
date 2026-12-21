@@ -107,7 +107,7 @@
     card.classList.add('is-picked');
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#audit-"]');
+    var a = e.target.closest('a[href^="#audit-"], a[href^="#svc-"]');
     if (!a) return;
     var card = $(a.getAttribute('href'));
     if (!card) return;
@@ -118,18 +118,19 @@
   });
 
   /* --- пряме посилання на картку (audit.html#audit-ux з головної) --- */
-  var deep = /^#audit-[a-z]+$/.test(location.hash) && $(location.hash);
+  var deep = /^#(audit|svc)-[a-z-]+$/.test(location.hash) && $(location.hash);
   if (deep) {
     window.addEventListener('load', function () { deep.scrollIntoView({ block: 'center' }); pick(deep); });
   }
 
   /* --- «Замовити аудит» у картці → форма з назвою аудиту в полі задачі --- */
   var task = $('#f-task');
+  var pre = (document.body.dataset.pick || 'Аудит') + ': ';  /* на сторінках послуг — назва послуги */
   $$('[data-audit]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       if (!task) return;
-      var line = 'Аудит: ' + btn.dataset.audit;
-      var rest = task.value.replace(/^Аудит: .*(\n|$)/, '');
+      var line = pre + btn.dataset.audit;
+      var rest = task.value.indexOf(pre) === 0 ? task.value.replace(/^.*(\n|$)/, '') : task.value;
       task.value = line + (rest ? '\n' + rest : '\n');
       setTimeout(function () { var n = $('#f-name'); if (n) n.focus({ preventScroll: true }); }, reduce ? 0 : 600);
     });
