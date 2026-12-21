@@ -5,8 +5,11 @@
    тому вся стопка відпускається одночасно й іде вгору одним блоком. Без JS.
 
    Три розкладки (макет: https://claude.ai/artifact/Sg2LN2D4CudgbXbCZVy2NP):
-   ≥1024  десктоп: номер /01 над назвою, теги, «25+ проєктів» у куті, фото кейсу 320×160 по центру
-          картки (видно лише в активному рядку), червона стрілка 40×40 на рівні низу фото.
+   Секція на темному фоні #141414 (21.12.2026), картки світлі.
+   ≥1024  десктоп: номер /01 над назвою, чорні теги; фото кейсу на всю праву половину (видно лише в активному рядку),
+          стрілка 48×48 у куті фото. Кількості проєктів немає (прибрано 21.12.2026).
+          Ховер (миша): уся картка інвертується в чорний #000000, курсор над карткою — «[ Переглянути ]», як у кейсах;
+          над тегами, назвою й стрілкою курсор звичайний.
    768–1023 планшет: те саме без фото й кількості; теги менші, до 2 рядків, стрілка на рівні останнього ряду.
    <768   мобайл: звичайний список — номер, назва, стрілка. */
 
@@ -32,12 +35,18 @@
 .srv-row{
   position:sticky;top:calc(var(--srv-top) + var(--i) * var(--srv-step));pointer-events:auto;
   height:var(--srv-h);box-sizing:border-box;
-  display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,.5fr);gap:var(--space-10);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--space-10);
   padding:var(--srv-pt) var(--space-10);background:var(--bg-color);border-top:1px solid var(--gray-79-border-color);
   transition:background .45s cubic-bezier(.7,0,.2,1);
 }
 /* активний рядок (той, що щойно прилип у стопці; визначає js/services.js): білий фон, лінія, червоний номер */
 .srv-on{background:var(--card-bg-color)}
+/* ховер (лише миша): уся картка інвертується в чорний */
+@media (hover:hover) and (pointer:fine){
+.srv-row:hover{background:var(--black-bg-color)}
+.srv-row:hover .srv-ttl a{color:var(--inverse-text-color)}
+.srv-row:hover .srv-chip{background:var(--graphite-bg-color);color:var(--inverse-text-color)}
+}
 .srv-spacer{grid-column:1;border-top:1px solid var(--gray-79-border-color)}
 
 .srv-line{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--main-color);transform-origin:left;transform:scaleX(0);transition:transform .45s cubic-bezier(.7,0,.2,1)}
@@ -60,31 +69,41 @@
 
 /* підпослуги тегами; до 6 видно всі, далі «+N». Починаються нижче смужки, тож у стопці не визирають */
 .srv-chips{display:flex;flex-wrap:wrap;gap:var(--space-1);max-width:520px;margin-top:var(--space-6)}
-.srv-chip{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-3);background:var(--card-bg-color);color:var(--main-text-color);font-size:14px;line-height:var(--line-height-base);text-decoration:none;transition:background .2s,color .2s}
-.srv-chip--more{color:var(--second-text-color)}
-.srv-on .srv-chip{background:var(--bg-color)}
+.srv-chip{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-3);background:var(--dark-bg-color);color:var(--inverse-text-color);font-size:14px;line-height:var(--line-height-base);text-decoration:none;transition:background .2s,color .2s}
+.srv-chip--more{color:var(--gray-62-text-color)}
 @media (hover:hover) and (pointer:fine){
-.srv-chip:hover,.srv-on .srv-chip:hover{background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.srv-chip:hover,.srv-row:hover .srv-chip:hover{background:var(--main-color);color:var(--inverse-text-color)}
 }
 
-/* кількість проєктів: правий верхній кут картки */
-.srv-count{position:absolute;top:var(--srv-pt);right:40px;font-size:12px;font-weight:500;line-height:var(--line-height-base);letter-spacing:.04em;text-transform:uppercase;color:var(--gray-62-text-color)}
-
 /* фото кейсу й стрілка: по центру картки по висоті; стрілка — на рівні низу фото */
-.srv-side{grid-column:2 / 4;align-self:center;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) 40px;column-gap:var(--space-6);align-items:end;min-width:0}
+.srv-side{grid-column:2;position:relative;align-self:stretch;min-width:0}
 /* фото видно лише в активному рядку: проявляється шторкою знизу, коли рядок біліє */
-.srv-media{position:relative;display:block;overflow:hidden;aspect-ratio:2 / 1;background:var(--graphite-bg-color);
+.srv-media{position:absolute;inset:0;display:block;overflow:hidden;background:var(--graphite-bg-color);
   clip-path:inset(100% 0 0 0);opacity:0;pointer-events:none;
   transition:clip-path .7s cubic-bezier(.7,0,.2,1),opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.7,0,.2,1)}
 .srv-on .srv-media{clip-path:inset(0 0 0 0);opacity:1;pointer-events:auto}
 .srv-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.7,0,.2,1)}
 /* ховер: кейс збільшується — без кнопки видно, що на нього можна натиснути */
 @media (hover:hover) and (pointer:fine){
-.srv-media:hover{transform:scale(1.08)}
-.srv-media:hover img{transform:scale(1.04)}
+.srv-row{cursor:none}
+.srv-chip,.srv-go,.srv-ttl a{cursor:pointer}
+.srv-media:hover img{transform:scale(1.05)}
 }
 .srv-media:focus-visible{outline:2px solid var(--border-strong-color);outline-offset:2px}
-.srv-go{grid-column:3;justify-self:end;display:grid;place-items:center;width:40px;height:40px;background:var(--main-color);color:var(--inverse-text-color);transition:background-color .25s cubic-bezier(.7,0,.2,1)}
+/* курсор над карткою: «[ Переглянути ]» з кутовими дужками, як у кейсах; рух — js/services.js.
+   Картка на ховері чорна, тому плашка світла */
+.srv-cur{position:absolute;left:0;top:0;z-index:3;display:none;align-items:center;min-height:40px;padding:0 var(--space-4);
+  background:var(--card-bg-color);color:var(--dark-text-color);font-size:14px;line-height:var(--line-height-base);white-space:nowrap;pointer-events:none;
+  transform:translate(calc(var(--cx,0px) - 50%),calc(var(--cy,0px) - 50%)) scale(var(--cs,.6));opacity:var(--co,0);
+  transition:opacity .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.srv-cur::before{content:"";position:absolute;inset:0;border:1.3px solid currentColor;pointer-events:none;
+  -webkit-mask:linear-gradient(#000000 0 0) top left/6px 6px no-repeat,linear-gradient(#000000 0 0) top right/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom left/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom right/6px 6px no-repeat;
+  mask:linear-gradient(#000000 0 0) top left/6px 6px no-repeat,linear-gradient(#000000 0 0) top right/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom left/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom right/6px 6px no-repeat}
+@media (hover:hover) and (pointer:fine){
+.srv-cur{display:inline-flex}
+.srv-row.is-cur .srv-cur{--cs:1;--co:1}
+}
+.srv-go{position:absolute;right:0;bottom:0;z-index:2;display:grid;place-items:center;width:48px;height:48px;background:var(--main-color);color:var(--inverse-text-color);transition:background-color .25s cubic-bezier(.7,0,.2,1)}
 @media (hover:hover) and (pointer:fine){
 .srv-go:hover{background:var(--main-color-hover)}
 }
@@ -109,6 +128,13 @@
   #v2-services{padding-top:var(--section-padding-y)!important}
 }
 
+/* ======================= ТЕМНА СЕКЦІЯ (21.12.2026) ======================= */
+#v2-services{background:var(--dark-bg-color)}
+#v2-services .ey,.services__up{color:var(--inverse-text-color)}
+#v2-services .services__span{color:var(--gray-63-text-color)!important}
+.srv-row{border-top-color:var(--divider-dark-color)}
+.srv-spacer{border-top-color:var(--divider-dark-color)}
+
 /* ======================= ПЛАНШЕТ (768–1023) ======================= */
 @media (min-width:768px) and (max-width:1023px){
   .srv-list{--srv-ttl:24px;--srv-h:180px;--srv-hold:clamp(160px, 30vh, 320px)}
@@ -122,7 +148,7 @@
   .srv-ttl a{white-space:normal}
   .srv-chips{grid-area:chips;margin-top:0;max-width:none}
   .srv-chip{padding:var(--space-1) var(--space-2);font-size:12px}
-  .srv-count,.srv-media{display:none}
+  .srv-media{display:none}
   .srv-go{grid-area:go;align-self:end}
 }
 /* невисокий планшет (альбомна орієнтація): стопка не вміщається — звичайний список */
@@ -145,7 +171,7 @@
   .srv-main,.srv-side{display:contents}
   .srv-head{grid-area:head}
   .srv-ttl a{white-space:normal}
-  .srv-chips,.srv-count,.srv-media{display:none}
+  .srv-chips,.srv-media{display:none}
   .srv-go{grid-area:go}
   /* на мобайлі активного рядка немає: усі картки білі */
   .srv-on{background:var(--card-bg-color)}
