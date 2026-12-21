@@ -5,10 +5,10 @@
    тому вся стопка відпускається одночасно й іде вгору одним блоком. Без JS.
 
    Три розкладки (макет: https://claude.ai/artifact/Sg2LN2D4CudgbXbCZVy2NP):
-   Секція на темному фоні #141414 (21.12.2026), картки світлі.
-   ≥1024  десктоп: номер /01 над назвою, чорні теги; фото кейсу на всю праву половину (видно лише в активному рядку),
+   Секція на темному фоні #141414 (21.12.2026). Картки кольору фону, на ховер — білі; на мобайлі білі (21.12.2026).
+   ≥1024  десктоп: номер /01 над назвою, графітові теги; фото кейсу в правій третині (видно лише в активному рядку),
           стрілка 48×48 у куті фото. Кількості проєктів немає (прибрано 21.12.2026).
-          Ховер (миша): уся картка інвертується в чорний #000000, курсор над карткою — «[ Переглянути ]», як у кейсах;
+          Ховер (миша): картка стає білою, теги чорні, курсор над карткою — «[ Переглянути ]» без плашки;
           над тегами, назвою й стрілкою курсор звичайний.
    768–1023 планшет: те саме без фото й кількості; теги менші, до 2 рядків, стрілка на рівні останнього ряду.
    <768   мобайл: звичайний список — номер, назва, стрілка. */
@@ -134,6 +134,26 @@
 #v2-services .services__span{color:var(--gray-63-text-color)!important}
 .srv-row{border-top-color:var(--divider-dark-color)}
 .srv-spacer{border-top-color:var(--divider-dark-color)}
+
+/* картки кольору фону секції (і відкрита теж — її позначають червона лінія й номер),
+   на ховер (миша) — білі, як на референсі 21.12.2026. Мобайл не чіпаємо: там білі картки списком */
+@media (min-width:768px){
+  .srv-row,.srv-on{background:var(--dark-bg-color)}
+  .srv-ttl a{color:var(--inverse-text-color)}
+  .srv-chip{background:var(--graphite-bg-color)}
+}
+@media (min-width:768px) and (hover:hover) and (pointer:fine){
+  .srv-row:hover{background:var(--card-bg-color)}
+  .srv-row:hover .srv-ttl a{color:var(--main-text-color)}
+  .srv-row:hover .srv-chip{background:var(--black-bg-color);color:var(--inverse-text-color)}
+  .srv-row .srv-ttl a:hover{color:var(--accent-text-color)}
+  /* курсор «[ Переглянути ]» на білій картці — без плашки, темний текст і дужки */
+  .srv-cur{background:transparent;color:var(--dark-text-color)}
+}
+/* фото вужче: третина картки замість більшої половини */
+@media (min-width:1024px){
+  .srv-row{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+}
 
 /* ======================= ПЛАНШЕТ (768–1023) ======================= */
 @media (min-width:768px) and (max-width:1023px){
