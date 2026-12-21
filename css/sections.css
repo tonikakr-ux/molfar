@@ -1,7 +1,7 @@
 /* Стилі, перенесені з атрибутів style="" в index.html. Блок__елемент за секцією. */
 .page__div{width:100%;box-sizing:border-box;display:flex;flex-direction:column;font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;color:var(--main-text-color);background:var(--bg-color)}
 .hero__st{height:805px;order:10}
-.hero__pst{height:803px;background:url(../img/hero-meeting.jpg) 60% center / cover no-repeat}
+.hero__pst{height:803px;background:url(../img/hero-meeting.jpg?v=20261221) 60% center / cover no-repeat}
 .hero__sh{animation:none;height:803px}
 .hero__grain{animation:none}
 .hero__st-hd{position:absolute;left:0;right:0;top:0;z-index:4;color:var(--inverse-text-color);animation:none}
