@@ -73,36 +73,136 @@
 .au-reason__cap{font-size:12px;line-height:var(--line-height-base);color:var(--muted-text-color)}
 .au-reason .pf-more{min-height:var(--btn-s);margin-top:0!important;align-self:stretch;width:100%;justify-content:space-between;box-sizing:border-box}
 
-/* ---------- Види аудиту: картки на основі .bl-card, стрічка як у блогу ---------- */
+/* ---------- Види аудиту: універсальна сервісна картка (21.12.2026) ----------
+   Шаблон для сторінок послуг (Аудит, Дизайн, Розробка): візуал на чорному, назва, опис, «Вартість / Термін», «Детальніше».
+   Сітка 1 / 2 (≥768) / 3 (≥1280). Рядки картки через subgrid — у ряду картки рівні, назви, ціни й кнопки на одних лініях.
+   Анімація появи й ховерів — js/audit.js (класи .in → .done). Опис: claude/SERVICE_CARD.md у проєкті. */
 .au-audits{padding-top:var(--space-30);padding-bottom:var(--space-30)}
 .au-audits .wrap{display:flex;flex-direction:column;gap:var(--space-12)}
-.au-arrow{display:grid;place-items:center;width:var(--btn-s);aspect-ratio:1 / 1;padding:0;border:0;background:var(--second-bg-color);color:var(--dark-text-color);cursor:pointer;transition:background-color .25s,color .25s}
-.au-arrow--prev svg{transform:rotate(180deg)}
-.au-arrow[aria-disabled="true"]{background:var(--disabled-bg-color);color:var(--disabled-text-color);cursor:default}
-@media (hover:hover) and (pointer:fine){.au-arrow:not([aria-disabled="true"]):hover{background:var(--main-color);color:var(--inverse-text-color)}}
-.au-rail{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(320px,31%);gap:var(--space-1);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
-.au-rail::-webkit-scrollbar{display:none}
-.au-rail:focus-visible{outline:2px solid var(--border-strong-color);outline-offset:2px}
-.au-card{scroll-snap-align:start;min-height:600px}
-.au-card .bl-card__body{gap:0}
-.au-card__top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:33px;padding-bottom:var(--space-4);border-bottom:1px solid var(--border-color)}
-.au-card__n{font-size:12px;font-weight:300;line-height:var(--line-height-base);color:var(--muted-text-color)}
-.au-card__title{margin:var(--space-6) 0 0;font-size:24px;line-height:var(--line-height-base);text-transform:uppercase;min-height:2.4em}
-.au-card__desc{margin:var(--space-3) 0 0;font-size:14px;line-height:var(--line-height-long);color:var(--second-text-color)}
-.au-card__inc{margin-top:var(--space-6)}
-.au-card__cap{display:block;font-size:12px;font-weight:500;line-height:var(--line-height-base);text-transform:uppercase;letter-spacing:.07em;color:var(--second-text-color)}
-.au-card__list{display:grid;gap:var(--space-2);margin:var(--space-3) 0 0;padding:0;list-style:none;font-size:14px;line-height:var(--line-height-long)}
-.au-card__list li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:var(--space-2);align-items:start}
-.au-card__list svg{display:block;width:100%;height:auto;margin-top:var(--space-1);color:var(--main-color)}
-.au-card__price{display:flex;flex-direction:column;gap:var(--space-2);margin-top:auto;padding-top:var(--space-8)}
-.au-card__amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--space-2);margin:0}
-.au-card__from{font-size:14px;line-height:var(--line-height-base);color:var(--second-text-color)}
-.au-card__sum{font-family:var(--font-accent);font-size:48px;line-height:var(--line-height-base);letter-spacing:-1px;color:var(--dark-text-color)}
-.au-card__sum--free{font-size:32px;color:var(--accent-text-color)}
-.au-card__time{font-size:14px;line-height:var(--line-height-base);color:var(--second-text-color)}
-.au-card .bl-card__foot{padding-top:var(--space-6)}
-.au-card .bl-btn{text-decoration:none}
-.au-card.is-picked .bl-card__line{transform:scaleX(1)}
+.au-svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:var(--space-6)}
+.au-svc{--d:0ms;display:flex;flex-direction:column;background:var(--card-bg-color);scroll-margin-top:var(--space-24)}
+@supports (grid-template-rows:subgrid){.au-svc{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}}
+.au-svc,.au-svc *{box-sizing:border-box}
+.au-svc .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* візуал: лінійна ілюстрація на чорному, шари L0 (основа) / L1 (контур) / L2 (червоний акцент) */
+.au-svc__vis{--mx:0;--my:0;--px:50%;--py:50%;position:relative;display:grid;place-items:center;aspect-ratio:2 / 1;margin:var(--space-2) var(--space-2) 0;overflow:hidden;container-type:inline-size;
+  background:radial-gradient(circle at var(--px) var(--py),#2a2a2a 0,var(--dark-bg-color) 60%);color:#5c5c5c}
+.au-svc__vis svg{display:block;width:72%;height:auto;aspect-ratio:2 / 1;overflow:visible}
+.au-svc__vis svg *{transform-box:fill-box;transform-origin:center}
+.au-svc__vis .k{stroke:#e4e4e4}.au-svc__vis .a{stroke:var(--main-color)}.au-svc__vis .af{fill:var(--main-color);stroke:none}
+.au-svc__vis .L0,.au-svc__vis .L1,.au-svc__vis .L2{transform-box:view-box;transform-origin:50% 50%;transition:transform .6s var(--mo-out)}
+.au-svc__vis .L0{transform:translate(calc(var(--mx) * -3px),calc(var(--my) * -3px))}
+.au-svc__vis .L1{transform:translate(calc(var(--mx) * 4px),calc(var(--my) * 4px))}
+.au-svc__vis .L2{transform:translate(calc(var(--mx) * 10px),calc(var(--my) * 8px))}
+.au-svc__vis .scan{opacity:0}
+/* кутові дужки: на старті складені в червоний квадрат 32px у центрі */
+.au-svc__br{position:absolute;inset:var(--space-3);pointer-events:none}
+.au-svc__br i{position:absolute;width:16px;height:16px;border:0 solid #3a3a3a;transition:transform .9s var(--mo-out),border-color .5s}
+.au-svc__br i:nth-child(1){top:0;left:0;border-width:2px 0 0 2px;--cx:calc(50cqw - 28px);--cy:calc(25cqw - 28px)}
+.au-svc__br i:nth-child(2){top:0;right:0;border-width:2px 2px 0 0;--cx:calc(-50cqw + 28px);--cy:calc(25cqw - 28px)}
+.au-svc__br i:nth-child(3){bottom:0;left:0;border-width:0 0 2px 2px;--cx:calc(50cqw - 28px);--cy:calc(-25cqw + 28px)}
+.au-svc__br i:nth-child(4){bottom:0;right:0;border-width:0 2px 2px 0;--cx:calc(-50cqw + 28px);--cy:calc(-25cqw + 28px)}
+
+/* назва й опис — один блок: опис завжди одразу під назвою */
+.au-svc__txt{display:grid;align-content:start;gap:var(--space-3);padding:var(--space-8) var(--space-8) 0}
+.au-svc__title{margin:0;font-family:var(--font-accent);font-weight:400;font-size:28px;line-height:var(--line-height-base);text-transform:uppercase;color:var(--main-text-color)}
+.au-svc__desc{margin:0;font-size:14px;line-height:var(--line-height-long);color:var(--second-text-color)}
+
+/* вартість і термін: дві рівні колонки */
+.au-svc__meta{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-self:end;margin:var(--space-8) var(--space-8) 0}
+.au-svc__meta::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--border-color);transform-origin:left;transition:transform .9s var(--mo-out)}
+.au-svc__fact{position:relative;display:grid;gap:var(--space-2);margin:0;padding:var(--space-4) 0 var(--space-5)}
+.au-svc__fact + .au-svc__fact{padding-left:var(--space-5)}
+.au-svc__fact + .au-svc__fact::before{content:"";position:absolute;inset:0 auto 0 0;width:1px;background:var(--border-color);transform-origin:top;transition:transform .7s var(--mo-out)}
+.au-svc__fact dt{font-size:12px;font-weight:500;line-height:var(--line-height-base);letter-spacing:.04em;text-transform:uppercase;color:var(--muted-text-color)}
+.au-svc__fact dd{margin:0;font-size:16px;font-weight:500;line-height:var(--line-height-base);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--main-text-color)}
+.au-svc__fact--free dd{color:var(--accent-text-color)}
+
+/* «Детальніше»: рядок на всю ширину + червоний квадрат 56px */
+.au-svc__more{display:grid;grid-template-columns:minmax(0,1fr) 56px;min-height:56px;border-top:1px solid var(--border-color);font-size:14px;font-weight:500;line-height:var(--line-height-base);color:var(--main-text-color);text-decoration:none;transition:background-color .2s,color .2s}
+.au-svc__more > span:first-child{display:flex;align-items:center;padding-inline:var(--space-8);white-space:nowrap}
+.au-svc__go{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--main-color);color:var(--inverse-text-color);transition:background-color .2s}
+.au-svc__go svg{grid-area:1 / 1;transition:transform .45s var(--mo-out)}
+.au-svc__go svg + svg{transform:translateX(-200%)}
+.au-svc.is-picked{animation:auSvcPick 1.6s .4s}
+@keyframes auSvcPick{from{box-shadow:inset 0 0 0 2px var(--main-color)}to{box-shadow:inset 0 0 0 0 var(--main-color)}}
+
+/* поява (клас .mo вмикає head-скрипт; при «менше руху» js одразу ставить .in .done) */
+.mo .au-svc{opacity:0;transform:translateY(48px);transition:opacity .8s var(--mo-out) var(--d),transform 1s var(--mo-out) var(--d)}
+.mo .au-svc.in{opacity:1;transform:none}
+.mo .au-svc__vis{clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--mo-out) calc(var(--d) + 100ms)}
+.mo .au-svc.in .au-svc__vis{clip-path:inset(0)}
+.mo .au-svc:not(.in) .au-svc__vis svg{transform:scale(1.08)}
+.mo .au-svc__vis svg{transition:transform 1.8s var(--mo-out) var(--d)}
+.mo .au-svc:not(.in) .au-svc__br i{transform:translate(var(--cx),var(--cy));border-color:var(--main-color)}
+.mo .au-svc.in:not(.done) .au-svc__br i{transition-delay:calc(var(--d) + 700ms),calc(var(--d) + 1300ms)}
+.mo .au-svc__vis [pathLength]{stroke-dasharray:1;stroke-dashoffset:1}
+.mo .au-svc.in:not(.done) .au-svc__vis [pathLength]{animation:auDraw 1s var(--mo-out) forwards}
+.mo .au-svc.in:not(.done) .L0 [pathLength]{animation-delay:calc(var(--d) + 900ms)}
+.mo .au-svc.in:not(.done) .L1 [pathLength]{animation-delay:calc(var(--d) + 1150ms)}
+.mo .au-svc.in:not(.done) .L2 [pathLength]{animation-delay:calc(var(--d) + 1500ms)}
+.mo .au-svc:not(.done) .af{transform:scale(0)}
+.mo .au-svc.in:not(.done) .af{animation:auPop .6s var(--mo-out) calc(var(--d) + 1900ms) forwards}
+.mo .au-svc__title,.mo .au-svc__desc{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path .9s var(--mo-out),transform .9s var(--mo-out)}
+.mo .au-svc__title{transition-delay:calc(var(--d) + 350ms)}.mo .au-svc__desc{transition-delay:calc(var(--d) + 500ms)}
+.mo .au-svc.in .au-svc__title,.mo .au-svc.in .au-svc__desc{clip-path:inset(0 0 -20% 0);transform:none}
+.mo .au-svc:not(.in) .au-svc__meta::before{transform:scaleX(0)}.mo .au-svc__meta::before{transition-delay:calc(var(--d) + 600ms)}
+.mo .au-svc:not(.in) .au-svc__fact + .au-svc__fact::before{transform:scaleY(0)}.mo .au-svc__fact + .au-svc__fact::before{transition-delay:calc(var(--d) + 1100ms)}
+.mo .au-svc__fact{opacity:0;transform:translateY(12px);transition:opacity .6s var(--mo-out),transform .6s var(--mo-out)}
+.mo .au-svc__fact:first-child{transition-delay:calc(var(--d) + 800ms)}.mo .au-svc__fact + .au-svc__fact{transition-delay:calc(var(--d) + 950ms)}
+.mo .au-svc.in .au-svc__fact{opacity:1;transform:none}
+.mo .au-svc:not(.in) .au-svc__go{clip-path:inset(0 0 0 100%)}
+.mo .au-svc__go{transition:clip-path .7s var(--mo-out) calc(var(--d) + 1000ms),background-color .2s}
+.mo .au-svc.in .au-svc__go{clip-path:inset(0)}
+@keyframes auDraw{to{stroke-dashoffset:0}}
+@keyframes auPop{0%{transform:scale(0)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.au-svc.done .au-svc__vis [pathLength]{stroke-dashoffset:0;animation:none}
+.au-svc.done .af{transform:none;animation:none}
+
+/* ховер (лише миша): дужки, стрілка, власний цикл кожної ілюстрації */
+@media (hover:hover) and (pointer:fine){
+  .au-svc.done:hover .au-svc__br i{border-color:var(--main-color);transition-delay:0s}
+  .au-svc.done:hover .au-svc__br i:nth-child(1){transform:translate(6px,6px)}
+  .au-svc.done:hover .au-svc__br i:nth-child(2){transform:translate(-6px,6px)}
+  .au-svc.done:hover .au-svc__br i:nth-child(3){transform:translate(6px,-6px)}
+  .au-svc.done:hover .au-svc__br i:nth-child(4){transform:translate(-6px,-6px)}
+  .au-svc__more:hover{background:var(--main-color);color:var(--inverse-text-color)}
+  .au-svc__more:hover .au-svc__go{background:var(--main-color-hover)}
+  .au-svc__more:hover .au-svc__go svg:first-child{transform:translateX(200%)}
+  .au-svc__more:hover .au-svc__go svg + svg{transform:none}
+  .au-svc.done:hover .q{transform-origin:left;animation:auType 1.8s var(--mo-out) infinite}
+  .au-svc.done:hover .star{animation:auSpin 1.8s var(--mo-out) infinite}
+  .au-svc.done:hover [data-id=seo] .mk{animation:auBlink 1.8s steps(1) infinite}
+  .au-svc.done:hover .bar{transform-origin:bottom;animation:auGrow 1.6s var(--mo-out) infinite}
+  .au-svc.done:hover .bar:nth-child(2){animation-delay:.08s}.au-svc.done:hover .bar:nth-child(3){animation-delay:.16s}
+  .au-svc.done:hover .tr{animation:auRedraw 1.6s var(--mo-out) infinite}
+  .au-svc.done:hover [data-id=competitors] .mk{animation:auPop2 1.6s var(--mo-out) infinite}
+  .au-svc.done:hover .cur{animation:auCursor 2.2s var(--mo-out) infinite}
+  .au-svc.done:hover .hit{animation:auHit 2.2s var(--mo-out) infinite}
+  .au-svc.done:hover .lt{animation:auLt 1.2s var(--mo-out) infinite alternate}
+  .au-svc.done:hover .rt{animation:auRt 1.2s var(--mo-out) infinite alternate}
+  .au-svc.done:hover .err{animation:auRedraw 1.6s var(--mo-out) infinite}
+  .au-svc.done:hover [data-id=technical] .mk{animation:auBlink 1.6s steps(1) infinite}
+  .au-svc.done:hover .scan{animation:auScan 1.8s var(--mo-out) infinite}
+  .au-svc.done:hover .kh{animation:auPulse 1.8s var(--mo-out) infinite}
+  .au-svc.done:hover .t{animation:auTile 2s var(--mo-out) infinite}
+  .au-svc.done:hover .t:nth-child(2){animation-delay:.12s}.au-svc.done:hover .t:nth-child(3){animation-delay:.24s}.au-svc.done:hover .t:nth-child(4){animation-delay:.36s}
+  .au-svc.done:hover .fr{animation:auRedraw 2s var(--mo-out) infinite}
+}
+@keyframes auType{0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
+@keyframes auSpin{0%{transform:rotate(0) scale(1)}40%{transform:rotate(90deg) scale(1.4)}70%,100%{transform:rotate(90deg) scale(1)}}
+@keyframes auBlink{0%,50%{opacity:1}25%,75%{opacity:0}}
+@keyframes auGrow{0%{transform:scaleY(0)}50%,100%{transform:scaleY(1)}}
+@keyframes auRedraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes auPop2{0%,45%{transform:scale(0)}65%{transform:scale(1.5)}80%,100%{transform:scale(1)}}
+@keyframes auCursor{0%{transform:translate(-56px,-40px)}45%{transform:translate(0,0) scale(1)}55%{transform:translate(0,0) scale(.82)}65%,100%{transform:translate(0,0) scale(1)}}
+@keyframes auHit{0%,52%{fill:none;stroke:#5c5c5c}58%,90%{fill:#4a1616;stroke:var(--main-color)}100%{fill:none;stroke:#5c5c5c}}
+@keyframes auLt{to{transform:translateX(-5px)}}
+@keyframes auRt{to{transform:translateX(5px)}}
+@keyframes auScan{0%{opacity:1;transform:translateY(0)}90%{opacity:1;transform:translateY(112px)}100%{opacity:0;transform:translateY(112px)}}
+@keyframes auPulse{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}40%{transform:scale(1)}}
+@keyframes auTile{0%{transform:scale(1)}15%{transform:scale(.88)}35%{transform:scale(1.05)}50%,100%{transform:scale(1)}}
 
 /* ---------- Кейси: розкладка блогу головної, картки .bl-card ---------- */
 .au-cases{padding-top:0;padding-bottom:0}
@@ -125,7 +225,7 @@
   .au-reasons__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .au-reason:nth-child(3){border-left:0}
   .au-reason:nth-child(n+3){border-top:1px solid var(--gray-83-border-color)}
-  .au-rail{grid-auto-columns:minmax(320px,42%);margin-right:calc(-1 * var(--pad-x));padding-right:var(--pad-x)}
+  .au-svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .au-cases .bl-wrap{flex-wrap:wrap;row-gap:var(--space-4)}
   .au-cases .bl-side{width:100%;padding-top:0}
 }
@@ -141,15 +241,15 @@
   .au-head{flex-wrap:wrap;row-gap:var(--space-4)}
   .au-head > div:first-child{width:100%;padding-top:0}
   .au-head > h2{flex:1 1 100%;font-size:24px!important}
-  .au-head__act{display:none}
   .au-reasons__grid{grid-template-columns:minmax(0,1fr)}
+  .au-svc-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+  .au-svc__txt{padding:var(--space-6) var(--space-6) 0}
+  .au-svc__title{font-size:24px}
+  .au-svc__meta{margin:var(--space-6) var(--space-6) 0}
+  .au-svc__more > span:first-child{padding-inline:var(--space-6)}
   .au-reason{min-height:0;padding:var(--space-6) var(--space-5)}
   .au-reason + .au-reason{border-left:0;border-top:1px solid var(--gray-83-border-color)}
   .au-reason__n{font-size:40px}
-  .au-rail{grid-auto-columns:minmax(260px,84%)}
-  .au-card{min-height:0}
-  .au-card .bl-card__body{padding:var(--space-5)}
-  .au-card__title{font-size:20px}
   .au-cases .bl-main{gap:var(--space-8)}
   .au-cases .bl-head{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
   .au-cases .bl-head h2{font-size:24px!important}

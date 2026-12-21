@@ -1,5 +1,5 @@
-/* Molfar — сторінка «Аудит сайту»: стрічка видів аудиту (стрілки, клавіатура, лінія прогресу),
-   рекомендації → картка аудиту, вибір аудиту → поле «Що потрібно зробити?» у формі.
+/* Molfar — сторінка «Аудит сайту»: сервісні картки видів аудиту (поява, лічильник цін, параллакс),
+   лінія прогресу під кейсами, рекомендації → картка аудиту, вибір аудиту → поле «Що потрібно зробити?» у формі.
    Спільний інтерактив (меню, FAQ, кроки, форма, рух) дає js/main.js, js/motion.js, js/menu.js. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -39,64 +39,89 @@
     place(); update();
   }
 
-  /* --- стрічка видів аудиту --- */
-  var rail = $('#au-rail');
-  var arrows = $$('.au-arrow');
-  function step() {
-    var cards = rail.children;
-    if (cards.length < 2) return 0;
-    return cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
-  }
-  function edges() {
-    if (!arrows.length) return;
-    arrows[0].setAttribute('aria-disabled', rail.scrollLeft < 2 ? 'true' : 'false');
-    arrows[1].setAttribute('aria-disabled', rail.scrollWidth - rail.clientWidth - rail.scrollLeft < 2 ? 'true' : 'false');
-  }
-  function move(dir, byPage) {
-    var s = step(); if (s <= 0) return;
-    var count = byPage ? Math.max(1, Math.floor(rail.clientWidth / s)) : 1;
-    var pos = rail.scrollLeft / s;
-    var cur = dir < 0 ? Math.ceil(pos - 0.01) : Math.floor(pos + 0.01);
-    rail.scrollTo({ left: (cur + dir * count) * s, behavior: behavior });
-  }
-  if (rail) {
-    arrows.forEach(function (b) {
-      b.addEventListener('click', function () { if (b.getAttribute('aria-disabled') !== 'true') move(+b.dataset.dir, true); });
-    });
-    rail.addEventListener('keydown', function (e) {
-      if (e.target !== rail || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); move(e.key === 'ArrowLeft' ? -1 : 1); }
-      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); rail.scrollTo({ left: e.key === 'Home' ? 0 : rail.scrollWidth, behavior: behavior }); }
-    });
-    rail.addEventListener('scroll', edges, { passive: true });
-    window.addEventListener('resize', edges);
-    edges();
-    progressBar(rail);
-  }
   progressBar($('#au-cases .bl-grid'));
 
-  /* --- «Рекомендуємо» → секція аудитів і потрібна картка в стрічці --- */
+  /* --- Види аудиту: сервісні картки (.au-svc) --- */
+  var cards = $$('.au-svc');
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* лінії ілюстрацій малюються самі: кожна фігура отримує pathLength=1 */
+  $$('.au-svc__vis svg path, .au-svc__vis svg rect, .au-svc__vis svg circle').forEach(function (el) {
+    if (el.closest('clipPath') || el.hasAttribute('data-nodraw') || el.classList.contains('af')) return;
+    el.setAttribute('pathLength', '1');
+  });
+
+  /* ціна рахується від 0 */
+  function count(el) {
+    var to = +el.dataset.to, t0 = performance.now();
+    function tick(t) {
+      var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = Math.round(to * e);
+      if (k < 1) requestAnimationFrame(tick);
+    }
+    el.textContent = '0'; requestAnimationFrame(tick);
+  }
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    cards.forEach(function (c) { c.classList.add('in', 'done'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      var batch = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; })
+        .sort(function (a, b) { return cards.indexOf(a) - cards.indexOf(b); });
+      batch.forEach(function (c, i) {
+        io.unobserve(c);
+        var d = i * 120;
+        c.style.setProperty('--d', d + 'ms');
+        c.classList.add('in');
+        setTimeout(function () { $$('.au-svc__num', c).forEach(count); }, d + 800);
+        setTimeout(function () { c.classList.add('done'); }, d + 2700);
+      });
+    }, { rootMargin: '0px 0px -20% 0px' });
+    cards.forEach(function (c) {
+      $$('.au-svc__num', c).forEach(function (n) { n.textContent = '0'; });
+      io.observe(c);
+    });
+  }
+
+  /* параллакс шарів ілюстрації й світла пляма за курсором */
+  if (!reduce && fine) {
+    cards.forEach(function (card) {
+      var v = $('.au-svc__vis', card);
+      card.addEventListener('pointermove', function (e) {
+        var r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        v.style.setProperty('--mx', ((x - 0.5) * 2).toFixed(3));
+        v.style.setProperty('--my', ((y - 0.5) * 2).toFixed(3));
+        v.style.setProperty('--px', (x * 100).toFixed(1) + '%');
+        v.style.setProperty('--py', (y * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', function () {
+        v.style.setProperty('--mx', 0); v.style.setProperty('--my', 0);
+        v.style.setProperty('--px', '50%'); v.style.setProperty('--py', '50%');
+      });
+    });
+  }
+
+  /* --- «Рекомендуємо» → потрібна картка аудиту з підсвіткою --- */
+  function pick(card) {
+    $$('.au-svc.is-picked').forEach(function (c) { c.classList.remove('is-picked'); });
+    void card.offsetWidth;
+    card.classList.add('is-picked');
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#audit-"]');
-    if (!a || !rail) return;
+    if (!a) return;
     var card = $(a.getAttribute('href'));
     if (!card) return;
     e.preventDefault();
-    $('#au-audits').scrollIntoView({ behavior: behavior });
-    rail.scrollTo({ left: card.offsetLeft - rail.offsetLeft, behavior: behavior });
-    $$('.au-card.is-picked').forEach(function (c) { c.classList.remove('is-picked'); });
-    card.classList.add('is-picked');
+    card.scrollIntoView({ behavior: behavior, block: 'center' });
+    pick(card);
     if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
   });
 
-  /* --- пряме посилання на картку (audit.html#audit-ux з головної): прокрутити стрічку до неї --- */
+  /* --- пряме посилання на картку (audit.html#audit-ux з головної) --- */
   var deep = /^#audit-[a-z]+$/.test(location.hash) && $(location.hash);
-  if (deep && rail) {
-    deep.classList.add('is-picked');
-    window.addEventListener('load', function () {
-      rail.scrollTo({ left: deep.offsetLeft - rail.offsetLeft });
-      $('#au-audits').scrollIntoView();
-    });
+  if (deep) {
+    window.addEventListener('load', function () { deep.scrollIntoView({ block: 'center' }); pick(deep); });
   }
 
   /* --- «Замовити аудит» у картці → форма з назвою аудиту в полі задачі --- */
