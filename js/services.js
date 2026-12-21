@@ -66,3 +66,26 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(apply);
   apply();
 })();
+
+/* Курсор над карткою: «[ Переглянути ]» іде за мишею (лише миша; на сенсорі не показується).
+   Над тегами, назвою й стрілкою ховається — там звичайні посилання. Клік по порожньому місцю картки
+   веде туди ж, куди й назва. */
+(function () {
+  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var own = '.srv-chip, .srv-go, .srv-ttl a';
+  Array.prototype.slice.call(document.querySelectorAll('#v2-services .srv-row')).forEach(function (row) {
+    row.addEventListener('pointermove', function (e) {
+      if (e.target.closest(own)) { row.classList.remove('is-cur'); return; }
+      var r = row.getBoundingClientRect(), z = row.offsetWidth ? r.width / row.offsetWidth : 1;
+      row.style.setProperty('--cx', ((e.clientX - r.left) / z).toFixed(1) + 'px');
+      row.style.setProperty('--cy', ((e.clientY - r.top) / z).toFixed(1) + 'px');
+      row.classList.add('is-cur');
+    });
+    row.addEventListener('pointerleave', function () { row.classList.remove('is-cur'); });
+    row.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      var link = row.querySelector('.srv-ttl a');
+      if (link) link.click();
+    });
+  });
+})();
