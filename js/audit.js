@@ -39,7 +39,6 @@
     place(); update();
   }
 
-  progressBar($('#au-cases .bl-grid'));
 
   /* --- Види аудиту: сервісні картки (.au-svc) --- */
   var cards = $$('.au-svc');
@@ -135,4 +134,48 @@
       setTimeout(function () { var n = $('#f-name'); if (n) n.focus({ preventScroll: true }); }, reduce ? 0 : 600);
     });
   });
+})();
+
+/* «Коли звертаються»: рух як у статистиці «Про нас» на головній —
+   номер /00 → /0N (1.4 с, ease-out quart, 120 мс між картками), зверху креслиться червона лінія.
+   Старт за правилом 80%: верх сітки перетинає лінію на 80% висоти екрана. */
+(function () {
+  var grid = document.querySelector('.au-reasons__grid');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.au-reason'));
+  var items = cards.map(function (card) {
+    var n = card.querySelector('.au-reason__n'); if (!n) return null;
+    var raw = n.textContent.trim(), m = raw.match(/^(\D*)(\d+)$/); if (!m) return null;
+    var line = document.createElement('i'); line.className = 'au-reason__line'; line.setAttribute('aria-hidden', 'true');
+    card.appendChild(line); card.classList.add('au-reason--mo');
+    return { n: n, pre: m[1], to: parseInt(m[2], 10), w: m[2].length, line: line };
+  }).filter(Boolean);
+  function fmt(it, v) { var s = String(v); while (s.length < it.w) s = '0' + s; return it.pre + s; }
+  function final() { items.forEach(function (it) { it.n.textContent = fmt(it, it.to); it.line.style.transform = 'none'; }); }
+  var mo = document.documentElement.classList.contains('mo');
+  if (!mo || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { final(); return; }
+  items.forEach(function (it) { it.n.textContent = fmt(it, 0); });
+  var done = false;
+  function run() {
+    var ease = function (t) { return 1 - Math.pow(1 - t, 4); };
+    items.forEach(function (it, i) {
+      var start = performance.now() + i * 120, dur = 1400;
+      (function tick(now) {
+        var t = Math.min(1, Math.max(0, (now - start) / dur)), e = ease(t);
+        it.n.textContent = fmt(it, Math.round(it.to * e));
+        it.line.style.transform = 'scaleX(' + e + ')';
+        if (t < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    });
+  }
+  function check() {
+    if (done) return;
+    var r = grid.getBoundingClientRect();
+    if (r.bottom <= 0) { done = true; final(); }
+    else if (r.top < window.innerHeight * 0.8) { done = true; run(); }
+    if (done) { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); }
+  }
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  check();
 })();

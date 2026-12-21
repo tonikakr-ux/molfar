@@ -8,7 +8,7 @@
 .au-reasons{order:20}
 .au-audits{order:30}
 /* «Як ми працюємо» — order 84 з головної */
-.au-cases{order:100}
+.au-page .au-pf{order:100} /* кейси (портфоліо з головної) — після «Як ми працюємо» */
 /* FAQ — order 132 з головної; форма йде після FAQ */
 .au-page .form__section{order:135}
 
@@ -62,6 +62,8 @@
 /* ---------- Коли звертаються: картки як статистика на головній ---------- */
 .au-reasons{padding-top:var(--space-30);padding-bottom:0}
 .au-reasons .wrap{display:flex;flex-direction:column;gap:var(--space-15)}
+.au-reason{position:relative}
+.au-reason__n{font-variant-numeric:tabular-nums}
 .au-reasons__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--gray-83-border-color);background:var(--card-bg-color)}
 .au-reason{display:flex;flex-direction:column;gap:var(--space-10);min-height:240px;padding:var(--space-8);box-shadow:inset 0 2px 0 var(--accent-shadow-color)}
 .au-reason + .au-reason{border-left:1px solid var(--gray-83-border-color)}
@@ -204,19 +206,6 @@
 @keyframes auPulse{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}40%{transform:scale(1)}}
 @keyframes auTile{0%{transform:scale(1)}15%{transform:scale(.88)}35%{transform:scale(1.05)}50%,100%{transform:scale(1)}}
 
-/* ---------- Кейси: розкладка блогу головної, картки .bl-card ---------- */
-.au-cases{padding-top:0;padding-bottom:0}
-.au-cases .bl-wrap{display:flex;gap:var(--space-5)}
-.au-cases .bl-side{width:241px;flex:none;padding-top:var(--space-3)}
-.au-cases .bl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-12)}
-.au-cases .bl-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-8);align-items:start}
-.au-cases .bl-head h2{margin:0}
-.au-cases .bl-head h2 > span{color:var(--second-text-color)}
-.au-cases .bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-1)}
-.au-case .bl-card__img{display:grid;place-items:center;color:var(--gray-63-text-color);font-size:12px;letter-spacing:.07em;text-transform:uppercase}
-.au-case__tags{display:flex;flex-wrap:wrap;gap:var(--space-1);padding-bottom:var(--space-4);border-bottom:1px solid var(--border-color)}
-.au-case__tags .pf-tag{min-height:28px;color:var(--inverse-text-color);background:var(--black-bg-color)}
-
 /* ---------- Адаптив нових секцій (брейкпоінти головної: 1279 / 1023 / 767) ---------- */
 @media (max-width:1279px){
   .au-reasons,.au-audits{padding-top:var(--space-24)}
@@ -226,13 +215,6 @@
   .au-reason:nth-child(3){border-left:0}
   .au-reason:nth-child(n+3){border-top:1px solid var(--gray-83-border-color)}
   .au-svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .au-cases .bl-wrap{flex-wrap:wrap;row-gap:var(--space-4)}
-  .au-cases .bl-side{width:100%;padding-top:0}
-}
-@media (max-width:1023px){
-  .au-cases .bl-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(320px,42%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1 * var(--pad-x));padding-right:var(--pad-x)}
-  .au-cases .bl-grid::-webkit-scrollbar{display:none}
-  .au-cases .bl-card{scroll-snap-align:start}
 }
 @media (max-width:767px){
   .au-reasons,.au-audits{padding-top:var(--space-16)}
@@ -250,12 +232,31 @@
   .au-reason{min-height:0;padding:var(--space-6) var(--space-5)}
   .au-reason + .au-reason{border-left:0;border-top:1px solid var(--gray-83-border-color)}
   .au-reason__n{font-size:40px}
-  .au-cases .bl-main{gap:var(--space-8)}
-  .au-cases .bl-head{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
-  .au-cases .bl-head h2{font-size:24px!important}
-  .au-cases .bl-ghost{justify-self:start}
-  .au-cases .bl-grid{grid-auto-columns:minmax(260px,84%)}
 }
+
+/* ---------- Коли звертаються: рух як у статистиці «Про нас» (21.12.2026) ----------
+   js/audit.js: номер /00 → /0N за 1.4 с (120 мс між картками), синхронно зверху креслиться червона лінія 2px і лишається.
+   Статична лінія (box-shadow) знімається, щойно JS додав .au-reason--mo. «Менше руху» — одразу кінцевий стан. */
+.au-reason--mo{box-shadow:none!important}
+.au-reason__line{position:absolute;left:0;right:0;top:0;height:2px;background:var(--main-color);transform-origin:left;transform:scaleX(0);pointer-events:none}
+.au-reason{transition:background .25s}
+@media (hover:hover) and (pointer:fine){.au-reason:hover{background:var(--card-hover-bg-color)}}
+
+/* ---------- Кейси: секція портфоліо з головної (.pf), світла тема ---------- */
+.au-pf{background:var(--bg-color);color:var(--main-text-color);padding-bottom:var(--space-30)}
+.au-pf .pf-head{border-bottom-color:var(--gray-83-border-color)}
+.au-pf .pf-head .ey{color:var(--main-text-color)}
+.au-pf .pf-h2 span{color:var(--second-text-color)}
+.au-pf .pf-row{border-bottom-color:var(--gray-83-border-color)}
+.au-pf .pf-row:last-child{border-bottom:1px solid var(--gray-83-border-color)}
+.au-pf .pf-tag{background:var(--second-bg-color);color:var(--dark-text-color)}
+@layer site{
+  @media (max-width:767px){
+    html body .au-pf .pf-tag,html body .au-pf .pf-row .pf-tag{background:var(--second-bg-color)!important;color:var(--dark-text-color)!important}
+  }
+}
+@media (max-width:1279px){.au-pf{padding-bottom:var(--space-24)}}
+@media (max-width:767px){.au-pf{padding-bottom:var(--space-16)}}
 
 /* ---------- «Як ми працюємо»: компонент головної, своє фото ---------- */
 .au-process__ph{background-image:url(../img/audit/process-team.webp);background-position:center}
