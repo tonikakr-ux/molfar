@@ -89,6 +89,16 @@
     if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
   });
 
+  /* --- пряме посилання на картку (audit.html#audit-ux з головної): прокрутити стрічку до неї --- */
+  var deep = /^#audit-[a-z]+$/.test(location.hash) && $(location.hash);
+  if (deep && rail) {
+    deep.classList.add('is-picked');
+    window.addEventListener('load', function () {
+      rail.scrollTo({ left: deep.offsetLeft - rail.offsetLeft });
+      $('#au-audits').scrollIntoView();
+    });
+  }
+
   /* --- «Замовити аудит» у картці → форма з назвою аудиту в полі задачі --- */
   var task = $('#f-task');
   $$('[data-audit]').forEach(function (btn) {
