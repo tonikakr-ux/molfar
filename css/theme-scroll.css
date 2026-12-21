@@ -8,15 +8,17 @@
 @property --pg-bg{syntax:'<color>';inherits:true;initial-value:#f1f1f1}
 @property --pg-ink{syntax:'<color>';inherits:true;initial-value:#272727}
 @property --pg-ink2{syntax:'<color>';inherits:true;initial-value:#57575f}
+@property --pg-line{syntax:'<color>';inherits:true;initial-value:#d3d3d3}
 
-html.ts{--pg-bg:var(--bg-color);--pg-ink:var(--main-text-color);--pg-ink2:var(--second-text-color)}
+html.ts{--pg-bg:var(--bg-color);--pg-ink:var(--main-text-color);--pg-ink2:var(--second-text-color);--pg-line:var(--gray-83-border-color)}
 html.ts :is(body,.page__div){background:var(--pg-bg)}
 html.ts-go{
   transition:--pg-bg var(--mo-section,700ms) var(--mo-ease,cubic-bezier(.7,0,.2,1)),
              --pg-ink var(--mo-section,700ms) var(--mo-ease,cubic-bezier(.7,0,.2,1)),
-             --pg-ink2 var(--mo-section,700ms) var(--mo-ease,cubic-bezier(.7,0,.2,1));
+             --pg-ink2 var(--mo-section,700ms) var(--mo-ease,cubic-bezier(.7,0,.2,1)),
+             --pg-line var(--mo-section,700ms) var(--mo-ease,cubic-bezier(.7,0,.2,1));
 }
-html.ts.pg-dark{--pg-bg:#141414;--pg-ink:#ffffff;--pg-ink2:#a1a1a1}
+html.ts.pg-dark{--pg-bg:#141414;--pg-ink:#ffffff;--pg-ink2:#a1a1a1;--pg-line:var(--divider-dark-color)}
 
 /* темні секції без власного фону — під ними темніє сама сторінка */
 html.ts [data-pg="dark"]{background:transparent!important}
@@ -32,6 +34,10 @@ html.ts .ind-cnt b{color:var(--pg-ink)}
 html.ts .ab-hv .ab-stat:not(.about__div--v8):not(:hover){
   --dark-text-color:var(--pg-ink);--second-text-color:var(--pg-ink2);
 }
+/* тонкі лінії статистики (рамка, роздільники, лінії під цифрами): у темряві сірі #313131, як роздільники
+   темних секцій, а не світлі. На білій картці (першій і під курсором) лінія лишається світло-сірою */
+html.ts .about__wrap--v2{--gray-83-border-color:var(--pg-line);--gray-83-bg-color:var(--pg-line)}
+html.ts .about__wrap--v2 :is(.about__div--v8,.ab-stat:hover){--gray-83-border-color:#d3d3d3;--gray-83-bg-color:#d3d3d3}
 
 /* темні секції: шапка (мітка, заголовок) і рядки кейсів теж ідуть за темою сторінки,
    щоб у світлому стані їхній край, який уже видно знизу, не був білим на світлому */
