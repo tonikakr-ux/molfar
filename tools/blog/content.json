@@ -5,6 +5,12 @@
     "linkedin": "https://www.linkedin.com/company/molfar-ukraine/",
     "telegram": "#"
   },
+  "manager": {
+    "name": "Андрій Фомичов",
+    "role": "Менеджер проєктів",
+    "photo": "img/manager.jpg"
+  },
+  "cards_open": "shcho-take-crm-systema",
   "blog": {
     "h1": [
       "Блог",
@@ -13,6 +19,28 @@
     "lead": "Пояснюємо простими словами, як влаштовані CRM-системи, маркетинг, вебдизайн і контент-план та як вони працюють на бізнес.",
     "title": "Блог про CRM, маркетинг, вебдизайн і контент | Molfar",
     "description": "Блог Molfar: гайди, порівняння, кейси й новини про CRM-системи, маркетинг, вебдизайн і контент-план для бізнесу."
+  },
+  "types": {
+    "news": {
+      "name": "Новини",
+      "schema": "NewsArticle",
+      "example": "try-novi-kejsy-molfar"
+    },
+    "guides": {
+      "name": "Гайди",
+      "schema": "Article",
+      "example": "shcho-take-crm-systema"
+    },
+    "comparisons": {
+      "name": "Порівняння",
+      "schema": "Article",
+      "example": "hotova-crm-chy-vlasna-rozrobka"
+    },
+    "cases": {
+      "name": "Кейси",
+      "schema": "Article",
+      "example": "kejs-rost-b2b-portal"
+    }
   },
   "categories": [
     {
@@ -60,22 +88,58 @@
       "lead": "Усі матеріали блогу про контент-план."
     }
   ],
+  "authors": {
+    "molfar": {
+      "type": "Organization",
+      "name": "Команда Molfar",
+      "role": "",
+      "bio": "Розробляємо сайти, інтернет-магазини та вебзастосунки для бізнесу з 2016 року.",
+      "url": "",
+      "photo": "img/blog/author-molfar.png"
+    }
+  },
   "articles": [
     {
-      "status": "placeholder",
-      "pinned": true,
+      "status": "draft",
+      "slug": "shcho-take-crm-systema",
       "category": "guides",
       "tags": [
         "crm-system"
       ],
-      "title": "[Заголовок: гайд про CRM-систему]",
+      "title": "Що таке CRM-система і коли вона потрібна бізнесу",
+      "lead": "Пояснюємо простими словами, як працює CRM, за якими ознаками зрозуміти, що вона вам потрібна, і як упровадити її без зайвих витрат.",
+      "seo_title": "Що таке CRM-система і коли вона потрібна бізнесу | Molfar",
+      "description": "Що таке CRM-система, які задачі вона вирішує, коли потрібна бізнесу і як її впровадити: шість кроків, порівняння підходів і відповіді на часті питання.",
+      "author": "molfar",
+      "modified": "2026-12-21",
+      "pinned": true,
+      "excerpt": "Як працює CRM, за якими ознаками зрозуміти, що вона вам потрібна, і як упровадити її за шість кроків.",
       "cover": {
         "src": "img/audit/process-team.webp",
         "alt": "Команда за столом обговорює проєкт біля ноутбука",
         "width": 1152,
         "height": 864
-      },
-      "excerpt": "[Короткий опис закріпленої статті: одне-два речення про те, на яке питання вона відповідає.]"
+      }
+    },
+    {
+      "status": "draft",
+      "slug": "try-novi-kejsy-molfar",
+      "category": "news",
+      "tags": [
+        "web-design"
+      ],
+      "title": "Три нові кейси Molfar: завод, логістика й інтеграція магазину з обліком",
+      "lead": "Розповідаємо про три проєкти: багатомовний сайт щебеневого заводу, новий сайт Afina та обмін даними між магазином Tires Club і BAS.",
+      "seo_title": "Три нові кейси: завод, логістика, інтеграція з BAS | Molfar",
+      "description": "Нові проєкти Molfar: багатомовний сайт Шепетівського щебеневого заводу, сайт логістичної компанії Afina та інтеграція магазину Tires Club з BAS.",
+      "author": "molfar",
+      "date": "2026-09-30",
+      "cover": {
+        "src": "img/hero-meeting.jpg",
+        "alt": "Доповідач виступає перед командою",
+        "width": 1358,
+        "height": 736
+      }
     },
     {
       "status": "placeholder",
@@ -141,8 +205,8 @@
       ],
       "title": "[Заголовок: новина про маркетинг]",
       "cover": {
-        "src": "img/blog/talk.webp",
-        "alt": "Доповідач виступає перед командою",
+        "src": "img/blog/team.webp",
+        "alt": "П’ятеро людей на світлому фоні",
         "width": 880,
         "height": 660
       }
@@ -191,20 +255,6 @@
     },
     {
       "status": "placeholder",
-      "category": "news",
-      "tags": [
-        "web-design"
-      ],
-      "title": "[Заголовок: новина про вебдизайн]",
-      "cover": {
-        "src": "img/blog/team.webp",
-        "alt": "П’ятеро людей на світлому фоні",
-        "width": 880,
-        "height": 660
-      }
-    },
-    {
-      "status": "placeholder",
       "category": "guides",
       "tags": [
         "content-plan"
@@ -243,6 +293,48 @@
         "alt": "Столярний цех із заготовками меблів",
         "width": 880,
         "height": 660
+      }
+    },
+    {
+      "status": "draft",
+      "slug": "hotova-crm-chy-vlasna-rozrobka",
+      "category": "comparisons",
+      "tags": [
+        "crm-system"
+      ],
+      "title": "Готова CRM чи власна розробка: що обрати",
+      "lead": "Порівнюємо готовий сервіс і систему під себе за витратами, гнучкістю та інтеграціями, щоб ви обрали під свою задачу, а не за рекламою.",
+      "seo_title": "Готова CRM чи власна розробка: що обрати | Molfar",
+      "description": "Порівняння готової CRM і власної розробки: запуск, витрати, гнучкість, інтеграції та залежність від постачальника. Кому що підійде і як порахувати.",
+      "author": "molfar",
+      "modified": "2026-12-21",
+      "unlisted": true,
+      "cover": {
+        "src": "img/svc-analytics-2-bw.jpg",
+        "alt": "Робочий стіл із ноутбуком, кавою та документами",
+        "width": 1199,
+        "height": 800
+      }
+    },
+    {
+      "status": "draft",
+      "slug": "kejs-rost-b2b-portal",
+      "category": "cases",
+      "tags": [
+        "crm-system"
+      ],
+      "title": "Кейс «РОСТ»: B2B-портал для меблевих плит і фасадів",
+      "lead": "Як ми перенесли оптові замовлення з ручної роботи в портал, який сам рахує розкрій, пакування й доставку.",
+      "seo_title": "Кейс «РОСТ»: B2B-портал для меблевої компанії | Molfar",
+      "description": "Кейс Molfar: B2B-портал для виробника меблевих плит «РОСТ». 54 000 товарів, розкрій через API, синхронізація з обліком і три служби доставки.",
+      "author": "molfar",
+      "modified": "2026-12-21",
+      "unlisted": true,
+      "cover": {
+        "src": "img/blog/furniture.webp",
+        "alt": "Столярний цех із заготовками меблів",
+        "width": 1080,
+        "height": 810
       }
     }
   ]
