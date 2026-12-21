@@ -1,0 +1,288 @@
+/* Molfar — сторінка статті блогу: один шаблон для новин, гайдів, порівнянь і кейсів.
+   Лише нове: перший екран статті, розкладка читання й блоки тексту. Хедер, футер, кнопки (.split), FAQ (details.fq),
+   картки (.bl-card, .bp-grid), посилання підписки (.bp-sub__a), мітки (.ey) і рух (data-mo) — спільні.
+   Підключається після blog.css. Опис блоків: tools/blog/ARTICLE.md */
+
+/* ---------- Порядок у .page__div ---------- */
+.ar-main{order:20;display:grid;min-width:0}
+
+/* ---------- Перший екран: чорний. Крихти, фото на всю ширину, далі дані статті ліворуч і заголовок праворуч ---------- */
+.ar-hero{background:var(--dark-bg-color)}
+.ar-crumbs{padding:var(--space-6) var(--pad-x) var(--space-8)}
+.ar-hero .au-hero__crumbs{flex-wrap:nowrap;gap:0;margin:-15px 0 -15px calc(-1 * var(--space-2));font-size:14px;color:var(--gray-86-text-color);white-space:nowrap}
+.ar-hero .au-hero__crumbs a{display:flex;align-items:center;min-height:44px;padding:0 var(--space-2)}
+.ar-hero .au-hero__crumbs svg{color:var(--gray-63-text-color)}
+.ar-cover{aspect-ratio:5 / 2;max-height:720px;width:100%;overflow:hidden;background:var(--gray-12-bg-color)}
+.ar-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.ar-hero__txt{display:grid;grid-template-columns:241px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:var(--space-6) var(--space-10);padding:var(--space-12) var(--pad-x) var(--space-16)}
+.ar-hero__txt > *{grid-column:2}
+.ar-cat{display:inline-flex;align-items:center;justify-self:start;min-height:32px;padding:0 var(--space-3);background:var(--main-color);color:var(--inverse-text-color);font-size:12px;font-weight:500;line-height:var(--line-height-base);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background-color .25s var(--mo-ease)}
+.ar-hero__lead{margin:0;max-width:820px;font-size:20px;line-height:var(--line-height-long);color:var(--gray-86-text-color)}
+/* автор, дати, час читання: рядки однієї висоти на всю висоту заголовка */
+.ar-by{grid-column:1;grid-row:1 / span 3;display:flex;flex-direction:column;margin:0;border-bottom:1px solid var(--gray-22-border-color)}
+.ar-by > div{flex:1;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:56px;border-top:1px solid var(--gray-22-border-color)}
+.ar-by dt,.ar-by dd{font-size:14px;line-height:var(--line-height-base)}
+.ar-by dt{color:var(--gray-63-text-color)}
+.ar-by dd{display:flex;align-items:center;gap:var(--space-2);margin:0;color:var(--inverse-text-color);text-align:right}
+.ar-by dd a,.ar-author__n a{color:inherit;text-underline-offset:4px}
+.ar-by .ar-ava{width:32px}
+.ar-by__l{font-size:12px;line-height:var(--line-height-base)}
+.ar-ava{display:grid;place-items:center;flex:none;width:48px;aspect-ratio:1 / 1;overflow:hidden;background:var(--second-bg-color);color:var(--second-text-color)}
+.ar-ava img{display:block;width:100%;height:100%;object-fit:cover}
+@layer site{
+  html body .st.ar-hero{display:block!important;height:auto!important;min-height:0;padding:0!important}
+  html body .st.ar-hero .st-hd{position:relative!important}
+  html body .st.ar-hero h1{width:auto!important;max-width:none;font-size:56px!important;letter-spacing:-1.4px;overflow-wrap:break-word;text-wrap:balance}
+  @media (max-width:1279px){html body .st.ar-hero h1{font-size:40px!important}}
+  @media (max-width:767px){html body .st.ar-hero h1{font-size:32px!important}}
+}
+
+/* ---------- Розкладка: зміст 241px + текст, як колонка міток на головній ---------- */
+.ar-layout{display:grid;grid-template-columns:241px minmax(0,1fr);gap:var(--space-10);align-items:start;width:100%;padding-top:var(--space-16)}
+.ar-side{position:sticky;top:var(--space-10);display:grid;gap:var(--space-10);justify-items:start}
+.ar-col{display:grid;gap:var(--space-16);min-width:0}
+
+/* зміст */
+.ar-toc{width:100%;min-width:0}
+.ar-toc summary{display:none}
+.ar-toc ol{display:grid;max-height:max(160px,calc(100vh - 300px));margin:var(--space-4) 0 0;padding:0;overflow-y:auto;scrollbar-width:thin;list-style:none}
+/* лінія прогресу: сіра доріжка, прочитані розділи — червоні */
+.ar-toc a{position:relative;display:block;padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);font-size:14px;line-height:var(--line-height-base);color:var(--second-text-color);text-decoration:none;transition:color .25s var(--mo-ease)}
+.ar-toc a::before,.ar-toc a::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gray-79-border-color)}
+.ar-toc a::after{background:var(--main-color);transform:scaleY(0);transform-origin:top;transition:transform .45s var(--mo-ease)}
+.ar-toc a:is(.is-read,[aria-current]){color:var(--main-text-color)}
+.ar-toc a:is(.is-read,[aria-current])::after{transform:none}
+.ar-toc a[aria-current]{font-weight:500}
+
+/* бейдж менеджера: фото, ім'я, кнопка */
+.ar-mgr{display:grid;gap:var(--space-4);width:100%;box-sizing:border-box;padding:var(--space-4);border-top:2px solid var(--main-color);background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.ar-mgr__who{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:var(--space-3)}
+.ar-mgr__who img{display:block;width:60px;height:60px;object-fit:cover;object-position:50% 12%}
+.ar-mgr p{display:grid;gap:var(--space-1);margin:0;font-size:14px;line-height:var(--line-height-base)}
+.ar-mgr p span{font-size:12px;color:var(--gray-63-text-color)}
+.ar-mgr .split{width:100%;height:44px}
+.ar-mgr .split .t{width:44px;height:44px}
+.ar-mgr .split .l{justify-content:center;height:44px;padding:0 var(--space-1);font-size:14px;white-space:nowrap}
+@layer site{html body .ar-mgr .split .l{font-size:14px!important}}
+
+/* ---------- Текст: усі блоки однієї ширини — на всю колонку; рядок тексту до 820px для зручного читання ---------- */
+.ar-body{min-width:0;font-size:18px;line-height:var(--line-height-long);color:var(--main-text-color);overflow-wrap:break-word}
+.ar-body > *{margin:0 0 var(--space-6)}
+.ar-body > :is(p,h2,h3,ul:not([class])),.ar-body :is(.ar-sum,.ar-note,.ar-src) :is(p,li),.ar-quote blockquote{max-width:820px}
+.ar-body > ol:not([class]) > li{max-width:none;padding-right:var(--space-8)}
+.ar-body > :last-child{margin-bottom:0}
+.ar-body :is(p,li,blockquote){line-height:var(--line-height-long)}
+.ar-body p{margin:0 0 var(--space-4)}
+.ar-body > p{margin-bottom:var(--space-6)}
+.ar-body p:last-child{margin-bottom:0}
+.ar-body > p:last-child{margin-bottom:0}
+.ar-body strong{font-weight:500}
+.ar-body code{padding:0 var(--space-1);background:var(--second-bg-color);font-family:ui-monospace,Menlo,Consolas,monospace!important;font-size:16px}
+.ar-body > h2{margin:var(--space-16) 0 var(--space-6);font-size:32px;line-height:var(--line-height-base);letter-spacing:-.5px;text-transform:uppercase;scroll-margin-top:var(--space-10)}
+.ar-body > h3{margin:var(--space-10) 0 var(--space-4);font-size:24px;line-height:var(--line-height-base);text-transform:uppercase;scroll-margin-top:var(--space-10)}
+.ar-body > h2 + h3{margin-top:0}
+.ar-body > :first-child{margin-top:0}
+.ar-body :is(p,li,td,th,dd,figcaption) a{color:inherit;text-decoration:underline;text-decoration-color:var(--main-color);text-decoration-thickness:2px;text-underline-offset:4px;transition:color .25s var(--mo-ease)}
+
+/* списки: червоні квадрати й номери */
+.ar-body :is(ul,ol):not([class]){display:grid;gap:var(--space-3);padding:0;list-style:none}
+.ar-body > :is(ul,ol):not([class]){margin-bottom:var(--space-6)}
+.ar-body :is(ul,ol):not([class]) > li{position:relative;font-weight:300}
+.ar-body ul:not([class]) > li{padding-left:var(--space-6)}
+.ar-body ul:not([class]) > li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;background:var(--main-color)}
+.ar-body ol:not([class]){counter-reset:step;gap:0;border-top:1px solid var(--gray-79-border-color)}
+.ar-body ol:not([class]) > li{counter-increment:step;padding:var(--space-4) 0 var(--space-4) var(--space-15);border-bottom:1px solid var(--gray-79-border-color)}
+.ar-body ol:not([class]) > li::before{content:"/0" counter(step);position:absolute;left:0;top:var(--space-4);font-family:var(--font-accent);font-weight:400;color:var(--accent-text-color)}
+.ar-body ol:not([class]) > li:nth-child(n+10)::before{content:"/" counter(step)}
+
+/* коротка відповідь */
+.ar-sum{padding:var(--space-8);border-top:2px solid var(--main-color);background:var(--card-bg-color)}
+.ar-body > .ar-sum{margin-bottom:var(--space-10)}
+.ar-sum__t{font-size:24px;line-height:var(--line-height-base)}
+.ar-body .ar-sum__t{margin-bottom:var(--space-5);line-height:var(--line-height-base)}
+.ar-sum > ul{margin:0}
+.ar-ai{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3);margin-top:var(--space-6);padding-top:var(--space-5);border-top:1px solid var(--border-color);font-size:14px;line-height:var(--line-height-base);color:var(--second-text-color)}
+
+/* виділена інформація */
+.ar-note{padding:var(--space-6) var(--space-8);background:var(--second-bg-color)}
+.ar-note__t{font-size:12px;font-weight:500!important;line-height:var(--line-height-base);letter-spacing:.04em;text-transform:uppercase}
+.ar-body .ar-note__t{line-height:var(--line-height-base);display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-3)}
+.ar-note__t::before{content:"";width:8px;height:8px;background:currentColor}
+.ar-note--alert{background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.ar-note--alert .ar-note__t::before{background:var(--main-color)}
+.ar-body > :is(.ar-note,.ar-quote,.ar-fig,.ar-table,.ar-facts,.ar-res,.ar-opts,.ar-cta){margin-top:var(--space-10);margin-bottom:var(--space-10)}
+.ar-body > :first-child{margin-top:0}
+
+/* фото */
+.ar-fig__img{overflow:hidden;aspect-ratio:16 / 9;background:var(--second-bg-color)}
+.ar-fig__img img{display:block;width:100%;height:100%;object-fit:cover}
+.ar-fig figcaption{margin-top:var(--space-3);font-size:14px;line-height:var(--line-height-long);color:var(--second-text-color)}
+
+/* цитата: біла картка, червоний квадрат із лапками, підпис під лінією */
+.ar-quote{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--space-8);padding:0 var(--space-10) var(--space-8) 0;background:var(--card-bg-color)}
+.ar-quote__m{display:grid;place-items:center;height:64px;background:var(--main-color);color:var(--inverse-text-color)}
+.ar-quote > div{padding-top:var(--space-8)}
+.ar-quote blockquote{margin:0;font-size:28px;line-height:var(--line-height-base)}
+.ar-body .ar-quote blockquote p{line-height:var(--line-height-base)}
+.ar-quote figcaption{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);margin-top:var(--space-6);padding-top:var(--space-4);border-top:1px solid var(--border-color);font-size:14px;line-height:var(--line-height-base);color:var(--second-text-color)}
+.ar-quote b{font-weight:500;color:var(--main-text-color)}
+
+/* таблиця */
+.ar-table{overflow-x:auto;background:var(--card-bg-color)}
+.ar-table:focus-visible{outline:2px solid var(--border-strong-color);outline-offset:2px}
+.ar-table table{width:100%;min-width:640px;border-collapse:collapse;font-size:16px;line-height:var(--line-height-long);text-align:left}
+.ar-table caption{padding:var(--space-4) var(--space-5);background:var(--bg-color);font-size:14px;line-height:var(--line-height-base);color:var(--second-text-color);text-align:left;caption-side:bottom}
+.ar-table :is(th,td){padding:var(--space-4) var(--space-5);vertical-align:top;font-weight:300}
+.ar-table thead th{background:var(--dark-bg-color);color:var(--inverse-text-color);font-size:14px;font-weight:500;line-height:var(--line-height-base)}
+.ar-table tbody th{font-weight:500}
+.ar-table tbody tr{border-bottom:1px solid var(--border-color)}
+
+/* кейс: паспорт проєкту й результати */
+.ar-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--gray-83-border-color);border:1px solid var(--gray-83-border-color)}
+.ar-facts > div{display:grid;align-content:start;gap:var(--space-2);padding:var(--space-5);background:var(--card-bg-color)}
+.ar-facts dt{font-size:12px;line-height:var(--line-height-base);color:var(--second-text-color)}
+.ar-facts dd{margin:0;font-size:16px;font-weight:500;line-height:var(--line-height-base)}
+.ar-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-1);padding:0;list-style:none}
+.ar-res li{display:grid;align-content:space-between;gap:var(--space-8);padding:var(--space-6);border-top:2px solid var(--main-color);background:var(--card-bg-color)}
+.ar-res b{font-size:48px;font-weight:400;line-height:var(--line-height-base);letter-spacing:-1px}
+.ar-res span{font-size:14px;line-height:var(--line-height-long);color:var(--second-text-color)}
+
+/* порівняння: варіанти поруч */
+.ar-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:var(--space-1)}
+.ar-opt{display:flex;flex-direction:column;padding:var(--space-8);background:var(--card-bg-color)}
+.ar-opt h3{margin:0 0 var(--space-6);padding-bottom:var(--space-5);border-bottom:1px solid var(--border-color);font-size:24px;line-height:var(--line-height-base);text-transform:uppercase}
+.ar-body .ar-opt__l{line-height:var(--line-height-base);margin-bottom:var(--space-3);font-size:12px;font-weight:500!important;line-height:var(--line-height-base);letter-spacing:.04em;text-transform:uppercase;color:var(--second-text-color)}
+.ar-opt ul{display:grid;gap:var(--space-2);margin:0 0 var(--space-6);padding:0;list-style:none;font-size:16px}
+.ar-opt li{position:relative;padding-left:var(--space-6);font-weight:300}
+.ar-opt li::before{position:absolute;left:0;font-weight:500}
+.ar-opt__p li::before{content:"+";color:var(--accent-text-color)}
+.ar-opt__m li::before{content:"–"}
+.ar-body .ar-opt__fit{margin-top:auto;padding-top:var(--space-4);border-top:1px solid var(--border-color);font-size:16px}
+
+/* заклик посеред тексту */
+.ar-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-6) var(--space-10);padding:var(--space-10);background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.ar-body .ar-cta__t{line-height:var(--line-height-base);margin-bottom:var(--space-3);font-size:24px;line-height:var(--line-height-base)}
+.ar-cta p{font-size:16px;color:var(--gray-86-text-color)}
+.ar-cta .ar-cta__t{color:var(--inverse-text-color)}
+
+/* FAQ — компонент сайту */
+.ar-faq{background:var(--card-bg-color)}
+.ar-faq .faq__p{line-height:var(--line-height-long)}
+.ar-faq details:last-child{border-bottom:0}
+
+/* джерела */
+.ar-src{padding-top:var(--space-6);border-top:1px solid var(--gray-79-border-color);font-size:14px}
+.ar-body > .ar-src{margin-top:var(--space-12)}
+.ar-body .ar-src__t{font-weight:500!important}
+.ar-body .ar-src ul > li::before{top:8px;width:4px;height:4px;background:var(--second-text-color)}
+
+/* автор */
+.ar-author{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--space-6);padding:var(--space-6);background:var(--card-bg-color)}
+.ar-author .ar-ava{width:100%;background:var(--second-bg-color);color:var(--second-text-color)}
+.ar-author .ar-ava svg{width:40px;height:40px}
+.ar-author > div{display:grid;align-content:start;gap:var(--space-2)}
+.ar-author .ar-by__l{color:var(--second-text-color)}
+.ar-author p{margin:0;font-size:14px;line-height:var(--line-height-long);color:var(--second-text-color)}
+.ar-author .ar-author__n{font-size:20px;line-height:var(--line-height-base);color:var(--main-text-color)}
+
+/* ---------- Схожі статті ---------- */
+.ar-rel{display:grid;gap:var(--space-10);width:100%;padding-top:var(--space-30)}
+.ar-rel__nav{display:none}
+
+/* ---------- Кінець сторінки: підписка .bp-sub, той самий блок, що й у списку статей (blog.css) ---------- */
+.ar-page .bp-sub{padding-top:var(--space-30)}
+
+/* ---------- Фокус і ховери ---------- */
+.ar-hero :is(.ar-crumbs,.ar-hero__txt) a:focus-visible{outline:2px solid var(--white-border-color);outline-offset:4px}
+.ar-rel__nav button:focus-visible{outline:2px solid var(--border-strong-color);outline-offset:2px}
+.ar-body a:focus-visible,.ar-toc a:focus-visible,.ar-toc summary:focus-visible{outline:2px solid var(--border-strong-color);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .ar-hero .au-hero__crumbs a:hover{color:var(--inverse-text-color)}
+  a.ar-cat:hover{background:var(--main-color-hover)}
+  .ar-toc a:hover{color:var(--main-text-color)}
+  .ar-body :is(p,li,td,th,dd,figcaption) a:hover{color:var(--accent-text-color)}
+}
+
+/* ---------- Адаптив (брейкпоінти сайту: 1279 / 1023 / 767) ---------- */
+@media (max-width:1279px){
+  .ar-layout{grid-template-columns:minmax(0,1fr);gap:var(--space-10);padding-top:var(--space-12)}
+  .ar-side{position:static;width:100%}
+  .ar-mgr,.ar-side:not(:has(.ar-toc)){display:none}
+  /* зміст — розкривний блок над текстом */
+  .ar-toc{background:var(--card-bg-color)}
+  .ar-toc summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:56px;padding:0 var(--space-5);font-size:14px;font-weight:500;line-height:var(--line-height-base);list-style:none;cursor:pointer}
+  .ar-toc summary::-webkit-details-marker{display:none}
+  .ar-toc summary::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--main-color)}
+  .ar-toc summary > svg{display:block;flex:none;transition:transform .45s var(--mo-ease)}
+  .ar-toc details[open] summary > svg{transform:rotate(180deg)}
+  .ar-toc ol{max-height:none;margin:0;padding:0 var(--space-5) var(--space-5)}
+  .ar-toc a{display:flex;min-height:44px;align-items:center;box-sizing:border-box;font-size:16px}
+  .ar-rel,.ar-page .bp-sub{padding-top:var(--space-24)}
+}
+@media (max-width:1023px){
+  .ar-hero__txt{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:var(--space-5);padding-top:var(--space-10);padding-bottom:var(--space-12)}
+  .ar-hero__txt > *,.ar-hero__txt > .ar-by{grid-column:1;grid-row:auto}
+  .ar-by{border-bottom:0}
+  .ar-by > div{min-height:48px}
+  .ar-by > div:first-child{border-top:0}
+  .ar-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .ar-crumbs{padding-bottom:var(--space-6)}
+  .ar-hero .au-hero__crumbs{margin-top:calc(-1 * var(--space-3));margin-bottom:calc(-1 * var(--space-3))}
+  .ar-cover{aspect-ratio:5 / 4}
+  .ar-fig__img{aspect-ratio:4 / 3}
+  .ar-hero__txt{padding-top:var(--space-6);padding-bottom:var(--space-6)}
+  .ar-hero__lead{font-size:16px}
+  .ar-by > div{min-height:40px}
+  .ar-layout{gap:var(--space-8);padding-top:var(--space-8)}
+  .ar-col{gap:var(--space-10)}
+  .ar-body{font-size:16px}
+  .ar-body > h2{margin-top:var(--space-12);margin-bottom:var(--space-5);font-size:24px}
+  .ar-body > h3{margin-top:var(--space-8);font-size:20px}
+  .ar-body ul:not([class]) > li::before{top:8px}
+  .ar-body ol:not([class]) > li{padding-left:var(--space-12)}
+  .ar-sum,.ar-note,.ar-opt{padding:var(--space-5)}
+  .ar-sum__t{font-size:20px}
+  .ar-body > :is(.ar-note,.ar-quote,.ar-fig,.ar-table,.ar-facts,.ar-res,.ar-opts,.ar-cta){margin-top:var(--space-8);margin-bottom:var(--space-8)}
+  .ar-body > :first-child{margin-top:0}
+  .ar-quote{grid-template-columns:minmax(0,1fr);gap:0;padding:0 var(--space-5) var(--space-5)}
+  .ar-quote__m{width:48px;height:48px;margin-left:calc(-1 * var(--space-5))}
+  .ar-quote > div{padding-top:var(--space-5)}
+  .ar-quote blockquote{font-size:20px}
+  .ar-res{grid-template-columns:minmax(0,1fr)}
+  .ar-res li{gap:var(--space-2)}
+  .ar-res b{font-size:40px}
+  .ar-cta{grid-template-columns:minmax(0,1fr);padding:var(--space-6) var(--space-5)}
+  .ar-author{grid-template-columns:56px minmax(0,1fr);gap:var(--space-4);padding:var(--space-5)}
+  .ar-author .ar-ava svg{width:24px;height:24px}
+  /* таблиця з двома варіантами: критерій рядком, під ним варіанти поруч */
+  .ar-table--pair table{display:flex;flex-direction:column;min-width:0;font-size:14px}
+  .ar-table--pair caption{order:1;display:block}
+  .ar-table--pair :is(thead,tbody){display:block}
+  .ar-table--pair tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ar-table--pair tbody tr{border-bottom:0}
+  .ar-table--pair thead th:first-child{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+  .ar-table--pair tbody th{grid-column:1 / -1;padding:var(--space-3) var(--space-5);background:var(--second-bg-color);line-height:var(--line-height-base)}
+  .ar-body .ar-table--pair td{line-height:var(--line-height-long)}
+  .ar-table--pair td{padding:var(--space-3) var(--space-2) var(--space-3) var(--space-5)}
+  .ar-table--pair thead th{padding-right:var(--space-2)}
+  .ar-table--pair :is(td,thead th):last-child{padding-left:var(--space-4);border-left:1px solid var(--border-color)}
+  .ar-table--pair thead th:last-child{border-left-color:var(--gray-22-border-color)}
+  /* схожі статті: слайдер, наступна картка визирає праворуч */
+  .ar-rel{gap:var(--space-8);padding-top:var(--space-16)}
+  .ar-rel .bp-grid{display:flex;gap:var(--space-2);margin-right:calc(-1 * var(--pad-x));padding-right:var(--pad-x);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .ar-rel .bp-grid::-webkit-scrollbar{display:none}
+  .ar-rel .bl-card{flex:0 0 min(303px,calc(100vw - 72px));scroll-snap-align:start}
+  .ar-rel__nav:not([hidden]){display:flex;gap:var(--space-1);margin-top:calc(-1 * var(--space-4))}
+  .ar-rel__nav button{display:grid;place-items:center;width:48px;height:48px;margin:0;padding:0;border:0;border-radius:0;background:var(--main-color);color:var(--inverse-text-color);cursor:pointer}
+  .ar-rel__nav button:disabled{background:var(--second-bg-color);color:var(--main-text-color);cursor:default}
+  .ar-page .bp-sub{padding-top:var(--space-16)}
+}
+@media (prefers-reduced-motion:reduce){.ar-cat,.ar-toc a,.ar-toc a::after,.ar-toc summary > svg,.ar-body a{transition:none}}
+
+/* ---------- Друк ---------- */
+@media print{
+  .st-hd,.rb-stack,.ar-side,.ar-rel,.bp-sub,.ar-cta,.ar-ai,.ft,.mo-progress{display:none!important}
+  .ar-layout{display:block}
+}

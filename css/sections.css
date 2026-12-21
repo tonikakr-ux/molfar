@@ -342,3 +342,17 @@
 .qz-next.off{background:var(--disabled-dark-bg-color)}
 .qz-next.off .l{color:var(--disabled-dark-text-color)}
 .qz-next.off .t{background:var(--disabled-accent-bg-color);color:var(--disabled-dark-text-color)}
+
+/* FAQ на мобайлі: вузька колонка номерів, плюс і мінус без рамки — більше місця для тексту.
+   :not(#_) лише підіймає пріоритет над правилами #v2-faq з adaptive.css */
+@layer site{@media (max-width:767px){
+  html body details.fq:not(#_){padding-left:var(--space-10)!important}
+  html body details.fq:not(#_) .fq-n{width:var(--space-10)!important;letter-spacing:.04em}
+  html body details.fq:not(#_) > summary{gap:var(--space-3)!important;min-height:80px;box-sizing:border-box;padding:var(--space-5) var(--space-4)!important}
+  html body details.fq:not(#_) .faq__up--v2{font-size:16px!important}
+  html body details.fq:not(#_) .brk{width:24px!important;height:24px!important}
+  html body details.fq:not(#_) .brk svg.c{display:none!important}
+  html body details.fq:not(#_) .brk svg.plus{width:24px!important;height:24px!important}
+  html body details.fq[open]:not(#_) .brk svg.plus{color:var(--accent-text-color)!important}
+  html body details.fq:not(#_) > p{padding:0 var(--space-4) var(--space-6)!important;font-size:16px!important;line-height:var(--line-height-long)!important}
+}}
