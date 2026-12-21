@@ -31,7 +31,8 @@
   .mo .au-photo__img{animation:auHeroZoom 1.8s var(--mo-out) both!important}
 }
 @keyframes auHeroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-.au-hero .hero__sh{height:100%;background:linear-gradient(90deg,var(--overlay-dark-90) 0,var(--overlay-dark-70) 40%,var(--overlay-dark-0) 75%)}
+/* Затемнення фото (посилено 21.12.2026): ліве під текст + загальне 40% по всьому фото */
+.au-hero .hero__sh{height:100%;background:linear-gradient(90deg,var(--overlay-dark-90) 0,var(--overlay-dark-80) 40%,var(--overlay-dark-0) 80%),var(--overlay-dark-40)}
 .au-hero__txt{display:flex;flex-direction:column;gap:var(--space-6)}
 .au-hero__crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin:0;padding:0;list-style:none;font-size:12px;line-height:var(--line-height-base);color:var(--gray-63-text-color)}
 .au-hero__crumbs a{color:inherit;text-decoration:none}
@@ -52,7 +53,7 @@
   @media (max-width:767px){
     html body .st.au-hero{height:auto!important;min-height:560px;padding-top:var(--space-24)!important;padding-bottom:var(--space-10)!important}
     html body .st.au-hero > div.au-hero__txt{left:auto!important;right:auto!important;bottom:auto!important;max-width:none}
-    html body .au-hero .hero__sh{background:linear-gradient(180deg,var(--overlay-dark-20) 0,var(--overlay-dark-90) 65%)!important}
+    html body .au-hero .hero__sh{background:linear-gradient(180deg,var(--overlay-dark-40) 0,var(--overlay-dark-90) 60%)!important}
     html body .au-hero .split{align-self:stretch}
     html body .st.au-hero h1{font-size:40px!important;letter-spacing:-1.4px}
   }
