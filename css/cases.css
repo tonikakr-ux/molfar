@@ -1,0 +1,22 @@
+@layer site{
+/* Molfar — Портфоліо (кейси) на головній: курсор «[ Переглянути ]», як у картках послуг (21.12.2026).
+   Лише миша: над рядком курсор-мітка йде за мишею, а «(+)» у рядку прибрано.
+   На сенсорних екранах курсора немає, тож «(+)» лишається — він показує, що рядок відкривається.
+   Рух — js/cases.js. Рядок на ховері білий, тому мітка без плашки, темна; над фото — на білій плашці. */
+@media (hover:hover) and (pointer:fine){
+  #v2-cases .pf-open{display:none!important}
+  #v2-cases .pf-row{cursor:none}
+}
+.pf-cur{position:absolute;left:0;top:0;z-index:3;display:none;align-items:center;min-height:40px;padding:0 var(--space-4);
+  background:transparent;color:var(--dark-text-color);font-size:14px;font-weight:400;line-height:var(--line-height-base);white-space:nowrap;pointer-events:none;
+  transform:translate(calc(var(--cx,0px) - 50%),calc(var(--cy,0px) - 50%)) scale(var(--cs,.6));opacity:var(--co,0);
+  transition:opacity .2s,transform .25s cubic-bezier(.2,.7,.2,1),background-color .2s}
+.pf-cur::before{content:"";position:absolute;inset:0;border:1.3px solid currentColor;pointer-events:none;
+  -webkit-mask:linear-gradient(#000000 0 0) top left/6px 6px no-repeat,linear-gradient(#000000 0 0) top right/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom left/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom right/6px 6px no-repeat;
+  mask:linear-gradient(#000000 0 0) top left/6px 6px no-repeat,linear-gradient(#000000 0 0) top right/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom left/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom right/6px 6px no-repeat}
+@media (hover:hover) and (pointer:fine){
+  .pf-cur{display:inline-flex}
+  .pf-row.is-cur .pf-cur{--cs:1;--co:1}
+  .pf-row.is-cur.on-img .pf-cur{background:var(--card-bg-color)}
+}
+}
