@@ -111,15 +111,3 @@
     });
   });
 })();
-
-/* Перший екран: скан лінзою — старт, коли шари фото декодовано (страховка 3 с) */
-(function () {
-  var hero = document.querySelector('.au-scan');
-  if (!hero || !document.documentElement.classList.contains('mo')) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var done = false;
-  function start() { if (done) return; done = true; requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('is-in'); }); }); }
-  var safety = setTimeout(start, 3000);
-  var imgs = Array.prototype.slice.call(hero.querySelectorAll('img'));
-  Promise.all(imgs.map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; })).then(function () { clearTimeout(safety); start(); });
-})();
