@@ -17,9 +17,11 @@
 
   /* ---------- довідник: що є на сайті ---------- */
   var S = '#v2-services', I = '#v2-industries', C = '#v2-cases', B = '#v2-blog';
+  /* посилання на секції головної: на інших сторінках (audit.html) ведуть на index.html#… */
+  var page = function (h) { return h.charAt(0) === '#' && !document.getElementById(h.slice(1)) ? 'index.html' + h : h; };
   var KB = [
     ['Послуги', 'Бізнес-аналітика', S, 'аналіт вимог дослідж стратег бізнес'],
-    ['Послуги', 'Аудит продукту', S, 'аудит перевір помилк ux юзабіл'],
+    ['Послуги', 'Аудит продукту', 'audit.html', 'аудит перевір помилк ux юзабіл'],
     ['Послуги', 'Розробка вебзастосунків', S, 'розроб сайт вебзастос застосун crm кабінет запис портал магазин next react backend'],
     ['Послуги', 'Супровід продуктів', S, 'супров підтрим оновл хостинг підтримк'],
     ['Послуги', 'Дизайн', S, 'дизайн ui ux макет інтерфейс figma редизайн'],
@@ -179,7 +181,7 @@
       '<span class="ai-mk"><span class="ai-up"><a class="ai-cta" href="#v2-form"><span class="ai-cta__l">Обговорити проєкт</span><span class="ai-cta__t">' + CH + '</span></a></span></span></div>' +
       '<div class="ai-cats">' + Object.keys(cats).map(function (c) {
         return '<div class="ai-mk"><div class="ai-up"><span class="ai-cat__n">' + esc(c) + '</span>' +
-          cats[c].map(function (l) { return '<a class="ai-cat__a" href="' + esc(l.href) + '"><span>' + esc(l.title) + '</span>' + CH + '</a>'; }).join('') +
+          cats[c].map(function (l) { return '<a class="ai-cat__a" href="' + esc(page(l.href)) + '"><span>' + esc(l.title) + '</span>' + CH + '</a>'; }).join('') +
           '</div></div>';
       }).join('') + '</div>' +
       '<span class="ai-note">Відповіді AI можуть бути неточними.</span>';
