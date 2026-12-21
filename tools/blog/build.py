@@ -18,7 +18,7 @@ SITE = D["site"]
 CATS = {c["slug"]: c for c in D["categories"]}
 TAGS = {t["slug"]: t for t in D["tags"]}
 ARTS = D["articles"]
-VER = "20261221b"
+VER = "20261221c"
 PLACEHOLDER = "placeholder"
 
 

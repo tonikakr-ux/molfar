@@ -44,6 +44,8 @@
 
 /* ---------- Закріплена стаття: та сама картка, горизонтально ---------- */
 .bp-featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+/* заголовок закріпленої статті з'являється разом із карткою, без окремої маски для h2 */
+.mo .bp-featured h2.bl-card__title,.mo .bp-featured h2.bl-card__title.in{clip-path:none;animation:none}
 .bp-featured .bl-card__body{padding:var(--space-10)}
 .bp-featured .bl-card__title{font-size:32px;-webkit-line-clamp:5}
 .bp-featured__text{margin:var(--space-4) 0 0;font-size:16px;line-height:var(--line-height-long);color:var(--second-text-color)}
