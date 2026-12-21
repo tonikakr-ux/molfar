@@ -17,6 +17,7 @@
 .au-head > div:first-child{width:241px;flex:none;padding-top:var(--space-3)}
 .au-head > h2{flex:1;margin:0;min-width:0}
 .au-head > h2 > span{color:var(--second-text-color)}
+#au-reasons-title > span{display:block} /* «Час замовити аудит.» — другим рядком */
 .au-head__act{display:flex;gap:var(--space-1);flex:none;align-self:flex-end}
 
 /* ---------- Перший екран: компонент .st з головної, нижчий, з фото аудиту ---------- */
