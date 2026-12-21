@@ -1,0 +1,42 @@
+/* Molfar — «світло вимикається»: коли темна секція (data-pg="dark") доходить до середини екрана,
+   уся сторінка плавно темніє, а коли виходить — знову світлішає. Як на optimism.io.
+   Файл без @layer: фон .page__div задано в sections.css поза шаром, тож перекрити його можна лише так.
+   Вмикає js/theme-scroll.js класом html.ts; без JS і при «менше руху» темні секції мають свій фон, як раніше.
+   Темп «секція» 700 мс, крива --mo-ease. Анімуються кольори — свідомий виняток із правила
+   «лише transform / opacity / clip-path» (див. MOTION_SYSTEM.md). */
+
+@property --pg-bg{syntax:'<color>';inherits:true;initial-value:#f1f1f1}
+@property --pg-ink{syntax:'<color>';inherits:true;initial-value:#272727}
+@property --pg-ink2{syntax:'<color>';inherits:true;initial-value:#57575f}
+
+html.ts{--pg-bg:var(--bg-color);--pg-ink:var(--main-text-color);--pg-ink2:var(--second-text-color)}
+html.ts :is(body,.page__div){background:var(--pg-bg)}
+html.ts-go{
+  transition:--pg-bg var(--mo-section,700ms) var(--mo-ease,cubic-bezier(.7,0,.2,1)),
+             --pg-ink var(--mo-section,700ms) var(--mo-ease,cubic-bezier(.7,0,.2,1)),
+             --pg-ink2 var(--mo-section,700ms) var(--mo-ease,cubic-bezier(.7,0,.2,1));
+}
+html.ts.pg-dark{--pg-bg:#141414;--pg-ink:#ffffff;--pg-ink2:#a1a1a1}
+
+/* темні секції без власного фону — під ними темніє сама сторінка */
+html.ts [data-pg="dark"]{background:transparent!important}
+
+/* світлі сусіди (Про нас, Галузі, Калькулятор): мітки, заголовки й лід інвертуються разом із фоном,
+   щоб край світлої секції, який ще видно, читався на темному. Кнопки й білі картки не чіпаємо. */
+html.ts :is(.about__div,.about__div--v2,.industries__div,.quiz__div) :is(.ey,h2,.about__p){
+  color:var(--pg-ink);--main-text-color:var(--pg-ink);--dark-text-color:var(--pg-ink);--second-text-color:var(--pg-ink2);
+}
+/* лічильник галузей «01 / 08» (≤899) */
+html.ts .ind-cnt b{color:var(--pg-ink)}
+/* статистика «Про нас»: прозорі картки (усі, крім першої білої й тієї, що під курсором) */
+html.ts .ab-hv .ab-stat:not(.about__div--v8):not(:hover){
+  --dark-text-color:var(--pg-ink);--second-text-color:var(--pg-ink2);
+}
+
+/* темні секції: шапка (мітка, заголовок) і рядки кейсів теж ідуть за темою сторінки,
+   щоб у світлому стані їхній край, який уже видно знизу, не був білим на світлому */
+html.ts #v2-services .services__div :is(.ey,h2){color:var(--pg-ink)}
+html.ts #v2-services .services__span{color:var(--pg-ink2)!important}
+html.ts #v2-cases{color:var(--pg-ink)}
+html.ts #v2-cases .pf-head .ey{color:var(--pg-ink)}
+html.ts #v2-cases .pf-h2 span{color:var(--pg-ink2)}
