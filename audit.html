@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="css/ai.css?v=20261204q">
 <link rel="stylesheet" href="css/sections.css?v=20261204q">
 <link rel="stylesheet" href="css/buttons.css?v=20261204q">
-<link rel="stylesheet" href="css/audit.css?v=20261221c">
+<link rel="stylesheet" href="css/audit.css?v=20261221d">
 </head>
 <body class="au-page">
 
@@ -62,76 +62,46 @@
 </div>
 </section>
 
-<!-- ВИДИ АУДИТУ -->
+<!-- ВИДИ АУДИТУ — універсальна сервісна картка (шаблон для сторінок послуг) -->
 <section class="au-audits" id="au-audits" aria-labelledby="au-audits-title">
 <div class="wrap">
-<div class="au-head"><div><span class="ey">Види аудиту</span></div><h2 id="au-audits-title" class="up">Оберіть аудит <span>під вашу задачу.</span></h2><div class="au-head__act"><button type="button" class="au-arrow au-arrow--prev" data-dir="-1" aria-label="Попередні види аудиту" aria-controls="au-rail" aria-disabled="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></button><button type="button" class="au-arrow" data-dir="1" aria-label="Наступні види аудиту" aria-controls="au-rail" aria-disabled="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></button></div></div>
-<div class="au-rail" id="au-rail" role="group" aria-labelledby="au-audits-title" tabindex="0">
-<article class="bl-card au-card" id="audit-seo" aria-labelledby="audit-seo-t" data-mo="rise">
-<span class="bl-card__line" aria-hidden="true"></span>
-<div class="bl-card__body">
-<div class="au-card__top"><span class="au-card__n">/01</span><span class="pf-tag">Безкоштовно</span></div>
-<h3 class="au-card__title" id="audit-seo-t">SEO + AI Search аудит</h3>
-<p class="au-card__desc">Аналізуємо видимість сайту в Google та AI-пошуку.</p>
-<div class="au-card__inc"><span class="au-card__cap">Що входить</span><ul class="au-card__list"><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>SEO-помилки та проблеми індексації</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Позиції за ключовими запитами</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Можливості зростання органічного трафіку</span></li></ul></div>
-<div class="au-card__price"><p class="au-card__amount"><span class="au-card__sum au-card__sum--free">Безкоштовно</span></p><span class="au-card__time">Термін: 2–3 дні</span></div>
-<div class="bl-card__foot"><a href="#" class="bl-btn"><span class="bl-btn__text">Детальніше</span><span class="bl-btn__icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a></div>
-</div>
+<div class="au-head"><div><span class="ey">Види аудиту</span></div><h2 id="au-audits-title" class="up">Оберіть аудит <span>під вашу задачу.</span></h2></div>
+<div class="au-svc-grid" role="list">
+<article class="au-svc" id="audit-seo" role="listitem" aria-labelledby="audit-seo-t">
+<div class="au-svc__vis" aria-hidden="true"><svg viewBox="0 0 240 120" data-id="seo" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="square"><g class="L0"><rect x="40" y="18" width="160" height="26"/><path d="M58 72h70"/><path d="M40 90h8"/><path d="M58 90h110"/><path d="M58 100h80"/></g><g class="L1"><circle class="k" cx="56" cy="31" r="6"/><path class="k" d="m60.5 35.5 5 5"/><path class="k q" d="M76 31h70"/><path class="k" d="M58 62h96"/></g><g class="L2"><path class="af star" d="M186 21c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"/><rect class="af mk" x="40" y="58" width="8" height="8"/></g></svg><span class="au-svc__br"><i></i><i></i><i></i><i></i></span></div>
+<div class="au-svc__txt"><h3 class="au-svc__title" id="audit-seo-t">SEO + AI Search аудит</h3><p class="au-svc__desc">Аналізуємо видимість сайту в Google та AI-пошуку.</p></div>
+<dl class="au-svc__meta"><div class="au-svc__fact au-svc__fact--free"><dt>Вартість</dt><dd>Безкоштовно</dd></div><div class="au-svc__fact"><dt>Термін</dt><dd>від 2 днів</dd></div></dl>
+<a href="#" class="au-svc__more"><span>Детальніше<span class="sr-only"> — SEO + AI Search аудит</span></span><span class="au-svc__go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a>
 </article>
-<article class="bl-card au-card" id="audit-competitors" aria-labelledby="audit-competitors-t" data-mo="rise">
-<span class="bl-card__line" aria-hidden="true"></span>
-<div class="bl-card__body">
-<div class="au-card__top"><span class="au-card__n">/02</span><span class="pf-tag">Безкоштовно</span></div>
-<h3 class="au-card__title" id="audit-competitors-t">Експрес-аналіз конкурентів</h3>
-<p class="au-card__desc">Досліджуємо, як конкуренти залучають клієнтів.</p>
-<div class="au-card__inc"><span class="au-card__cap">Що входить</span><ul class="au-card__list"><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Аналіз 3–5 конкурентів</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Джерела трафіку та пошукові запити</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Ефективні канали просування</span></li></ul></div>
-<div class="au-card__price"><p class="au-card__amount"><span class="au-card__sum au-card__sum--free">Безкоштовно</span></p><span class="au-card__time">Термін: 3–5 днів</span></div>
-<div class="bl-card__foot"><a href="#v2-form" class="bl-btn" data-audit="Експрес-аналіз конкурентів"><span class="bl-btn__text">Замовити аудит</span><span class="bl-btn__icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a></div>
-</div>
+<article class="au-svc" id="audit-competitors" role="listitem" aria-labelledby="audit-competitors-t">
+<div class="au-svc__vis" aria-hidden="true"><svg viewBox="0 0 240 120" data-id="competitors" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="square"><g class="L0"><rect class="bar" x="52" y="64" width="28" height="40"/><rect class="bar" x="96" y="44" width="28" height="60"/><rect class="bar" x="140" y="76" width="28" height="28"/></g><g class="L1"><path class="k" d="M36 104h168"/></g><g class="L2"><path class="a tr" d="M52 52l44-26 44 20 40-24"/><rect class="af mk" x="176" y="18" width="8" height="8"/></g></svg><span class="au-svc__br"><i></i><i></i><i></i><i></i></span></div>
+<div class="au-svc__txt"><h3 class="au-svc__title" id="audit-competitors-t">Експрес-аналіз конкурентів</h3><p class="au-svc__desc">Досліджуємо, як конкуренти залучають клієнтів.</p></div>
+<dl class="au-svc__meta"><div class="au-svc__fact au-svc__fact--free"><dt>Вартість</dt><dd>Безкоштовно</dd></div><div class="au-svc__fact"><dt>Термін</dt><dd>від 3 днів</dd></div></dl>
+<a href="#v2-form" class="au-svc__more" data-audit="Експрес-аналіз конкурентів"><span>Детальніше<span class="sr-only"> — Експрес-аналіз конкурентів</span></span><span class="au-svc__go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a>
 </article>
-<article class="bl-card au-card" id="audit-ux" aria-labelledby="audit-ux-t" data-mo="rise">
-<span class="bl-card__line" aria-hidden="true"></span>
-<div class="bl-card__body">
-<div class="au-card__top"><span class="au-card__n">/03</span></div>
-<h3 class="au-card__title" id="audit-ux-t">UX/UI-аудит</h3>
-<p class="au-card__desc">Оцінюємо зручність сайту та досвід користувачів.</p>
-<div class="au-card__inc"><span class="au-card__cap">Що входить</span><ul class="au-card__list"><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Аналіз ключових сторінок і сценаріїв</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Перевірка мобільної версії</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>UX/UI-проблеми та рекомендації</span></li></ul></div>
-<div class="au-card__price"><p class="au-card__amount"><span class="au-card__from">від</span><span class="au-card__sum">€120</span></p><span class="au-card__time">Термін: 3 дні</span></div>
-<div class="bl-card__foot"><a href="#v2-form" class="bl-btn" data-audit="UX/UI-аудит"><span class="bl-btn__text">Замовити аудит</span><span class="bl-btn__icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a></div>
-</div>
+<article class="au-svc" id="audit-ux" role="listitem" aria-labelledby="audit-ux-t">
+<div class="au-svc__vis" aria-hidden="true"><svg viewBox="0 0 240 120" data-id="ux" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="square"><g class="L0"><path d="M52 19h4M60 19h4M68 19h4"/><rect x="56" y="36" width="128" height="26"/><rect x="56" y="70" width="58" height="28"/><rect class="hit" x="126" y="70" width="58" height="28"/></g><g class="L1"><rect class="k" x="44" y="12" width="152" height="96"/><path class="k" d="M44 26h152"/></g><g class="L2"><path class="a cur" d="m150 82 0 24 7-6 5 10 5-2-5-10 9-1z"/></g></svg><span class="au-svc__br"><i></i><i></i><i></i><i></i></span></div>
+<div class="au-svc__txt"><h3 class="au-svc__title" id="audit-ux-t">UX/UI-аудит</h3><p class="au-svc__desc">Оцінюємо зручність сайту та досвід користувачів.</p></div>
+<dl class="au-svc__meta"><div class="au-svc__fact"><dt>Вартість</dt><dd>від €<span class="au-svc__num" data-to="120">120</span></dd></div><div class="au-svc__fact"><dt>Термін</dt><dd>від 3 днів</dd></div></dl>
+<a href="#v2-form" class="au-svc__more" data-audit="UX/UI-аудит"><span>Детальніше<span class="sr-only"> — UX/UI-аудит</span></span><span class="au-svc__go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a>
 </article>
-<article class="bl-card au-card" id="audit-technical" aria-labelledby="audit-technical-t" data-mo="rise">
-<span class="bl-card__line" aria-hidden="true"></span>
-<div class="bl-card__body">
-<div class="au-card__top"><span class="au-card__n">/04</span></div>
-<h3 class="au-card__title" id="audit-technical-t">Технічний аудит сайту</h3>
-<p class="au-card__desc">Перевіряємо технічний стан і стабільність сайту.</p>
-<div class="au-card__inc"><span class="au-card__cap">Що входить</span><ul class="au-card__list"><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Аналіз коду, CMS і модулів</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Перевірка сервера та бази даних</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Список помилок за пріоритетністю</span></li></ul></div>
-<div class="au-card__price"><p class="au-card__amount"><span class="au-card__from">від</span><span class="au-card__sum">€120</span></p><span class="au-card__time">Термін: 3 дні</span></div>
-<div class="bl-card__foot"><a href="#v2-form" class="bl-btn" data-audit="Технічний аудит сайту"><span class="bl-btn__text">Замовити аудит</span><span class="bl-btn__icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a></div>
-</div>
+<article class="au-svc" id="audit-technical" role="listitem" aria-labelledby="audit-technical-t">
+<div class="au-svc__vis" aria-hidden="true"><svg viewBox="0 0 240 120" data-id="technical" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="square"><g class="L0"><path d="M52 19h4M60 19h4M68 19h4"/><path d="M58 40h40"/><path d="M70 52h64"/><path d="M70 64h48"/><path d="M58 88h30"/></g><g class="L1"><rect class="k" x="44" y="12" width="152" height="96"/><path class="k" d="M44 26h152"/><path class="k lt" d="m160 44-10 10 10 10"/><path class="k rt" d="m174 44 10 10-10 10"/></g><g class="L2"><path class="a err" d="M70 76h80"/><rect class="af mk" x="56" y="72" width="8" height="8"/></g></svg><span class="au-svc__br"><i></i><i></i><i></i><i></i></span></div>
+<div class="au-svc__txt"><h3 class="au-svc__title" id="audit-technical-t">Технічний аудит сайту</h3><p class="au-svc__desc">Перевіряємо технічний стан і стабільність сайту.</p></div>
+<dl class="au-svc__meta"><div class="au-svc__fact"><dt>Вартість</dt><dd>від €<span class="au-svc__num" data-to="120">120</span></dd></div><div class="au-svc__fact"><dt>Термін</dt><dd>від 3 днів</dd></div></dl>
+<a href="#v2-form" class="au-svc__more" data-audit="Технічний аудит сайту"><span>Детальніше<span class="sr-only"> — Технічний аудит сайту</span></span><span class="au-svc__go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a>
 </article>
-<article class="bl-card au-card" id="audit-security" aria-labelledby="audit-security-t" data-mo="rise">
-<span class="bl-card__line" aria-hidden="true"></span>
-<div class="bl-card__body">
-<div class="au-card__top"><span class="au-card__n">/05</span></div>
-<h3 class="au-card__title" id="audit-security-t">Аудит безпеки</h3>
-<p class="au-card__desc">Виявляємо вразливості та ризики для сайту.</p>
-<div class="au-card__inc"><span class="au-card__cap">Що входить</span><ul class="au-card__list"><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Перевірка SQLi, XSS, CSRF, RCE</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Аналіз прав доступу та конфігурацій</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Рекомендації щодо усунення ризиків</span></li></ul></div>
-<div class="au-card__price"><p class="au-card__amount"><span class="au-card__from">від</span><span class="au-card__sum">€290</span></p><span class="au-card__time">Термін: 3 дні</span></div>
-<div class="bl-card__foot"><a href="#v2-form" class="bl-btn" data-audit="Аудит безпеки"><span class="bl-btn__text">Замовити аудит</span><span class="bl-btn__icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a></div>
-</div>
+<article class="au-svc" id="audit-security" role="listitem" aria-labelledby="audit-security-t">
+<div class="au-svc__vis" aria-hidden="true"><svg viewBox="0 0 240 120" data-id="security" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="square"><defs><clipPath id="au-cp-shield"><path d="M120 10 158 24v30c0 26-16 44-38 56-22-12-38-30-38-56V24z"/></clipPath></defs><g class="L0"><path d="M120 22 146 32v22c0 19-11 32-26 41-15-9-26-22-26-41V32z"/></g><g class="L1"><path class="k" d="M120 10 158 24v30c0 26-16 44-38 56-22-12-38-30-38-56V24z"/></g><g class="L2"><g clip-path="url(#au-cp-shield)"><path class="a scan" data-nodraw d="M70 4h100"/></g><g class="kh"><circle class="a" cx="120" cy="52" r="8"/><path class="a" d="M120 60v14"/></g></g></svg><span class="au-svc__br"><i></i><i></i><i></i><i></i></span></div>
+<div class="au-svc__txt"><h3 class="au-svc__title" id="audit-security-t">Аудит безпеки</h3><p class="au-svc__desc">Виявляємо вразливості та ризики для сайту.</p></div>
+<dl class="au-svc__meta"><div class="au-svc__fact"><dt>Вартість</dt><dd>від €<span class="au-svc__num" data-to="290">290</span></dd></div><div class="au-svc__fact"><dt>Термін</dt><dd>від 3 днів</dd></div></dl>
+<a href="#v2-form" class="au-svc__more" data-audit="Аудит безпеки"><span>Детальніше<span class="sr-only"> — Аудит безпеки</span></span><span class="au-svc__go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a>
 </article>
-<article class="bl-card au-card" id="audit-all" aria-labelledby="audit-all-t" data-mo="rise">
-<span class="bl-card__line" aria-hidden="true"></span>
-<div class="bl-card__body">
-<div class="au-card__top"><span class="au-card__n">/06</span><span class="pf-tag">Вигідніше</span></div>
-<h3 class="au-card__title" id="audit-all-t">All-in-One: повний аудит</h3>
-<p class="au-card__desc">Комплексна оцінка сайту за чотирма напрямами.</p>
-<div class="au-card__inc"><span class="au-card__cap">Що входить</span><ul class="au-card__list"><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>SEO та аналіз конкурентів</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>UX/UI та технічний аудит</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Єдиний звіт із пріоритетами</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"></path></svg><span>Знижка 10% на пакет</span></li></ul></div>
-<div class="au-card__price"><p class="au-card__amount"><span class="au-card__from">від</span><span class="au-card__sum">€475</span></p><span class="au-card__time">Термін: 7 днів</span></div>
-<div class="bl-card__foot"><a href="#v2-form" class="bl-btn" data-audit="All-in-One: повний аудит"><span class="bl-btn__text">Замовити аудит</span><span class="bl-btn__icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a></div>
-</div>
+<article class="au-svc" id="audit-all" role="listitem" aria-labelledby="audit-all-t">
+<div class="au-svc__vis" aria-hidden="true"><svg viewBox="0 0 240 120" data-id="all" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="square"><g class="L1"><g class="t"><rect x="56" y="12" width="60" height="44"/><circle class="k" cx="83" cy="31" r="6"/><path class="k" d="m87.5 35.5 5 5"/></g><g class="t"><rect x="124" y="12" width="60" height="44"/><path class="k" d="M140 46V34M152 46V26M164 46V38"/></g><g class="t"><rect x="56" y="64" width="60" height="44"/><path class="k" d="m78 76 0 20 6-5 4 8 4-2-4-8 8-1z"/></g><g class="t"><rect x="124" y="64" width="60" height="44"/><path class="k" d="m146 78-6 8 6 8M162 78l6 8-6 8"/></g></g><g class="L2"><rect class="a fr" x="48" y="4" width="144" height="112"/></g></svg><span class="au-svc__br"><i></i><i></i><i></i><i></i></span></div>
+<div class="au-svc__txt"><h3 class="au-svc__title" id="audit-all-t">All-in-One: повний аудит</h3><p class="au-svc__desc">Комплексна оцінка сайту за чотирма напрямами.</p></div>
+<dl class="au-svc__meta"><div class="au-svc__fact"><dt>Вартість</dt><dd>від €<span class="au-svc__num" data-to="475">475</span></dd></div><div class="au-svc__fact"><dt>Термін</dt><dd>від 7 днів</dd></div></dl>
+<a href="#v2-form" class="au-svc__more" data-audit="All-in-One: повний аудит"><span>Детальніше<span class="sr-only"> — All-in-One: повний аудит</span></span><span class="au-svc__go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a>
 </article>
 </div>
 </div>
@@ -250,7 +220,7 @@
 <script src="js/motion.js?v=20261202a"></script>
 <script src="js/menu.js?v=20261204a"></script>
 <script src="js/ai.js?v=20261221a"></script>
-<script src="js/audit.js?v=20261221c"></script>
+<script src="js/audit.js?v=20261221d"></script>
 <div class="ai-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
