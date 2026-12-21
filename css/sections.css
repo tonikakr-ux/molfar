@@ -78,9 +78,9 @@
 .services__srv-wrap--v6{--i:5;grid-row:6 / -1}
 .services__srv-wrap--v7{--i:6;grid-row:7 / -1}
 .services__srv-spacer{grid-row:8}
-.cases__pf{order:40}
+.cases__pf{order:60}
 .cases__pf-more{font-size:12px}
-.industries__section{order:60;padding-top:var(--space-30);padding-bottom:var(--space-30);overflow:hidden}
+.industries__section{order:40;padding-top:var(--space-30);padding-bottom:var(--space-30);overflow:hidden}
 .industries__wrap{display:flex;flex-direction:column;gap:var(--space-15)}
 .industries__div{display:flex;align-items:flex-start;gap:var(--space-5)}
 .industries__div--v2{width:300px;flex:none;padding-top:var(--space-3)}
