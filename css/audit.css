@@ -45,7 +45,7 @@
 @layer site{
   html body .st.au-hero{height:560px!important}
   html body .st.au-hero > div.au-hero__txt{left:var(--pad-x)!important;right:var(--pad-x)!important;bottom:var(--space-16)!important;width:auto!important;max-width:760px}
-  html body .st.au-hero h1{width:auto!important}
+  html body .st.au-hero h1{width:auto!important;font-size:64px!important;letter-spacing:-2px} /* більший H1 сторінки аудиту (21.12.2026): 64 / 40 на мобайлі */
   @media (max-width:1023px){
     html body .st.au-hero{height:520px!important}
   }
@@ -54,6 +54,7 @@
     html body .st.au-hero > div.au-hero__txt{left:auto!important;right:auto!important;bottom:auto!important;max-width:none}
     html body .au-hero .hero__sh{background:linear-gradient(180deg,var(--overlay-dark-20) 0,var(--overlay-dark-90) 65%)!important}
     html body .au-hero .split{align-self:stretch}
+    html body .st.au-hero h1{font-size:40px!important;letter-spacing:-1.4px}
   }
 }
 
