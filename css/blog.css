@@ -115,28 +115,47 @@
 }
 @media (prefers-reduced-motion:reduce){.bp-ask__go,.bp-filter a,.bp-filter a::after,.bp-pager__a,.bp-sub__a{transition:none}}
 
-/* ---------- Відкриття статті: «квадрат → дужки → фото» (js/article-open.js) ----------
-   Шар поверх сторінки: фото картки, затемнення, дві дужки, червона лінія. Рухом керує скрипт. */
-.ao{position:fixed;inset:0;z-index:2000;overflow:hidden;contain:strict;cursor:progress}
-.ao__bg{position:absolute;inset:0;background:var(--dark-bg-color)}
-.ao__ph{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
-.ao__ph img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
-.ao__sh{position:absolute;inset:0;background:var(--dark-bg-color);opacity:.4}
-.ao__b{position:absolute;left:0;top:0;width:28px;height:112px;box-sizing:border-box;border:4px solid var(--inverse-text-color);will-change:transform,clip-path}
-.ao__b--l{border-right:0}
-.ao__b--r{border-left:0}
-.ao__b i{position:absolute;inset:-4px;background:var(--main-color)}
-.ao__b--l i{transform-origin:left}
-.ao__b--r i{transform-origin:right}
-.ao__ln{position:absolute;left:0;top:0;width:100%;height:2px;background:var(--main-color);transform-origin:left}
-@media (max-width:767px){.ao__b{width:20px;height:80px}}
+/* ---------- Відкриття статті: фото в дужках переїжджає в статтю (js/article-open.js) ---------- */
+/* дужки на фото: наведення, фокус або дотик; розходяться від центру до країв */
+.ao-b{position:absolute;top:50%;width:12px;height:48px;margin-top:-24px;box-sizing:border-box;border:3px solid var(--inverse-text-color);opacity:0;pointer-events:none;transition:left .45s var(--mo-ease),right .45s var(--mo-ease),opacity .25s var(--mo-out)}
+.ao-b--l{left:calc(50% - 16px);border-right:0}
+.ao-b--r{right:calc(50% - 16px);border-left:0}
+.bl-card:focus-within .ao-b,.is-open .ao-b,.ar-cover .ao-b{opacity:1}
+.bl-card:focus-within .ao-b--l,.is-open .ao-b--l,.ar-cover .ao-b--l{left:var(--space-5)}
+.bl-card:focus-within .ao-b--r,.is-open .ao-b--r,.ar-cover .ao-b--r{right:var(--space-5)}
+@media (hover:hover) and (pointer:fine){
+  .bl-card:hover .ao-b{opacity:1}
+  .bl-card:hover .ao-b--l{left:var(--space-5)}
+  .bl-card:hover .ao-b--r{right:var(--space-5)}
+}
+@media (max-width:767px){.ao-b{width:10px;height:36px;margin-top:-18px}}
+@media (min-width:768px){.ar-cover .ao-b--l{left:var(--space-10)}.ar-cover .ao-b--r{right:var(--space-10)}}
+/* в обкладинці дужки трохи більші: браузер тоді рухає їх в одному потоці з фото, без відставання */
+.ar-cover .ao-b{width:14px;height:56px;margin-top:-28px}
+@media (max-width:767px){.ar-cover .ao-b{width:12px;height:42px;margin-top:-21px}}
+.bl-card__link{-webkit-tap-highlight-color:transparent}
+/* фото вже на місці: дужки гаснуть, червона лінія згортається */
+.ar-cover{position:relative}
+.ar-cover .ao-ln{position:absolute;left:0;right:0;top:0;height:2px;background:var(--main-color);transform-origin:left;visibility:hidden}
+.ar-cover.is-landed .ao-b{opacity:0;transition-duration:.45s}
+.ar-cover.is-landed .ao-ln{visibility:visible;transform:scaleX(0);transition:transform .6s var(--mo-ease)}
+@media (prefers-reduced-motion:reduce){.ao-b{transition:none}}
+
+/* перехід між сторінками: лише від картки до статті, решту скрипт пропускає */
+@view-transition{navigation:auto}
+@keyframes aoShow{from{opacity:0}}
+@keyframes aoHide{to{opacity:0}}
+::view-transition{background:var(--dark-bg-color)}
+::view-transition-old(root){animation:aoHide .4s var(--mo-out) both;mix-blend-mode:normal}
+::view-transition-new(root){animation:aoShow .5s .35s var(--mo-out) both;mix-blend-mode:normal}
+::view-transition-group(ar-photo),::view-transition-group(ar-br-l),::view-transition-group(ar-br-r){animation-duration:.85s;animation-timing-function:var(--mo-ease)}
+::view-transition-group(ar-photo){overflow:clip}
+::view-transition-old(ar-photo),::view-transition-new(ar-photo){width:100%;height:100%;object-fit:cover;object-position:50% 35%;mix-blend-mode:normal}
+::view-transition-old(ar-photo){animation:none}
+::view-transition-new(ar-photo){animation:aoShow .3s .45s linear both}
+::view-transition-old(ar-br-l),::view-transition-old(ar-br-r){animation:none;display:none}
+::view-transition-new(ar-br-l),::view-transition-new(ar-br-r){animation:none}
 @layer site{
-  /* поки фото на весь екран, перший екран статті чекає; далі заголовок і теги з'являються по черзі */
-  html.ao-wait.mo .st.ar-hero h1.in{animation:none!important;clip-path:inset(100% 0 0 0)}
-  html.ao-in.mo .st.ar-hero h1.in{animation:moUp var(--mo-section) var(--mo-ease) .3s both!important}
-  html.ao-wait .st.ar-hero :is(.ar-crumbs,.ar-tags > li){opacity:0}
-  html.ao-in .st.ar-hero :is(.ar-crumbs,.ar-tags > li){animation:moRise var(--mo-section) var(--mo-ease) both!important}
-  html.ao-in .st.ar-hero .ar-crumbs{animation-delay:.1s!important}
-  html.ao-in .st.ar-hero .ar-tags > li{animation-delay:calc(.45s + var(--i,0) * 70ms)!important}
-  .ar-tags > li:nth-child(2){--i:1}.ar-tags > li:nth-child(3){--i:2}.ar-tags > li:nth-child(4){--i:3}.ar-tags > li:nth-child(5){--i:4}
+  /* стаття проявляється готовою, без окремої появи заголовка */
+  html.ao-in.mo .st.ar-hero h1,html.ao-in.mo .st.ar-hero h1.in{animation:none!important;clip-path:none!important}
 }

@@ -11,6 +11,11 @@ QUOTE = '<svg width="24" height="20" viewBox="0 0 24 20" fill="currentColor"><pa
 PERSON = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2"></circle><path d="M4.5 19.5v-2.5c2-1.6 4.6-2.5 7.5-2.5s5.5.9 7.5 2.5v2.5z" fill="none" stroke="currentColor" stroke-width="1.2"></path></svg>'
 
 
+def glue(html):
+    """Короткі слова («з», «і», «чи») не лишаються наприкінці рядка."""
+    return re.sub(r"(?<![\w&;])(\w{1,2}) (?=\S)", r"\1&nbsp;", html)
+
+
 def slugify(text):
     s = "".join(TR.get(ch, ch) for ch in text.lower())
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:60].strip("-") or "rozdil"
@@ -19,8 +24,8 @@ def slugify(text):
 class Article:
     """Розбирає текст і накопичує: toc — заголовки H2, faq — пари питання/відповідь, images — шляхи фото."""
 
-    def __init__(self, text, up, root, split):
-        self.up, self.root, self.split = up, root, split
+    def __init__(self, text, up, root, split, manager="", cta=None):
+        self.up, self.root, self.split, self.manager, self.cta = up, root, split, manager, cta or {}
         self.toc, self.faq, self.images, self.errors, self.ids = [], [], [], [], set()
         self.words = len(re.findall(r"\w+", text))
         self.html = self.blocks(text.replace("\r\n", "\n").split("\n"))
@@ -142,8 +147,11 @@ class Article:
         return f'<div class="ar-opt" data-mo="rise"><h3 id="{hid}">{self.inline(arg)}</h3>{part("Переваги", plus, "p")}{part("Обмеження", minus, "m")}{f"<p class={chr(34)}ar-opt__fit{chr(34)}>{self.inline(fit)}</p>" if fit else ""}</div><!--/opt-->'
 
     def b_cta(self, arg, body):
-        title, _, btn = arg.partition("|")
-        return f'<aside class="ar-cta" aria-label="Зв’язатися з Molfar" data-mo="rise"><div><p class="ar-cta__t up">{self.inline(title)}</p>\n{self.blocks(body)}</div>{self.split(btn.strip() or "Обговорити проєкт", "light")}</aside>'
+        """Без тексту — універсальна плашка з content.json («cta»); свій заголовок, текст і кнопка її перекривають."""
+        title, _, btn = (x.strip() for x in arg.partition("|"))
+        title, btn = title or self.cta["title"], btn or self.cta["button"]
+        if not any(x.strip() for x in body): body = self.cta["text"]
+        return f'<aside class="ar-cta" aria-label="Зв’язатися з Molfar" data-mo="rise">{self.manager}<div class="ar-cta__txt"><p class="ar-cta__t up">{glue(self.inline(title))}</p>\n<div class="ar-cta__b">{self.blocks(body)}</div>{self.split(btn, "light")}</div></aside>'
 
     def b_faq(self, arg, body):
         items = []
