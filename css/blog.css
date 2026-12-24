@@ -128,8 +128,6 @@
 .ao__b i{position:absolute;inset:-4px;background:var(--main-color)}
 .ao__b--l i{transform-origin:left}
 .ao__b--r i{transform-origin:right}
-.ao__wr{position:absolute;inset:0}
-.ao__wr.is-line{filter:drop-shadow(0 -2px 0 var(--main-color))}
 .ao__ln{position:absolute;left:0;top:0;width:100%;height:2px;background:var(--main-color);transform-origin:left}
 @media (max-width:767px){.ao__b{width:20px;height:80px}}
 @layer site{
