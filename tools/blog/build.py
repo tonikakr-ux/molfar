@@ -249,7 +249,6 @@ def page(path, info, items, crumbs, heading, cat=None, tag=None, pinned=None):
             coll["mainEntity"] = {"@type": "ItemList", "itemListElement": [
                 {"@type": "ListItem", "position": i, "url": f"{SITE}/blog/{a['slug']}/", "name": a["title"]} for i, a in enumerate(live, 1)]}
         header = site_header(up)
-        lead = f'<p class="au-hero__lead">{info["lead"]}</p>' if n == 1 else ""
         feat = ""
         if pinned and n == 1:
             feat = f'''<section class="bp-pin" aria-label="Закріплена стаття">
@@ -258,11 +257,10 @@ def page(path, info, items, crumbs, heading, cat=None, tag=None, pinned=None):
 '''
         more = ' data-more="6"' if len(chunk) > 6 else ""
         body = head(title, desc, url, robots, [crumb_ld, ld(coll)], up, "bp-page") + f'''
-<!-- ПЕРШИЙ ЕКРАН: крихти, H1, вступ, поле AI-агента (компонент хабу .st.au-hero) -->
+<!-- ПЕРШИЙ ЕКРАН: крихти, H1, поле AI-агента (компонент хабу .st.au-hero) -->
 <div class="st hero__st au-hero bp-hero">{relink(HERO, up)[0]}<div class="st-hd hero__st-hd">{header}</div><div class="hero__div pos-b76 au-hero__txt">
 <nav aria-label="Навігаційний шлях"><ol class="au-hero__crumbs">{crumbs_html}</ol></nav>
 <h1 class="hero__h1 t-upper">{D["blog"]["h1"][0]} <span class="hero__span">{D["blog"]["h1"][1]}</span></h1>
-{lead}
 <form class="bp-ask" role="search" data-ai-ask><span class="bp-ask__ic">{STAR}</span><input class="bp-ask__in" type="search" name="q" autocomplete="off" maxlength="300" aria-label="Запитання до AI-агента Molfar" placeholder="Запитайте AI-агента" data-placeholder-wide="Запитайте AI-агента: яка CRM мені підійде?"><button class="bp-ask__go" type="submit" aria-label="Запитати AI-агента">{icon(24, CHEV)}</button></form>
 </div></div>
 
