@@ -14,7 +14,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
-from blocks import Article, PERSON
+from blocks import Article, PERSON, glue
 
 ROOT = Path(__file__).resolve().parents[2]
 D = json.loads((ROOT / "tools/blog/content.json").read_text(encoding="utf-8"))
@@ -25,7 +25,7 @@ TYPES = D["types"]
 AUTHORS = D["authors"]
 ALL = D["articles"]
 ARTS = [a for a in ALL if not a.get("unlisted")]  # unlisted — сторінка є, у списках немає
-VER = "20261224e"
+VER = "20261224g"
 MAIN = "20261202-1100"
 PLACEHOLDER = "placeholder"
 
@@ -97,7 +97,7 @@ def relink(html, up):
 
 def cover(a, up, eager):
     c = a["cover"]; load = "" if eager else ' loading="lazy"'
-    return f'<div class="bl-card__img" data-mo="photo"><img src="{up}{c["src"]}" alt="{escape(c["alt"])}" width="{c["width"]}" height="{c["height"]}"{load} decoding="async"></div>'
+    return f'<div class="bl-card__img" data-mo="photo"><img src="{up}{c["src"]}" alt="{escape(c["alt"])}" width="{c["width"]}" height="{c["height"]}"{load} decoding="async"><span class="ao-sq" aria-hidden="true"><i></i><i></i></span></div>'
 
 
 def day(iso):
@@ -204,7 +204,8 @@ def head(title, desc, url, robots, data, up, body_class, og_type="website", extr
 {extra}{chr(10).join(data)}
 {BOOT}
 {chr(10).join(relink(s, up)[0] for s in STYLES)}
-<link rel="stylesheet" href="{up}css/blog.css?v={VER}">{f'{chr(10)}<link rel="stylesheet" href="{up}css/{css}?v={VER}">' if css else ""}
+<link rel="stylesheet" href="{up}css/blog.css?v={VER}">{f'{chr(10)}<link rel="stylesheet" href="{up}css/{css}?v={VER}">{chr(10)}<link rel="expect" href="#ar-cover" blocking="render">' if css else ""}
+<script type="speculationrules">{{"prefetch":[{{"where":{{"selector_matches":".bl-card__link"}},"eagerness":"moderate"}}]}}</script>
 </head>
 <body class="au-page {body_class}">
 
@@ -326,8 +327,7 @@ def manager(up):
 
 def heading_text(t):
     """H1: слово з дефісом і короткі слова («і», «чи», «в») не відриваються від сусідів."""
-    t = re.sub(r"(?<=\w)-(?=\w)", "-&#8288;", escape(t))
-    return re.sub(r"(?<![\w&;])(\w{1,2}) (?=\S)", "\\1&nbsp;", t)
+    return glue(re.sub(r"(?<=\w)-(?=\w)", "-&#8288;", escape(t)))
 
 
 def author_card(who, name, up):
@@ -395,7 +395,7 @@ def article(a):
 </ol></details></nav>
 '''
     html = head(title, a["description"], url, robots, lds, up, "bp-page ar-page", "article", og, "article.css") + f'''
-<!-- Перехід із картки: має виконатися до першого кадру, тому тут, а не в кінці сторінки -->
+<!-- Перехід із картки: обробник потрібен до першого кадру, тому тут, а не в кінці сторінки -->
 <script src="{up}js/article-open.js?v={VER}"></script>
 <!-- ПЕРШИЙ ЕКРАН: крихти, H1, теги (рубрика, автор, дата, час читання), нижче фото на всю ширину -->
 <div class="st hero__st ar-hero"><div class="st-hd hero__st-hd">{site_header(up)}</div>
@@ -404,7 +404,7 @@ def article(a):
 <h1 class="hero__h1 t-upper" id="ar-title">{heading_text(a["title"])}</h1>
 <ul class="ar-tags" aria-label="Про статтю"><li><span class="ar-tags__l">Рубрика</span>{label}</li><li><span class="ar-tags__l">Автор</span><span class="ar-tag ar-tag--who">{ava}{name}</span></li>{dates}</ul>
 </div>
-<div class="ar-cover"><img src="{up}{a["cover"]["src"]}" alt="{escape(a["cover"]["alt"])}" width="{a["cover"]["width"]}" height="{a["cover"]["height"]}" fetchpriority="high" decoding="async"></div>
+<div class="ar-cover" id="ar-cover"><img src="{up}{a["cover"]["src"]}" alt="{escape(a["cover"]["alt"])}" width="{a["cover"]["width"]}" height="{a["cover"]["height"]}" fetchpriority="high" decoding="async"></div>
 </div>
 
 <!-- Мобільна панель і бокові дії — без змін -->

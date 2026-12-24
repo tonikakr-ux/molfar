@@ -37,15 +37,17 @@
 <link rel="stylesheet" href="../../css/sections.css?v=20261222a">
 <link rel="stylesheet" href="../../css/buttons.css?v=20261204q">
 <link rel="stylesheet" href="../../css/audit.css?v=20261221f">
-<link rel="stylesheet" href="../../css/blog.css?v=20261224e">
-<link rel="stylesheet" href="../../css/article.css?v=20261224e">
+<link rel="stylesheet" href="../../css/blog.css?v=20261224g">
+<link rel="stylesheet" href="../../css/article.css?v=20261224g">
+<link rel="expect" href="#ar-cover" blocking="render">
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".bl-card__link"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="au-page bp-page ar-page">
 
 <div class="page__div">
 
-<!-- Перехід із картки: має виконатися до першого кадру, тому тут, а не в кінці сторінки -->
-<script src="../../js/article-open.js?v=20261224e"></script>
+<!-- Перехід із картки: обробник потрібен до першого кадру, тому тут, а не в кінці сторінки -->
+<script src="../../js/article-open.js?v=20261224g"></script>
 <!-- ПЕРШИЙ ЕКРАН: крихти, H1, теги (рубрика, автор, дата, час читання), нижче фото на всю ширину -->
 <div class="st hero__st ar-hero"><div class="st-hd hero__st-hd"><header class="header__header">
 <a class="header__a" href="../../index.html"><img class="header__img" src="../../img/logo-white.png" alt="Molfar — на головну" width="195" height="40"></a>
@@ -64,7 +66,7 @@
 <h1 class="hero__h1 t-upper" id="ar-title">Три нові кейси Molfar: завод, логістика й&nbsp;інтеграція магазину з&nbsp;обліком</h1>
 <ul class="ar-tags" aria-label="Про статтю"><li><span class="ar-tags__l">Рубрика</span><a class="ar-tag ar-tag--cat" href="../../blog/news/">Новини</a></li><li><span class="ar-tags__l">Автор</span><span class="ar-tag ar-tag--who"><span class="ar-ava"><img src="../../img/manager.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>Андрій Фомичов</span></li><li><span class="ar-tags__l">Опубліковано</span><span class="ar-tag"><time datetime="2026-09-30">30.09.2026</time></span></li><li><span class="ar-tags__l">Читання</span><span class="ar-tag">2 хв<span class="ar-tag__x">&nbsp;читання</span></span></li></ul>
 </div>
-<div class="ar-cover"><img src="../../img/hero-meeting.jpg" alt="Доповідач виступає перед командою" width="1358" height="736" fetchpriority="high" decoding="async"></div>
+<div class="ar-cover" id="ar-cover"><img src="../../img/hero-meeting.jpg" alt="Доповідач виступає перед командою" width="1358" height="736" fetchpriority="high" decoding="async"></div>
 </div>
 
 <!-- Мобільна панель і бокові дії — без змін -->
@@ -111,8 +113,8 @@
 <p>Ми пов’язали сайт із BAS через REST API, оновили картки товарів і впорядкували категорії та фільтри.</p>
 <div class="ar-note ar-note--info" role="note" data-mo="rise"><p class="ar-note__t"><span class="ey">Що спільного в цих проєктах</span></p>
 <p>В усіх трьох сайт перестає бути вітриною й бере на себе частину роботи: пояснює, рахує або передає дані.</p></div>
-<aside class="ar-cta" aria-label="Зв’язатися з Molfar" data-mo="rise"><div><p class="ar-cta__t up">Плануєте щось схоже?</p>
-<p>Розкажіть про задачу — підкажемо, який підхід підійде вам.</p></div><a href="../../index.html#v2-form" class="split light"><span class="l">Обговорити проєкт</span><span class="t"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a></aside>
+<aside class="ar-cta" aria-label="Зв’язатися з Molfar" data-mo="rise"><div class="ar-cta__txt"><p class="ar-cta__t up">Плануєте щось схоже?</p>
+<p>Розкажіть про задачу — підкажемо, який підхід підійде вам.</p></div><a class="ar-cta__go" href="../../index.html#v2-form"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg><span>Обговорити проєкт</span></a></aside>
 <div class="ar-src"><p class="ar-src__t">Першоджерело</p>
 <ul>
 <li><a href="https://molfar.net/uk/article/tri-novi-kejsi-bagatomovnij-sajt-sebenevogo-zavodu-novij-sajt-logisticnoi-kompanii-ta-integracia-magazinu-z-bas" target="_blank" rel="noopener">Три нові кейси</a>, Molfar, 30.09.2026</li>
@@ -130,7 +132,7 @@
 <div class="bp-grid">
 <article class="bl-card" data-mo="rise">
 <span class="bl-card__line" aria-hidden="true"></span>
-<div class="bl-card__img" data-mo="photo"><img src="../../img/audit/process-team.webp" alt="Команда за столом обговорює проєкт біля ноутбука" width="1152" height="864" loading="lazy" decoding="async"></div>
+<div class="bl-card__img" data-mo="photo"><img src="../../img/audit/process-team.webp" alt="Команда за столом обговорює проєкт біля ноутбука" width="1152" height="864" loading="lazy" decoding="async"><span class="ao-sq" aria-hidden="true"><i></i><i></i></span></div>
 <div class="bl-card__body">
 <div class="bl-card__meta"><span>Гайди</span><span aria-hidden="true">·</span><time datetime="2026-12-21">21.12.2026</time><span aria-hidden="true">·</span><span>4 хв</span></div>
 <h3 class="bl-card__title"><a href="../../blog/shcho-take-crm-systema/" class="bl-card__link"><span>Що таке CRM-система і коли вона потрібна бізнесу</span></a></h3>
@@ -139,7 +141,7 @@
 </article>
 <article class="bl-card" data-mo="rise">
 <span class="bl-card__line" aria-hidden="true"></span>
-<div class="bl-card__img" data-mo="photo"><img src="../../img/svc-analytics-2-bw.jpg" alt="Робочий стіл із ноутбуком, кавою та документами" width="1199" height="800" loading="lazy" decoding="async"></div>
+<div class="bl-card__img" data-mo="photo"><img src="../../img/svc-analytics-2-bw.jpg" alt="Робочий стіл із ноутбуком, кавою та документами" width="1199" height="800" loading="lazy" decoding="async"><span class="ao-sq" aria-hidden="true"><i></i><i></i></span></div>
 <div class="bl-card__body">
 <div class="bl-card__meta"><span>Порівняння</span><span aria-hidden="true">·</span><time datetime="2026-12-21">21.12.2026</time><span aria-hidden="true">·</span><span>3 хв</span></div>
 <h3 class="bl-card__title"><a href="../../blog/shcho-take-crm-systema/" class="bl-card__link"><span>Готова CRM чи власна розробка: що обрати</span></a></h3>
@@ -148,7 +150,7 @@
 </article>
 <article class="bl-card" data-mo="rise">
 <span class="bl-card__line" aria-hidden="true"></span>
-<div class="bl-card__img" data-mo="photo"><img src="../../img/blog/furniture.webp" alt="Столярний цех із заготовками меблів" width="1080" height="810" loading="lazy" decoding="async"></div>
+<div class="bl-card__img" data-mo="photo"><img src="../../img/blog/furniture.webp" alt="Столярний цех із заготовками меблів" width="1080" height="810" loading="lazy" decoding="async"><span class="ao-sq" aria-hidden="true"><i></i><i></i></span></div>
 <div class="bl-card__body">
 <div class="bl-card__meta"><span>Кейси</span><span aria-hidden="true">·</span><time datetime="2026-12-21">21.12.2026</time><span aria-hidden="true">·</span><span>2 хв</span></div>
 <h3 class="bl-card__title"><a href="../../blog/shcho-take-crm-systema/" class="bl-card__link"><span>Кейс «РОСТ»: B2B-портал для меблевих плит і фасадів</span></a></h3>
@@ -184,8 +186,8 @@
 <script src="../../js/motion.js?v=20261202a"></script>
 <script src="../../js/menu.js?v=20261204a"></script>
 <script src="../../js/ai.js?v=20261221c"></script>
-<script src="../../js/blog.js?v=20261224e"></script>
-<script src="../../js/article.js?v=20261224e"></script>
+<script src="../../js/blog.js?v=20261224g"></script>
+<script src="../../js/article.js?v=20261224g"></script>
 <div class="ai-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
