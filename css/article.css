@@ -171,7 +171,9 @@
 .ar-body .ar-cta__t{margin:0;font-size:48px;line-height:var(--line-height-base);letter-spacing:-1.2px;color:var(--inverse-text-color);text-wrap:balance}
 .ar-cta__b{max-width:480px;font-size:18px;color:var(--gray-86-text-color)}
 .ar-cta__b ul:not([class]){gap:var(--space-2);margin:0}
-.ar-cta .split{margin-top:auto}
+/* кнопка на всю ширину правої частини; висота — L з дизайн-системи (60, мобайл 56, ≤359 — 48) */
+.ar-cta .split{width:100%;margin-top:auto}
+.ar-cta .split .l{flex:1}
 
 /* FAQ — компонент сайту */
 .ar-faq{background:var(--card-bg-color)}
@@ -277,8 +279,6 @@
   .ar-cta__who > img{height:auto;min-height:0;aspect-ratio:6 / 5}
   .ar-cta__txt{gap:var(--space-5);padding:var(--space-8) var(--space-5) var(--space-5)}
   .ar-cta__b{font-size:16px}
-  .ar-cta .split{width:100%}
-  .ar-cta .split .l{flex:1}
   .ar-author{grid-template-columns:96px minmax(0,1fr);gap:var(--space-5);padding:var(--space-5)}
   .ar-author__soc{grid-column:2;grid-row:1;justify-self:end}
   .ar-author__txt{grid-column:1 / -1}

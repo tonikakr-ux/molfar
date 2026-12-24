@@ -25,7 +25,7 @@ TYPES = D["types"]
 AUTHORS = D["authors"]
 ALL = D["articles"]
 ARTS = [a for a in ALL if not a.get("unlisted")]  # unlisted — сторінка є, у списках немає
-VER = "20261224m"
+VER = "20261224n"
 MAIN = "20261202-1100"
 PLACEHOLDER = "placeholder"
 
