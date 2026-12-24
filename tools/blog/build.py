@@ -25,7 +25,7 @@ TYPES = D["types"]
 AUTHORS = D["authors"]
 ALL = D["articles"]
 ARTS = [a for a in ALL if not a.get("unlisted")]  # unlisted — сторінка є, у списках немає
-VER = "20261224a"
+VER = "20261224b"
 MAIN = "20261202-1100"
 PLACEHOLDER = "placeholder"
 
@@ -40,7 +40,7 @@ def check():
         err += [f"невідомий тег: {t}" for t in a["tags"] if t not in TAGS]
         if not (ROOT / a["cover"]["src"]).exists(): err.append(f"немає фото {a['cover']['src']}")
         if a["status"] == PLACEHOLDER: continue
-        for k in ("slug", "lead", "description", "author") + (("date",) if a["status"] == "published" else ()):
+        for k in ("slug", "description", "author") + (("date",) if a["status"] == "published" else ()):
             if not a.get(k): err.append(f"«{a['title']}»: немає {k}")
         for k in ("date", "modified"):
             if a.get(k) and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a[k]): err.append(f"«{a['title']}»: {k} має бути РРРР-ММ-ДД")
@@ -324,6 +324,12 @@ def manager(up):
 </aside>'''
 
 
+def heading_text(t):
+    """H1: слово з дефісом і короткі слова («і», «чи», «в») не відриваються від сусідів."""
+    t = re.sub(r"(?<=\w)-(?=\w)", "-&#8288;", escape(t))
+    return re.sub(r"(?<![\w&;])(\w{1,2}) (?=\S)", "\\1&nbsp;", t)
+
+
 def author_card(who, name, up):
     """Плашка автора: фото, ім'я, посада, опис; у правому куті — соцмережі (адреса «#» — заглушка)."""
     photo = f'<img src="{up}{who["photo"]}" alt="{escape(who["name"])}" width="160" height="160" loading="lazy" decoding="async">' if who.get("photo") else PERSON
@@ -349,7 +355,8 @@ def article(a):
     title = a.get("seo_title") or f"{a['title']} | Molfar"
     crumbs = [("Блог", "blog/")] + ([(cat["name"], f"blog/{a['category']}/")] if cat else []) + [(a["title"], rel)]
     crumb_ld, crumbs_html = breadcrumbs(crumbs, up)
-    crumbs_html = crumbs_html.rsplit('<li aria-hidden="true">', 1)[0]  # назва статті є в H1, у крихтах не повторюємо
+    crumbs_html = crumbs_html.split('<li aria-hidden="true">')
+    crumbs_html = '<li aria-hidden="true">'.join(crumbs_html[:2])  # назва статті є в H1, рубрика — у тегах
     robots = ('<!-- Чернетка: noindex, поки в content.json не стане status "published" -->\n<meta name="robots" content="noindex, nofollow">' if demo else
               '<!-- Макет закрито від індексації, як і решту сайту. Після запуску сайту — прибрати цей рядок -->\n<meta name="robots" content="noindex, nofollow">')
     org = {"@type": "Organization", "name": "Molfar", "url": f"{SITE}/"}
@@ -363,14 +370,15 @@ def article(a):
     data.update({**({"datePublished": pub} if pub else {}), "dateModified": mod, "wordCount": art.words,
                  "author": {"@type": person, "name": who["name"], **({"jobTitle": who["role"]} if who.get("role") and person == "Person" else {}), **({"url": who["url"]} if who.get("url") else {})}})
     og += (f'<meta property="article:published_time" content="{pub}">\n' if pub else "") + f'<meta property="article:modified_time" content="{mod}">\n<meta property="article:section" content="{escape(kind["name"])}">\n'
-    dates = (f"<div><dt>Опубліковано</dt><dd>{day(pub)}</dd></div>" if pub else "") + (f"<div><dt>Оновлено</dt><dd>{day(mod)}</dd></div>" if mod != pub else "") + f"<div><dt>Читання</dt><dd>{read_time(a)} хв</dd></div>"
+    tag = lambda label, val: f'<li><span class="ar-tags__l">{label}</span><span class="ar-tag">{val}</span></li>'
+    dates = (tag("Опубліковано", day(pub)) if pub else "") + (tag("Оновлено", ('<span class="ar-tag__x">оновлено&nbsp;</span>' if pub else "") + day(mod)) if mod != pub else "") + tag("Читання", f'{read_time(a)} хв<span class="ar-tag__x">&nbsp;читання</span>')
     if art.faq:
         lds.append(ld({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in art.faq]}))
     lds.insert(1, ld(data))
 
     ava = f'<span class="ar-ava"><img src="{up}{who["photo"]}" alt="" width="48" height="48" loading="lazy" decoding="async"></span>' if who.get("photo") else f'<span class="ar-ava">{PERSON}</span>'
     name = f'<a href="{escape(who["url"])}" rel="author">{escape(who["name"])}</a>' if who.get("url") else escape(who["name"])
-    label = f'<a class="ar-cat" href="{up}blog/{a["category"]}/">{kind["name"]}</a>' if cat else f'<span class="ar-cat">{kind["name"]}</span>'
+    label = f'<a class="ar-tag ar-tag--cat" href="{up}blog/{a["category"]}/">{kind["name"]}</a>' if cat else f'<span class="ar-tag ar-tag--cat">{kind["name"]}</span>'
 
     ask = quote(f"Стисло перекажи статтю й поясни головне для мого бізнесу: {url}")
     ai = "".join(f'<a class="ai-ex-btn" href="{h}{ask}" target="_blank" rel="noopener" aria-label="Обговорити статтю в {n}" title="{n}"><img src="{up}img/ai-mark-{k}.png" alt="" width="20" height="20"></a>'
@@ -389,14 +397,12 @@ def article(a):
     html = head(title, a["description"], url, robots, lds, up, "bp-page ar-page", "article", og, "article.css") + f'''
 <!-- Перехід із картки: має виконатися до першого кадру, тому тут, а не в кінці сторінки -->
 <script src="{up}js/article-open.js?v={VER}"></script>
-<!-- ПЕРШИЙ ЕКРАН: крихти, тип, H1, вступ, автор і дати, нижче фото на всю ширину -->
+<!-- ПЕРШИЙ ЕКРАН: крихти, H1, теги (рубрика, автор, дата, час читання), нижче фото на всю ширину -->
 <div class="st hero__st ar-hero"><div class="st-hd hero__st-hd">{site_header(up)}</div>
 <nav class="ar-crumbs" aria-label="Навігаційний шлях"><ol class="au-hero__crumbs">{crumbs_html}</ol></nav>
 <div class="ar-hero__txt">
-{label}
-<h1 class="hero__h1 t-upper" id="ar-title">{re.sub(r"(?<=\w)-(?=\w)", "-&#8288;", escape(a["title"]))}</h1>
-<p class="ar-hero__lead">{escape(a["lead"])}</p>
-<dl class="ar-by"><div><dt>Автор</dt><dd>{ava}{name}</dd></div>{dates}</dl>
+<h1 class="hero__h1 t-upper" id="ar-title">{heading_text(a["title"])}</h1>
+<ul class="ar-tags" aria-label="Про статтю"><li><span class="ar-tags__l">Рубрика</span>{label}</li><li><span class="ar-tags__l">Автор</span><span class="ar-tag ar-tag--who">{ava}{name}</span></li>{dates}</ul>
 </div>
 <div class="ar-cover"><img src="{up}{a["cover"]["src"]}" alt="{escape(a["cover"]["alt"])}" width="{a["cover"]["width"]}" height="{a["cover"]["height"]}" fetchpriority="high" decoding="async"></div>
 </div>

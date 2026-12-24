@@ -17,7 +17,6 @@
   "category": "guides",
   "tags": ["crm-system"],
   "title": "Заголовок статті (H1)",
-  "lead": "Вступ під заголовком",
   "seo_title": "Title для Google | Molfar",
   "description": "Meta description",
   "author": "ключ з authors",

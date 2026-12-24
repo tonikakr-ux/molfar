@@ -131,14 +131,12 @@
 .ao__ln{position:absolute;left:0;top:0;width:100%;height:2px;background:var(--main-color);transform-origin:left}
 @media (max-width:767px){.ao__b{width:20px;height:80px}}
 @layer site{
-  /* поки фото на весь екран, перший екран статті чекає; далі заголовок і рядки з'являються по черзі */
+  /* поки фото на весь екран, перший екран статті чекає; далі заголовок і теги з'являються по черзі */
   html.ao-wait.mo .st.ar-hero h1.in{animation:none!important;clip-path:inset(100% 0 0 0)}
   html.ao-in.mo .st.ar-hero h1.in{animation:moUp var(--mo-section) var(--mo-ease) .3s both!important}
-  html.ao-wait .st.ar-hero :is(.ar-crumbs,.ar-cat,.ar-hero__lead,.ar-by > div){opacity:0}
-  html.ao-in .st.ar-hero :is(.ar-crumbs,.ar-cat,.ar-hero__lead,.ar-by > div){animation:moRise var(--mo-section) var(--mo-ease) both!important}
+  html.ao-wait .st.ar-hero :is(.ar-crumbs,.ar-tags > li){opacity:0}
+  html.ao-in .st.ar-hero :is(.ar-crumbs,.ar-tags > li){animation:moRise var(--mo-section) var(--mo-ease) both!important}
   html.ao-in .st.ar-hero .ar-crumbs{animation-delay:.1s!important}
-  html.ao-in .st.ar-hero .ar-cat{animation-delay:.2s!important}
-  html.ao-in .st.ar-hero .ar-hero__lead{animation-delay:.45s!important}
-  html.ao-in .st.ar-hero .ar-by > div{animation-delay:calc(.45s + var(--i,0) * 70ms)!important}
-  .ar-by > div:nth-child(2){--i:1}.ar-by > div:nth-child(3){--i:2}.ar-by > div:nth-child(4){--i:3}
+  html.ao-in .st.ar-hero .ar-tags > li{animation-delay:calc(.45s + var(--i,0) * 70ms)!important}
+  .ar-tags > li:nth-child(2){--i:1}.ar-tags > li:nth-child(3){--i:2}.ar-tags > li:nth-child(4){--i:3}.ar-tags > li:nth-child(5){--i:4}
 }

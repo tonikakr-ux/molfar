@@ -37,16 +37,16 @@
 <link rel="stylesheet" href="../../css/sections.css?v=20261222a">
 <link rel="stylesheet" href="../../css/buttons.css?v=20261204q">
 <link rel="stylesheet" href="../../css/audit.css?v=20261221f">
-<link rel="stylesheet" href="../../css/blog.css?v=20261224a">
-<link rel="stylesheet" href="../../css/article.css?v=20261224a">
+<link rel="stylesheet" href="../../css/blog.css?v=20261224b">
+<link rel="stylesheet" href="../../css/article.css?v=20261224b">
 </head>
 <body class="au-page bp-page ar-page">
 
 <div class="page__div">
 
 <!-- Перехід із картки: має виконатися до першого кадру, тому тут, а не в кінці сторінки -->
-<script src="../../js/article-open.js?v=20261224a"></script>
-<!-- ПЕРШИЙ ЕКРАН: крихти, тип, H1, вступ, автор і дати, нижче фото на всю ширину -->
+<script src="../../js/article-open.js?v=20261224b"></script>
+<!-- ПЕРШИЙ ЕКРАН: крихти, H1, теги (рубрика, автор, дата, час читання), нижче фото на всю ширину -->
 <div class="st hero__st ar-hero"><div class="st-hd hero__st-hd"><header class="header__header">
 <a class="header__a" href="../../index.html"><img class="header__img" src="../../img/logo-white.png" alt="Molfar — на головну" width="195" height="40"></a>
 <nav class="header__nav" aria-label="Головне меню">
@@ -59,12 +59,10 @@
 <a href="../../index.html#v2-form" class="hd-cta header__hd-cta"><span class="header__span t-16">Обговорити проєкт</span><span class="header__span--v2"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></span></a>
 </div>
 <button class="nav-burger" type="button" aria-label="Меню" aria-expanded="false" onclick="var o=document.body.classList.toggle('nav-open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" fill="currentColor"/></svg></button></header></div>
-<nav class="ar-crumbs" aria-label="Навігаційний шлях"><ol class="au-hero__crumbs"><li><a href="../../index.html">Головна</a></li><li aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></li><li><a href="../../blog/">Блог</a></li><li aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></li><li><a href="../../blog/news/">Новини</a></li></ol></nav>
+<nav class="ar-crumbs" aria-label="Навігаційний шлях"><ol class="au-hero__crumbs"><li><a href="../../index.html">Головна</a></li><li aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg></li><li><a href="../../blog/">Блог</a></li></ol></nav>
 <div class="ar-hero__txt">
-<a class="ar-cat" href="../../blog/news/">Новини</a>
-<h1 class="hero__h1 t-upper" id="ar-title">Три нові кейси Molfar: завод, логістика й інтеграція магазину з обліком</h1>
-<p class="ar-hero__lead">Розповідаємо про три проєкти: багатомовний сайт щебеневого заводу, новий сайт Afina та обмін даними між магазином Tires Club і BAS.</p>
-<dl class="ar-by"><div><dt>Автор</dt><dd><span class="ar-ava"><img src="../../img/manager.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>Андрій Фомичов</dd></div><div><dt>Опубліковано</dt><dd><time datetime="2026-09-30">30.09.2026</time></dd></div><div><dt>Читання</dt><dd>2 хв</dd></div></dl>
+<h1 class="hero__h1 t-upper" id="ar-title">Три нові кейси Molfar: завод, логістика й&nbsp;інтеграція магазину з&nbsp;обліком</h1>
+<ul class="ar-tags" aria-label="Про статтю"><li><span class="ar-tags__l">Рубрика</span><a class="ar-tag ar-tag--cat" href="../../blog/news/">Новини</a></li><li><span class="ar-tags__l">Автор</span><span class="ar-tag ar-tag--who"><span class="ar-ava"><img src="../../img/manager.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>Андрій Фомичов</span></li><li><span class="ar-tags__l">Опубліковано</span><span class="ar-tag"><time datetime="2026-09-30">30.09.2026</time></span></li><li><span class="ar-tags__l">Читання</span><span class="ar-tag">2 хв<span class="ar-tag__x">&nbsp;читання</span></span></li></ul>
 </div>
 <div class="ar-cover"><img src="../../img/hero-meeting.jpg" alt="Доповідач виступає перед командою" width="1358" height="736" fetchpriority="high" decoding="async"></div>
 </div>
@@ -186,8 +184,8 @@
 <script src="../../js/motion.js?v=20261202a"></script>
 <script src="../../js/menu.js?v=20261204a"></script>
 <script src="../../js/ai.js?v=20261221c"></script>
-<script src="../../js/blog.js?v=20261224a"></script>
-<script src="../../js/article.js?v=20261224a"></script>
+<script src="../../js/blog.js?v=20261224b"></script>
+<script src="../../js/article.js?v=20261224b"></script>
 <div class="ai-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
