@@ -124,7 +124,9 @@
     var out = edges(o, v, true);
     run(o.l, [{ transform: o.l.style.transform }, { transform: out.l }], 450);
     run(o.r, [{ transform: o.r.style.transform }, { transform: out.r }], 450);
-    run(o.ln, [{ top: 0 }, { top: to.y + 'px' }], IN);
+    /* лінія — смужка 2px, вирізана тим самим clip-path, що й фото: рухаються кадр у кадр */
+    var band = function (y) { return 'inset(' + y + 'px 0 ' + (v.h - y - 2) + 'px 0)'; };
+    run(o.ln, [{ clipPath: band(0) }, { clipPath: band(to.y) }], IN);
     root.classList.remove('ao-wait'); root.classList.add('ao-in');
     o.el.style.pointerEvents = 'none';
     run(o.ph, [{ clipPath: inset(v, v) }, { clipPath: inset(to, v) }], IN).finished.then(function () {
