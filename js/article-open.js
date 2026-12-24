@@ -26,10 +26,10 @@
   };
   var layer = function () {
     var o = document.createElement('div'); o.className = 'ao'; o.setAttribute('aria-hidden', 'true');
-    o.innerHTML = '<div class="ao__bg"></div><div class="ao__ph"><div class="ao__sh"></div></div><div class="ao__ln"></div>' +
+    o.innerHTML = '<div class="ao__bg"></div><div class="ao__wr"><div class="ao__ph"><div class="ao__sh"></div></div></div><div class="ao__ln"></div>' +
       '<div class="ao__b ao__b--l"><i></i></div><div class="ao__b ao__b--r"><i></i></div>';
     var q = function (c) { return o.querySelector(c); };
-    return { el: o, bg: q('.ao__bg'), ph: q('.ao__ph'), sh: q('.ao__sh'), ln: q('.ao__ln'), l: q('.ao__b--l'), r: q('.ao__b--r') };
+    return { el: o, bg: q('.ao__bg'), wr: q('.ao__wr'), ph: q('.ao__ph'), sh: q('.ao__sh'), ln: q('.ao__ln'), l: q('.ao__b--l'), r: q('.ao__b--r') };
   };
   /* дужки біля країв екрана; out — за краєм */
   var edges = function (o, v, out) {
@@ -112,7 +112,7 @@
     var b = cover.getBoundingClientRect(), to = { x: b.left, y: b.top, w: b.width, h: b.height };
     var pos = getComputedStyle(img).objectPosition.split(' ').map(function (p) { return parseFloat(p) / 100; });
     var move = function (el, w, h) { run(el, [{ transform: fit(w, h, v, .5, .5) }, { transform: fit(w, h, to, pos[0], pos[1]) }], IN); };
-    o.bg.remove(); o.ln.style.visibility = '';
+    o.bg.remove(); o.ln.style.top = (to.y - 2) + 'px';
     move(pic, got.w, got.h);
     /* фото картки й обкладинка можуть бути різними — перетікають під час руху */
     if (img.complete && img.naturalWidth) {
@@ -124,13 +124,12 @@
     var out = edges(o, v, true);
     run(o.l, [{ transform: o.l.style.transform }, { transform: out.l }], 450);
     run(o.r, [{ transform: o.r.style.transform }, { transform: out.r }], 450);
-    /* лінія — смужка 2px, вирізана тим самим clip-path, що й фото: рухаються кадр у кадр */
-    var band = function (y) { return 'inset(' + y + 'px 0 ' + (v.h - y - 2) + 'px 0)'; };
-    run(o.ln, [{ clipPath: band(0) }, { clipPath: band(to.y) }], IN);
+    /* лінія під час руху — тінь самого фото (.is-line), тому завжди прилягає до його краю */
+    o.wr.classList.add('is-line');
     root.classList.remove('ao-wait'); root.classList.add('ao-in');
     o.el.style.pointerEvents = 'none';
     run(o.ph, [{ clipPath: inset(v, v) }, { clipPath: inset(to, v) }], IN).finished.then(function () {
-      o.ph.remove(); /* під ним уже справжня обкладинка */
+      o.wr.remove(); o.ln.style.visibility = ''; /* під фото вже справжня обкладинка */
       run(o.ln, [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], 450).finished.then(function () { o.el.remove(); });
     });
     setTimeout(function () { root.classList.remove('ao-in'); }, 2200);
