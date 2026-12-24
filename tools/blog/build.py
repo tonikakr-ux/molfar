@@ -25,7 +25,7 @@ TYPES = D["types"]
 AUTHORS = D["authors"]
 ALL = D["articles"]
 ARTS = [a for a in ALL if not a.get("unlisted")]  # unlisted — сторінка є, у списках немає
-VER = "20261224i"
+VER = "20261224l"
 MAIN = "20261202-1100"
 PLACEHOLDER = "placeholder"
 
@@ -330,14 +330,29 @@ def heading_text(t):
     return glue(re.sub(r"(?<=\w)-(?=\w)", "-&#8288;", escape(t)))
 
 
+def socials(who, cls, keys=None):
+    """Іконки соцмереж людини; адреса «#» — заглушка."""
+    out = ""
+    for key, href in who.get("social", {}).items():
+        if keys and key not in keys: continue
+        label, path = SOCIAL[key]
+        attrs = 'data-placeholder=""' if href == "#" else 'target="_blank" rel="noopener me"'
+        out += f'<a href="{escape(href)}" {attrs} class="sm-btn {cls}" aria-label="{escape(who["name"])}: {label}" title="{label}">{icon(22, path)}</a>'
+    return out
+
+
+def cta_manager(up):
+    """Ліва частина плашки-заклику: картка менеджера з форми контактів, без кнопки месенджера."""
+    m = D["manager"]
+    who = next((a for a in AUTHORS.values() if a["name"] == m["name"]), {**m, "social": {}})
+    return (f'<div class="ar-cta__who"><img src="{up}{m["photo"]}" alt="{escape(m["name"])}, {escape(m["role"][0].lower() + m["role"][1:])}" width="736" height="925" loading="lazy" decoding="async">'
+            f'<div class="ar-cta__id"><p><b>{escape(m["name"])}</b><span>{escape(m["role"])}</span></p><div>{socials(who, "ar-author__s", ("linkedin", "facebook"))}</div></div></div>')
+
+
 def author_card(who, name, up):
     """Плашка автора: фото, ім'я, посада, опис; у правому куті — соцмережі (адреса «#» — заглушка)."""
     photo = f'<img src="{up}{who["photo"]}" alt="{escape(who["name"])}" width="160" height="160" loading="lazy" decoding="async">' if who.get("photo") else PERSON
-    soc = ""
-    for key, href in who.get("social", {}).items():
-        label, path = SOCIAL[key]
-        attrs = 'data-placeholder=""' if href == "#" else 'target="_blank" rel="noopener me"'
-        soc += f'<a href="{escape(href)}" {attrs} class="sm-btn ar-author__s" aria-label="{escape(who["name"])}: {label}" title="{label}">{icon(22, path)}</a>'
+    soc = socials(who, "ar-author__s")
     return f'''<div class="ar-author" data-mo="rise"><span class="ar-ava">{photo}</span>
 <div class="ar-author__txt"><span class="ar-by__l">Автор статті</span><p class="ar-author__n up">{name}</p>{f'<p class="ar-author__r">{escape(who["role"])}</p>' if who.get("role") else ""}{f'<p class="ar-author__b">{escape(who["bio"])}</p>' if who.get("bio") else ""}</div>
 {f'<div class="ar-author__soc">{soc}</div>' if soc else ""}</div>'''
@@ -348,7 +363,7 @@ def article(a):
     up, rel, demo = "../../", f"blog/{a['slug']}/", a["status"] == "draft"
     kind, cat, who = TYPES[a["category"]], CATS.get(a["category"]), AUTHORS[a["author"]]
     url, img = f"{SITE}/{rel}", f"{SITE}/{a['cover']['src']}"
-    art = Article(body_text(a), up, ROOT, lambda t, tone: split(t, tone, up))
+    art = Article(body_text(a), up, ROOT, lambda t, tone: split(t, tone, up), cta_manager(up))
     if not art.toc: art.errors.append("немає жодного заголовка ##")
     if art.errors: sys.exit(f"Помилки в articles/{a['slug']}.md:\n- " + "\n- ".join(art.errors))
 

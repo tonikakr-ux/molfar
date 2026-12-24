@@ -7,7 +7,6 @@ TR.update({"є": "ie", "ж": "zh", "ї": "i", "й": "i", "х": "kh", "ц": "ts",
 CROSS = '<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z" fill="currentColor"></path>'
 BRK = ('<span class="brk"><svg class="c" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M1 7V1h6M33 1h6v6M39 33v6h-6M7 39H1v-6" fill="none" stroke="currentColor" stroke-width="1.33"></path></svg>'
        f'<svg class="plus" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">{CROSS}</svg></span>')
-CTA_ICON = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path></svg>'
 QUOTE = '<svg width="24" height="20" viewBox="0 0 24 20" fill="currentColor"><path d="M0 0h10v11l-5 9H1l3-9H0zM14 0h10v11l-5 9h-4l3-9h-4z"/></svg>'
 PERSON = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2"></circle><path d="M4.5 19.5v-2.5c2-1.6 4.6-2.5 7.5-2.5s5.5.9 7.5 2.5v2.5z" fill="none" stroke="currentColor" stroke-width="1.2"></path></svg>'
 
@@ -25,8 +24,8 @@ def slugify(text):
 class Article:
     """Розбирає текст і накопичує: toc — заголовки H2, faq — пари питання/відповідь, images — шляхи фото."""
 
-    def __init__(self, text, up, root, split):
-        self.up, self.root, self.split = up, root, split
+    def __init__(self, text, up, root, split, manager=""):
+        self.up, self.root, self.split, self.manager = up, root, split, manager
         self.toc, self.faq, self.images, self.errors, self.ids = [], [], [], [], set()
         self.words = len(re.findall(r"\w+", text))
         self.html = self.blocks(text.replace("\r\n", "\n").split("\n"))
@@ -149,7 +148,7 @@ class Article:
 
     def b_cta(self, arg, body):
         title, _, btn = arg.partition("|")
-        return f'<aside class="ar-cta" aria-label="Зв’язатися з Molfar" data-mo="rise"><div class="ar-cta__txt"><p class="ar-cta__t up">{glue(self.inline(title))}</p>\n{self.blocks(body)}</div><a class="ar-cta__go" href="{self.up}index.html#v2-form">{CTA_ICON}<span>{self.inline(btn.strip() or "Обговорити проєкт")}</span></a></aside>'
+        return f'<aside class="ar-cta" aria-label="Зв’язатися з Molfar" data-mo="rise">{self.manager}<div class="ar-cta__txt"><p class="ar-cta__t up">{glue(self.inline(title))}</p>\n<div class="ar-cta__b">{self.blocks(body)}</div>{self.split(btn.strip() or "Обговорити проєкт", "light")}</div></aside>'
 
     def b_faq(self, arg, body):
         items = []
