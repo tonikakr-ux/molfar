@@ -6,7 +6,7 @@
 /* ---------- Порядок у .page__div ---------- */
 .ar-main{order:20;display:grid;min-width:0}
 
-/* ---------- Перший екран: чорний. Крихти, фото на всю ширину, далі дані статті ліворуч і заголовок праворуч ---------- */
+/* ---------- Перший екран: чорний. Крихти, дані статті ліворуч і заголовок праворуч, нижче фото на всю ширину ---------- */
 .ar-hero{background:var(--dark-bg-color)}
 .ar-crumbs{padding:var(--space-6) var(--pad-x) var(--space-8)}
 .ar-hero .au-hero__crumbs{flex-wrap:nowrap;gap:0;margin:-15px 0 -15px calc(-1 * var(--space-2));font-size:14px;color:var(--gray-86-text-color);white-space:nowrap}
@@ -14,21 +14,21 @@
 .ar-hero .au-hero__crumbs svg{color:var(--gray-63-text-color)}
 .ar-cover{aspect-ratio:5 / 2;max-height:720px;width:100%;overflow:hidden;background:var(--gray-12-bg-color)}
 .ar-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-.ar-hero__txt{display:grid;grid-template-columns:241px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:var(--space-6) var(--space-10);padding:var(--space-12) var(--pad-x) var(--space-16)}
+.ar-hero__txt{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:var(--space-6) var(--space-16);padding:var(--space-6) var(--pad-x) var(--space-16)}
 .ar-hero__txt > *{grid-column:2}
 .ar-cat{display:inline-flex;align-items:center;justify-self:start;min-height:32px;padding:0 var(--space-3);background:var(--main-color);color:var(--inverse-text-color);font-size:12px;font-weight:500;line-height:var(--line-height-base);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background-color .25s var(--mo-ease)}
 .ar-hero__lead{margin:0;max-width:820px;font-size:20px;line-height:var(--line-height-long);color:var(--gray-86-text-color)}
 /* автор, дати, час читання: рядки однієї висоти на всю висоту заголовка */
 .ar-by{grid-column:1;grid-row:1 / span 3;display:flex;flex-direction:column;margin:0;border-bottom:1px solid var(--gray-22-border-color)}
-.ar-by > div{flex:1;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:56px;border-top:1px solid var(--gray-22-border-color)}
-.ar-by dt,.ar-by dd{font-size:14px;line-height:var(--line-height-base)}
+.ar-by > div{flex:1;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:68px;border-top:1px solid var(--gray-22-border-color)}
+.ar-by dt,.ar-by dd{font-size:16px;line-height:var(--line-height-base)}
 .ar-by dt{color:var(--gray-63-text-color)}
-.ar-by dd{display:flex;align-items:center;gap:var(--space-2);margin:0;color:var(--inverse-text-color);text-align:right}
+.ar-by dd{display:flex;align-items:center;gap:var(--space-3);margin:0;color:var(--inverse-text-color);text-align:right}
 .ar-by dd a,.ar-author__n a{color:inherit;text-underline-offset:4px}
-.ar-by .ar-ava{width:32px}
+.ar-by .ar-ava{width:40px}
 .ar-by__l{font-size:12px;line-height:var(--line-height-base)}
 .ar-ava{display:grid;place-items:center;flex:none;width:48px;aspect-ratio:1 / 1;overflow:hidden;background:var(--second-bg-color);color:var(--second-text-color)}
-.ar-ava img{display:block;width:100%;height:100%;object-fit:cover}
+.ar-ava img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 @layer site{
   html body .st.ar-hero{display:block!important;height:auto!important;min-height:0;padding:0!important}
   html body .st.ar-hero .st-hd{position:relative!important}
@@ -105,11 +105,9 @@
 
 /* виділена інформація */
 .ar-note{padding:var(--space-6) var(--space-8);background:var(--second-bg-color)}
-.ar-note__t{font-size:12px;font-weight:500!important;line-height:var(--line-height-base);letter-spacing:.04em;text-transform:uppercase}
-.ar-body .ar-note__t{line-height:var(--line-height-base);display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-3)}
-.ar-note__t::before{content:"";width:8px;height:8px;background:currentColor}
+/* мітка — фірмові дужки .ey; квадратики лишаються тільки пінами списків */
+.ar-body .ar-note__t{display:flex;margin-bottom:var(--space-4);line-height:var(--line-height-base)}
 .ar-note--alert{background:var(--dark-bg-color);color:var(--inverse-text-color)}
-.ar-note--alert .ar-note__t::before{background:var(--main-color)}
 .ar-body > :is(.ar-note,.ar-quote,.ar-fig,.ar-table,.ar-facts,.ar-res,.ar-opts,.ar-cta){margin-top:var(--space-10);margin-bottom:var(--space-10)}
 .ar-body > :first-child{margin-top:0}
 
@@ -124,8 +122,8 @@
 .ar-quote > div{padding-top:var(--space-8)}
 .ar-quote blockquote{margin:0;font-size:28px;line-height:var(--line-height-base)}
 .ar-body .ar-quote blockquote p{line-height:var(--line-height-base)}
-.ar-quote figcaption{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);margin-top:var(--space-6);padding-top:var(--space-4);border-top:1px solid var(--border-color);font-size:14px;line-height:var(--line-height-base);color:var(--second-text-color)}
-.ar-quote b{font-weight:500;color:var(--main-text-color)}
+.ar-quote figcaption{display:grid;gap:var(--space-1);margin-top:var(--space-6);padding-top:var(--space-4);border-top:1px solid var(--border-color);font-size:14px;line-height:var(--line-height-base);color:var(--second-text-color)}
+.ar-quote b{font-size:16px;font-weight:500;color:var(--main-text-color)}
 
 /* таблиця */
 .ar-table{overflow-x:auto;background:var(--card-bg-color)}
@@ -177,13 +175,17 @@
 .ar-body .ar-src ul > li::before{top:8px;width:4px;height:4px;background:var(--second-text-color)}
 
 /* автор */
-.ar-author{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--space-6);padding:var(--space-6);background:var(--card-bg-color)}
+.ar-author{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:var(--space-8);padding:var(--space-6);background:var(--card-bg-color)}
 .ar-author .ar-ava{width:100%;background:var(--second-bg-color);color:var(--second-text-color)}
 .ar-author .ar-ava svg{width:40px;height:40px}
-.ar-author > div{display:grid;align-content:start;gap:var(--space-2)}
+.ar-author__txt{display:grid;align-content:start;gap:var(--space-2);max-width:560px}
+.ar-author__soc{display:flex;align-self:start;gap:var(--space-1)}
+.ar-author__s{display:grid;place-items:center;width:var(--btn-s);aspect-ratio:1 / 1;background:var(--second-bg-color);color:var(--main-text-color);text-decoration:none}
+.ar-author__s:focus-visible{outline:2px solid var(--border-strong-color);outline-offset:2px}
 .ar-author .ar-by__l{color:var(--second-text-color)}
 .ar-author p{margin:0;font-size:14px;line-height:var(--line-height-long);color:var(--second-text-color)}
-.ar-author .ar-author__n{font-size:20px;line-height:var(--line-height-base);color:var(--main-text-color)}
+.ar-author .ar-author__n{font-size:24px;line-height:var(--line-height-base);color:var(--main-text-color)}
+.ar-author .ar-author__b{margin-top:var(--space-2);font-size:16px;color:var(--main-text-color)}
 
 /* ---------- Схожі статті ---------- */
 .ar-rel{display:grid;gap:var(--space-10);width:100%;padding-top:var(--space-30)}
@@ -220,21 +222,22 @@
   .ar-rel,.ar-page .bp-sub{padding-top:var(--space-24)}
 }
 @media (max-width:1023px){
-  .ar-hero__txt{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:var(--space-5);padding-top:var(--space-10);padding-bottom:var(--space-12)}
+  .ar-hero__txt{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:var(--space-5);padding-top:var(--space-4);padding-bottom:var(--space-12)}
   .ar-hero__txt > *,.ar-hero__txt > .ar-by{grid-column:1;grid-row:auto}
-  .ar-by{border-bottom:0}
-  .ar-by > div{min-height:48px}
-  .ar-by > div:first-child{border-top:0}
+  .ar-by{margin-top:var(--space-3)}
+  .ar-by > div{min-height:60px}
   .ar-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* планшет: рядки й текст не заходять під бокову панель дій */
+@media (min-width:768px) and (max-width:1279px){.ar-hero__txt{padding-right:calc(var(--pad-x) + var(--space-10))}}
 @media (max-width:767px){
   .ar-crumbs{padding-bottom:var(--space-6)}
   .ar-hero .au-hero__crumbs{margin-top:calc(-1 * var(--space-3));margin-bottom:calc(-1 * var(--space-3))}
   .ar-cover{aspect-ratio:5 / 4}
   .ar-fig__img{aspect-ratio:4 / 3}
-  .ar-hero__txt{padding-top:var(--space-6);padding-bottom:var(--space-6)}
+  .ar-hero__txt{padding-top:0;padding-bottom:var(--space-8)}
   .ar-hero__lead{font-size:16px}
-  .ar-by > div{min-height:40px}
+  .ar-by > div{min-height:56px}
   .ar-layout{gap:var(--space-8);padding-top:var(--space-8)}
   .ar-col{gap:var(--space-10)}
   .ar-body{font-size:16px}
@@ -254,7 +257,9 @@
   .ar-res li{gap:var(--space-2)}
   .ar-res b{font-size:40px}
   .ar-cta{grid-template-columns:minmax(0,1fr);padding:var(--space-6) var(--space-5)}
-  .ar-author{grid-template-columns:56px minmax(0,1fr);gap:var(--space-4);padding:var(--space-5)}
+  .ar-author{grid-template-columns:96px minmax(0,1fr);gap:var(--space-5);padding:var(--space-5)}
+  .ar-author__soc{grid-column:2;grid-row:1;justify-self:end}
+  .ar-author__txt{grid-column:1 / -1}
   .ar-author .ar-ava svg{width:24px;height:24px}
   /* таблиця з двома варіантами: критерій рядком, під ним варіанти поруч */
   .ar-table--pair table{display:flex;flex-direction:column;min-width:0;font-size:14px}

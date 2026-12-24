@@ -25,7 +25,7 @@ TYPES = D["types"]
 AUTHORS = D["authors"]
 ALL = D["articles"]
 ARTS = [a for a in ALL if not a.get("unlisted")]  # unlisted — сторінка є, у списках немає
-VER = "20261222f"
+VER = "20261224a"
 MAIN = "20261202-1100"
 PLACEHOLDER = "placeholder"
 
@@ -79,6 +79,11 @@ HERO = cut(r'<div class="pst hero__pst au-photo">.*?<div class="grain hero__grai
 CHEV = '<path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path>'
 BACK = '<path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"></path>'
 STAR = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8zM18 14c.4 2 1 2.6 3 3-2 .4-2.6 1-3 3-.4-2-1-2.6-3-3 2-.4 2.6-1 3-3z" fill="currentColor"></path></svg>'
+SOCIAL = {  # іконки ті самі, що в картці менеджера на формі
+    "linkedin": ("LinkedIn", '<rect x="4" y="10" width="3" height="10" fill="currentColor"></rect><rect x="4" y="4" width="3" height="3" fill="currentColor"></rect><path d="M10 10h3v1.5c.6-1 1.6-1.7 3-1.7 2.7 0 4 1.7 4 4.5V20h-3v-5c0-1.4-.6-2.2-1.8-2.2-1.3 0-2.2.9-2.2 2.4V20h-3z" fill="currentColor"></path>'),
+    "facebook": ("Facebook", '<path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.6V3.7c-.3 0-1.2-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.2H7.6V13h2.7v8z" fill="currentColor"></path>'),
+    "telegram": ("Telegram", '<path d="M21 4 2.8 11.2l5.4 1.9L18 7l-7.600 7.200-.3 4.800 2.700-2.700 4.600 3.300z" fill="currentColor"></path>'),
+}
 icon = lambda n, p: f'<svg width="{n}" height="{n}" viewBox="0 0 24 24" aria-hidden="true">{p}</svg>'
 
 
@@ -237,7 +242,7 @@ def page(path, info, items, crumbs, heading, cat=None, tag=None, pinned=None):
         robots = ('<!-- Сторінка тегу: noindex лишається НАЗАВЖДИ, також після запуску сайту -->\n<meta name="robots" content="noindex, follow">' if tag else
                   '<!-- Макет закрито від індексації, як і решту сайту. Після запуску сайту — прибрати цей рядок -->\n<meta name="robots" content="noindex, nofollow">')
         crumb_ld, crumbs_html = breadcrumbs(crumbs, up)
-        coll = {"@type": "CollectionPage", "name": " ".join(info["h1"]) + suffix, "description": desc, "url": url, "inLanguage": "uk",
+        coll = {"@type": "CollectionPage", "name": info["title"].split(" | ")[0] + suffix, "description": desc, "url": url, "inLanguage": "uk",
                 "isPartOf": {"@type": "WebSite", "name": "Molfar", "url": f"{SITE}/"}}
         live = [a for a in ([pinned] if pinned and n == 1 else []) + chunk if a["status"] != PLACEHOLDER]
         if live:
@@ -256,7 +261,7 @@ def page(path, info, items, crumbs, heading, cat=None, tag=None, pinned=None):
 <!-- ПЕРШИЙ ЕКРАН: крихти, H1, вступ, поле AI-агента (компонент хабу .st.au-hero) -->
 <div class="st hero__st au-hero bp-hero">{relink(HERO, up)[0]}<div class="st-hd hero__st-hd">{header}</div><div class="hero__div pos-b76 au-hero__txt">
 <nav aria-label="Навігаційний шлях"><ol class="au-hero__crumbs">{crumbs_html}</ol></nav>
-<h1 class="hero__h1 t-upper{" bp-hero__h1--tag" if tag else ""}">{info["h1"][0]} <span class="hero__span">{info["h1"][1]}{suffix}</span></h1>
+<h1 class="hero__h1 t-upper">{D["blog"]["h1"][0]} <span class="hero__span">{D["blog"]["h1"][1]}</span></h1>
 {lead}
 <form class="bp-ask" role="search" data-ai-ask><span class="bp-ask__ic">{STAR}</span><input class="bp-ask__in" type="search" name="q" autocomplete="off" maxlength="300" aria-label="Запитання до AI-агента Molfar" placeholder="Запитайте AI-агента" data-placeholder-wide="Запитайте AI-агента: яка CRM мені підійде?"><button class="bp-ask__go" type="submit" aria-label="Запитати AI-агента">{icon(24, CHEV)}</button></form>
 </div></div>
@@ -269,7 +274,7 @@ def page(path, info, items, crumbs, heading, cat=None, tag=None, pinned=None):
 {nav(up, cat, tag)}
 <div class="bp-main">
 {feat}<section class="bp-list" aria-labelledby="bp-list-title">
-<h2 id="bp-list-title" class="up blog-title__up">{heading[0]} <span class="blog-title__span">{heading[1]}</span></h2>
+<h2 id="bp-list-title" class="up blog-title__up">{heading[0]}{f' <span class="blog-title__span">{heading[1]}</span>' if heading[1] else ""}</h2>
 <div class="bp-grid"{more}>
 {chr(10).join(card(a, up) for a in chunk)}
 </div>
@@ -280,7 +285,7 @@ def page(path, info, items, crumbs, heading, cat=None, tag=None, pinned=None):
 
 {subscribe()}
 
-''' + foot(up)
+''' + foot(up, f'<script src="{up}js/article-open.js?v={VER}"></script>\n')
         out = ROOT / rel / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(body, encoding="utf-8")
@@ -319,6 +324,19 @@ def manager(up):
 <div class="ar-mgr__who"><img src="{up}{m["photo"]}" alt="" width="736" height="925" loading="lazy" decoding="async"><p>{escape(m["name"])}<span>{escape(m["role"])}</span></p></div>
 {split("Обговорити проєкт", "light", up)}
 </aside>'''
+
+
+def author_card(who, name, up):
+    """Плашка автора: фото, ім'я, посада, опис; у правому куті — соцмережі (адреса «#» — заглушка)."""
+    photo = f'<img src="{up}{who["photo"]}" alt="{escape(who["name"])}" width="160" height="160" loading="lazy" decoding="async">' if who.get("photo") else PERSON
+    soc = ""
+    for key, href in who.get("social", {}).items():
+        label, path = SOCIAL[key]
+        attrs = 'data-placeholder=""' if href == "#" else 'target="_blank" rel="noopener me"'
+        soc += f'<a href="{escape(href)}" {attrs} class="sm-btn ar-author__s" aria-label="{escape(who["name"])}: {label}" title="{label}">{icon(22, path)}</a>'
+    return f'''<div class="ar-author" data-mo="rise"><span class="ar-ava">{photo}</span>
+<div class="ar-author__txt"><span class="ar-by__l">Автор статті</span><p class="ar-author__n up">{name}</p>{f'<p class="ar-author__r">{escape(who["role"])}</p>' if who.get("role") else ""}{f'<p class="ar-author__b">{escape(who["bio"])}</p>' if who.get("bio") else ""}</div>
+{f'<div class="ar-author__soc">{soc}</div>' if soc else ""}</div>'''
 
 
 def article(a):
@@ -371,16 +389,19 @@ def article(a):
 </ol></details></nav>
 '''
     html = head(title, a["description"], url, robots, lds, up, "bp-page ar-page", "article", og, "article.css") + f'''
-<!-- ПЕРШИЙ ЕКРАН: крихти, фото на всю ширину, тип, H1, вступ, автор і дати -->
+<!-- Перехід із картки: має виконатися до першого кадру, тому тут, а не в кінці сторінки -->
+<script src="{up}js/article-open.js?v={VER}"></script>
+<!-- ПЕРШИЙ ЕКРАН: крихти, тип, H1, вступ, автор і дати, нижче фото на всю ширину -->
 <div class="st hero__st ar-hero"><div class="st-hd hero__st-hd">{site_header(up)}</div>
 <nav class="ar-crumbs" aria-label="Навігаційний шлях"><ol class="au-hero__crumbs">{crumbs_html}</ol></nav>
-<div class="ar-cover"><img src="{up}{a["cover"]["src"]}" alt="{escape(a["cover"]["alt"])}" width="{a["cover"]["width"]}" height="{a["cover"]["height"]}" fetchpriority="high" decoding="async"></div>
 <div class="ar-hero__txt">
 {label}
-<h1 class="hero__h1 t-upper" id="ar-title">{escape(a["title"])}</h1>
+<h1 class="hero__h1 t-upper" id="ar-title">{re.sub(r"(?<=\w)-(?=\w)", "-&#8288;", escape(a["title"]))}</h1>
 <p class="ar-hero__lead">{escape(a["lead"])}</p>
 <dl class="ar-by"><div><dt>Автор</dt><dd>{ava}{name}</dd></div>{dates}</dl>
-</div></div>
+</div>
+<div class="ar-cover"><img src="{up}{a["cover"]["src"]}" alt="{escape(a["cover"]["alt"])}" width="{a["cover"]["width"]}" height="{a["cover"]["height"]}" fetchpriority="high" decoding="async"></div>
+</div>
 
 <!-- Мобільна панель і бокові дії — без змін -->
 {relink(DOCK, up)[0]}
@@ -395,7 +416,7 @@ def article(a):
 <article class="ar-body" aria-labelledby="ar-title">
 {text}
 </article>
-<div class="ar-author" data-mo="rise">{ava}<div><span class="ar-by__l">Автор статті</span><p class="ar-author__n up">{name}</p>{f"<p>{escape(who['role'])}</p>" if who.get("role") else ""}{f"<p>{escape(who['bio'])}</p>" if who.get("bio") else ""}</div></div>
+{author_card(who, name, up)}
 </div>
 </div>
 
@@ -422,12 +443,12 @@ def main():
     check()
     shutil.rmtree(ROOT / "blog", ignore_errors=True)  # папка blog/ повністю генерується
     pin = next(a for a in ARTS if a.get("pinned"))
-    page("blog/", D["blog"], [a for a in ARTS if a is not pin], [("Блог", "blog/")], ("Усі статті.", "Свіже від команди."), pinned=pin)
+    page("blog/", D["blog"], [a for a in ARTS if a is not pin], [("Блог", "blog/")], ("Усі статті", ""), pinned=pin)
     for s, c in CATS.items():
         page(f"blog/{s}/", c, [a for a in ARTS if a["category"] == s], [("Блог", "blog/"), (c["name"], f"blog/{s}/")],
              ("Статті категорії", f"«{c['name']}»."), cat=s)
     for s, t in TAGS.items():
-        info = {**t, "h1": ["Тема:", t["name"]], "title": f"{t['name']}: статті за темою | Блог Molfar", "description": t["lead"]}
+        info = {**t, "title": f"{t['name']}: статті за темою | Блог Molfar", "description": t["lead"]}
         page(f"blog/tag/{s}/", info, [a for a in ARTS if s in a["tags"]], [("Блог", "blog/"), (t["name"], f"blog/tag/{s}/")],
              ("Статті за темою", f"«{t['name']}»."), tag=s)
     for a in ALL:
