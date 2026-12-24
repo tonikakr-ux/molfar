@@ -24,8 +24,8 @@ def slugify(text):
 class Article:
     """Розбирає текст і накопичує: toc — заголовки H2, faq — пари питання/відповідь, images — шляхи фото."""
 
-    def __init__(self, text, up, root, split, manager=""):
-        self.up, self.root, self.split, self.manager = up, root, split, manager
+    def __init__(self, text, up, root, split, manager="", cta=None):
+        self.up, self.root, self.split, self.manager, self.cta = up, root, split, manager, cta or {}
         self.toc, self.faq, self.images, self.errors, self.ids = [], [], [], [], set()
         self.words = len(re.findall(r"\w+", text))
         self.html = self.blocks(text.replace("\r\n", "\n").split("\n"))
@@ -147,8 +147,11 @@ class Article:
         return f'<div class="ar-opt" data-mo="rise"><h3 id="{hid}">{self.inline(arg)}</h3>{part("Переваги", plus, "p")}{part("Обмеження", minus, "m")}{f"<p class={chr(34)}ar-opt__fit{chr(34)}>{self.inline(fit)}</p>" if fit else ""}</div><!--/opt-->'
 
     def b_cta(self, arg, body):
-        title, _, btn = arg.partition("|")
-        return f'<aside class="ar-cta" aria-label="Зв’язатися з Molfar" data-mo="rise">{self.manager}<div class="ar-cta__txt"><p class="ar-cta__t up">{glue(self.inline(title))}</p>\n<div class="ar-cta__b">{self.blocks(body)}</div>{self.split(btn.strip() or "Обговорити проєкт", "light")}</div></aside>'
+        """Без тексту — універсальна плашка з content.json («cta»); свій заголовок, текст і кнопка її перекривають."""
+        title, _, btn = (x.strip() for x in arg.partition("|"))
+        title, btn = title or self.cta["title"], btn or self.cta["button"]
+        if not any(x.strip() for x in body): body = self.cta["text"]
+        return f'<aside class="ar-cta" aria-label="Зв’язатися з Molfar" data-mo="rise">{self.manager}<div class="ar-cta__txt"><p class="ar-cta__t up">{glue(self.inline(title))}</p>\n<div class="ar-cta__b">{self.blocks(body)}</div>{self.split(btn, "light")}</div></aside>'
 
     def b_faq(self, arg, body):
         items = []

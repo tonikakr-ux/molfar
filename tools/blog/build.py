@@ -25,7 +25,7 @@ TYPES = D["types"]
 AUTHORS = D["authors"]
 ALL = D["articles"]
 ARTS = [a for a in ALL if not a.get("unlisted")]  # unlisted — сторінка є, у списках немає
-VER = "20261224l"
+VER = "20261224m"
 MAIN = "20261202-1100"
 PLACEHOLDER = "placeholder"
 
@@ -363,7 +363,7 @@ def article(a):
     up, rel, demo = "../../", f"blog/{a['slug']}/", a["status"] == "draft"
     kind, cat, who = TYPES[a["category"]], CATS.get(a["category"]), AUTHORS[a["author"]]
     url, img = f"{SITE}/{rel}", f"{SITE}/{a['cover']['src']}"
-    art = Article(body_text(a), up, ROOT, lambda t, tone: split(t, tone, up), cta_manager(up))
+    art = Article(body_text(a), up, ROOT, lambda t, tone: split(t, tone, up), cta_manager(up), D["cta"])
     if not art.toc: art.errors.append("немає жодного заголовка ##")
     if art.errors: sys.exit(f"Помилки в articles/{a['slug']}.md:\n- " + "\n- ".join(art.errors))
 
