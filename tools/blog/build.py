@@ -25,7 +25,7 @@ TYPES = D["types"]
 AUTHORS = D["authors"]
 ALL = D["articles"]
 ARTS = [a for a in ALL if not a.get("unlisted")]  # unlisted — сторінка є, у списках немає
-VER = "20261224g"
+VER = "20261224i"
 MAIN = "20261202-1100"
 PLACEHOLDER = "placeholder"
 
@@ -97,7 +97,7 @@ def relink(html, up):
 
 def cover(a, up, eager):
     c = a["cover"]; load = "" if eager else ' loading="lazy"'
-    return f'<div class="bl-card__img" data-mo="photo"><img src="{up}{c["src"]}" alt="{escape(c["alt"])}" width="{c["width"]}" height="{c["height"]}"{load} decoding="async"><span class="ao-sq" aria-hidden="true"><i></i><i></i></span></div>'
+    return f'<div class="bl-card__img" data-mo="photo"><img src="{up}{c["src"]}" alt="{escape(c["alt"])}" width="{c["width"]}" height="{c["height"]}"{load} decoding="async"><i class="ao-b ao-b--l" aria-hidden="true"></i><i class="ao-b ao-b--r" aria-hidden="true"></i></div>'
 
 
 def day(iso):

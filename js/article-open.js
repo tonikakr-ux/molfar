@@ -1,17 +1,16 @@
-/* Molfar — відкриття статті з картки: «квадрат → дужки → стаття».
-   Наведення: на фото картки червоний квадрат із дужками (css/blog.css, .ao-sq), стаття завантажується наперед.
-   Клік: звичайний перехід за посиланням, без затримок і накладок. Браузер сам тримає стару сторінку,
-   а квадрат розкривається до повного екрана: червоні половинки з дужками розходяться, між ними — жива стаття.
-   Працює на View Transitions між сторінками (Chrome, Edge, Safari 18.2+). В інших браузерах, з «меншим рухом»
-   чи без JS — миттєвий перехід без анімації. */
+/* Molfar — відкриття статті з картки: фото переїжджає на своє місце в статті.
+   Наведення: дві дужки розходяться від центру фото до його країв (css/blog.css, .ao-b), стаття завантажується наперед.
+   Клік: звичайний перехід за посиланням, без затримок. Фото в дужках росте й стає обкладинкою, решта сторінки темніє,
+   навколо проявляється стаття. Наприкінці дужки гаснуть, а по краю фото згортається червона лінія.
+   Працює на View Transitions між сторінками (Chrome, Edge, Safari 18.2+): рух і криві — у css/blog.css, скрипт лише дає імена.
+   В інших браузерах, з «меншим рухом» чи без JS — миттєвий перехід без анімації. */
 (function () {
-  var KEY = 'molfar-article-open', EASE = 'cubic-bezier(.7,0,.2,1)', DUR = 800;
-  var root = document.documentElement;
+  var KEY = 'molfar-article-open';
   var still = window.matchMedia('(prefers-reduced-motion:reduce)');
 
   /* ---------- Звідки йдемо ---------- */
   var link = function (e) { return e.target.closest && e.target.closest('.bl-card a.bl-card__link'); };
-  var square = function (a) { return a.closest('.bl-card').querySelector('.ao-sq'); };
+  var photo = function (a) { return a.closest('.bl-card').querySelector('.bl-card__img'); };
 
   /* стаття наперед: HTML — speculationrules у head (Chrome), стилі, скрипти й обкладинка — у кеш для всіх */
   var warmed = {};
@@ -40,51 +39,43 @@
   document.addEventListener('click', function (e) {
     var a = link(e);
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
-    var sq = square(a); if (!sq) return;
+    var ph = photo(a); if (!ph || !ph.querySelector('.ao-b')) return;
     if (opened) opened.classList.remove('is-open');
-    opened = sq; sq.classList.add('is-open'); /* на телефоні наведення немає — квадрат з'являється від дотику */
+    opened = ph; ph.classList.add('is-open'); /* на телефоні наведення немає — дужки з'являються від дотику */
   });
+
+  /* частини, що переїжджають: фото й дві дужки. Імена даємо лише на час переходу */
+  var name = function (box, on) {
+    var b = box.querySelectorAll('.ao-b');
+    box.style.viewTransitionName = on ? 'ar-photo' : '';
+    b[0].style.viewTransitionName = on ? 'ar-br-l' : '';
+    b[1].style.viewTransitionName = on ? 'ar-br-r' : '';
+  };
 
   window.addEventListener('pageswap', function (e) {
     if (!e.viewTransition) return;
     var to = e.activation && e.activation.entry && e.activation.entry.url;
     var a = opened && opened.closest('.bl-card').querySelector('a.bl-card__link');
     if (!a || a.href !== to || e.activation.navigationType === 'traverse' || still.matches) { e.viewTransition.skipTransition(); return; }
-    var b = opened.getBoundingClientRect();
-    try { sessionStorage.setItem(KEY, JSON.stringify({ url: to, x: b.left, y: b.top, s: b.width })); } catch (err) { e.viewTransition.skipTransition(); }
+    try { sessionStorage.setItem(KEY, to); } catch (err) { e.viewTransition.skipTransition(); return; }
+    name(opened, true);
   });
 
-  /* «Назад»: список без відкритого квадрата */
-  window.addEventListener('pageshow', function () { if (opened) opened.classList.remove('is-open'); opened = null; });
+  /* «Назад»: список без сліду переходу */
+  window.addEventListener('pageshow', function () { if (opened) { name(opened, false); opened.classList.remove('is-open'); } opened = null; });
 
   /* ---------- Куди прийшли. Скрипт стоїть на початку body, тож обробник є ще до першого кадру ---------- */
   window.addEventListener('pagereveal', function (e) {
     var from = null;
-    try { from = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (err) { /* без сховища — без анімації */ }
+    try { from = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (err) { /* без сховища — без анімації */ }
     if (!e.viewTransition) return;
-    if (!from || from.url !== location.href || still.matches) { e.viewTransition.skipTransition(); return; }
+    var cover = document.getElementById('ar-cover');
+    if (from !== location.href || !cover || still.matches) { e.viewTransition.skipTransition(); return; }
 
-    root.classList.add('ao-in');
-    var w = root.clientWidth, h = window.innerHeight, cx = from.x + from.s / 2, cy = from.y + from.s / 2;
-    var o = document.createElement('div'); o.className = 'ao'; o.setAttribute('aria-hidden', 'true');
-    o.innerHTML = '<div class="ao__d ao__d--l"><i></i></div><div class="ao__d ao__d--r"><i></i></div>';
-    var l = o.firstChild, r = o.lastChild;
-    l.style.width = cx + 'px'; r.style.left = cx + 'px';
-    l.firstChild.style.top = r.firstChild.style.top = cy + 'px';
-    document.body.appendChild(o);
-
-    var end = function () { o.remove(); };
-    e.viewTransition.ready.then(function () {
-      var t = { duration: DUR, easing: EASE, fill: 'both' };
-      var on = function (name) { return { duration: DUR, easing: EASE, fill: 'both', pseudoElement: '::view-transition-' + name + '(root)' }; };
-      root.animate({ clipPath: ['inset(' + from.y + 'px ' + (w - from.x - from.s) + 'px ' + (h - from.y - from.s) + 'px ' + from.x + 'px)', 'inset(0px 0px 0px 0px)'] }, on('new'));
-      root.animate({ opacity: [1, .25] }, on('old'));
-      /* ширина, а не transform: так половинки рухаються в одному потоці з вікном; трохи відстають — видно червону рамку */
-      t.delay = 70;
-      l.animate({ width: [cx + 'px', '0px'] }, t);
-      r.animate({ left: [cx + 'px', w + 'px'] }, t);
-      [l, r].forEach(function (d) { var i = d.firstChild; i.animate({ height: [i.offsetHeight + 'px', '200px'] }, t); });
-    }).catch(end);
+    document.documentElement.classList.add('ao-in');
+    cover.insertAdjacentHTML('beforeend', '<i class="ao-b ao-b--l"></i><i class="ao-b ao-b--r"></i><i class="ao-ln"></i>');
+    name(cover, true);
+    var end = function () { name(cover, false); cover.classList.add('is-landed'); setTimeout(function () { cover.querySelectorAll('i').forEach(function (n) { n.remove(); }); }, 700); };
     e.viewTransition.finished.then(end, end);
   });
 })();
