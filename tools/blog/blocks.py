@@ -115,7 +115,7 @@ class Article:
         return f'<div class="ar-sum" data-mo="rise"><p class="ar-sum__t up">{self.inline(arg or "Коротко")}</p>\n{self.blocks(body)}\n<!--AI--></div>'
 
     def callout(self, kind, title, body):
-        return f'<div class="ar-note ar-note--{kind}" role="note" data-mo="rise"><p class="ar-note__t">{self.inline(title)}</p>\n{self.blocks(body)}</div>'
+        return f'<div class="ar-note ar-note--{kind}" role="note" data-mo="rise"><p class="ar-note__t"><span class="ey">{self.inline(title)}</span></p>\n{self.blocks(body)}</div>'
 
     def b_note(self, arg, body): return self.callout("info", arg or "Варто знати", body)
     def b_important(self, arg, body): return self.callout("alert", arg or "Важливо", body)
