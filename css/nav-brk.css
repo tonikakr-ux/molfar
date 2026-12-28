@@ -1,52 +1,103 @@
 @layer site{
 /* =========================================================================
-   Molfar — ховер пунктів меню, варіант B «Квадрат → дужки» (04.12.2026)
-   Десктоп (≥1280), лише миша. Червоний квадрат 8×8 у центрі пункту
-   розрізається навпіл, половинки роз'їжджаються до країв і стають дужками
-   «[ Портфоліо ]», у кінці дужки білі. Сусідні пункти тьмяніють (#8a8a8a),
-   «+» біля «Послуг» повертається на 135° і стає червоним.
-   Ширину пункту (--w) ставить js/menu.js. Дужки стоять на 14px за текстом,
-   у проміжку між пунктами (на десктопі він 24px замість 16), тож ховер не змінює ширину меню.
+   Molfar — хедер, варіант C (28.12.2026)
+   Макет: https://claude.ai/artifact/NEYfeNc613JgjvuSLUXdBD, рядок C.
+   Десктоп (≥1280): хедер 72px, рівно по центру сторінки «[ Меню ]». На ховер
+   дужки роз'їжджаються від центру і між ними видно пункти; на пункті дужки
+   стискаються до нього, решта тьмяніє (#8a8a8a). Стани ставить js/menu.js:
+   .is-open, .has-on, .is-on, --l, --r. Без JS пункти видно одразу.
+   <1280: меню як було (adaptive.css, menu-mobile.css), .nav-items прозорий.
    ========================================================================= */
+.nav-items{display:contents}
+.nav-word,.nav-k{display:none}
+
 @media (min-width:1280px){
-  .st-hd header nav[aria-label]{gap:var(--space-6)!important}
-  .st-hd header nav a.h6-nv{position:relative;text-decoration:none!important;transition:color .25s var(--mo-ease)}
-  .st-hd header nav a.h6-nv::before,.st-hd header nav a.h6-nv::after{content:"";position:absolute;top:50%;width:4px;height:16px;margin-top:calc(-1 * var(--space-2));box-sizing:border-box;
-    border:2px solid var(--border-active-color);opacity:0;pointer-events:none;
-    transition:transform .45s var(--mo-ease),opacity .2s var(--mo-out),border-color .3s var(--mo-ease) .3s}
-  /* старт: обидві половинки в центрі пункту, разом — квадрат 8×8 */
-  .st-hd header nav a.h6-nv::before{left:-14px;border-right:0;transform:translateX(calc(var(--w,0px) / 2 + 10px))}
-  .st-hd header nav a.h6-nv::after{right:-14px;border-left:0;transform:translateX(calc(var(--w,0px) / -2 - 10px))}
-  .st-hd header nav a.h6-nv svg{transition:transform .45s var(--mo-ease),color .25s var(--mo-ease)}
+  /* ---------- розкладка: бічні колонки однакові, тож меню по центру сторінки ---------- */
+  .st-hd header{height:72px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .st-hd header > a:first-child{justify-self:start}
+  .st-hd header > a:first-child img{height:32px!important}
+  .st-hd header > nav[aria-label]{position:relative;gap:0!important;margin:0!important;padding:0 var(--space-1)}
+  .st-hd header > div{justify-self:end;gap:var(--space-3)!important}
+
+  /* ---------- праворуч: іконки без коробок, кнопка S ---------- */
+  .st-hd header > div > div{min-height:0!important;border:0!important;background:none!important;backdrop-filter:none!important;transition:opacity .25s var(--mo-ease),visibility 0s}
+  .st-hd header > div > div > a,.st-hd header .ai-btn{width:var(--btn-s)!important;height:var(--btn-s);border:0!important}
+  .st-hd header > div > div > a,.st-hd header .ai-btn:not(:hover){background:none!important}
+  body.ai-open .st-hd header .ai-btn{background:var(--card-bg-color)!important}
+  .st-hd header > div > div svg{width:20px;height:20px}
+  .st-hd header .hd-cta{flex:none}
+  .st-hd header .hd-cta > span:first-child{width:auto!important;padding:0 var(--space-4)!important;font-size:14px!important;white-space:nowrap}
+  .st-hd header .hd-cta > span:last-child{width:var(--btn-s)!important}
+  .st-hd header .hd-cta svg{width:20px;height:20px}
+
+  /* ---------- пункти ---------- */
+  .nav-items{display:flex}
+  .st-hd header nav a.h6-nv{position:relative;height:auto;padding:var(--space-3) var(--space-2);line-height:var(--line-height-base);color:var(--inverse-text-color)!important;text-decoration:none!important;transition:color .25s var(--mo-ease)}
+  .st-hd header nav.has-on a.h6-nv:not(.is-on){color:var(--muted-text-color)!important}
+  /* «+» потрібен лише в меню планшета й мобайлу, де послуги розкриваються */
+  .st-hd header nav a.h6-nv svg{display:none}
+  /* поточний розділ — у власних червоних дужках (колір і видимість: blog.css, contacts.css) */
+  .st-hd header nav a.h6-nv[aria-current]::before,.st-hd header nav a.h6-nv[aria-current]::after{content:"";position:absolute;top:50%;width:4px;height:16px;margin-top:calc(-1 * var(--space-2));box-sizing:border-box;border:2px solid var(--border-active-color);pointer-events:none}
+  .st-hd header nav a.h6-nv[aria-current]::before{left:0;border-right:0}
+  .st-hd header nav a.h6-nv[aria-current]::after{right:0;border-left:0}
+}
+
+/* ---------- «[ Меню ]» → пункти ---------- */
+@media (min-width:1280px) and (scripting:enabled){
+  .st-hd header > nav[aria-label]{pointer-events:none}
+  .st-hd header > nav.is-open{pointer-events:auto}
+
+  .st-hd header nav .nav-items{clip-path:inset(0 50%);visibility:hidden;transition:clip-path .45s var(--mo-ease),visibility 0s linear .45s}
+  .st-hd header nav.is-open .nav-items{clip-path:inset(0 0%);visibility:visible;transition:clip-path .45s var(--mo-ease),visibility 0s}
+
+  .st-hd header nav .nav-word{display:block;position:absolute;inset:0 auto 0 50%;width:80px;margin:0 0 0 -40px;padding:0;border:0;background:none;color:var(--inverse-text-color)!important;font:500 14px/120% var(--font-main);cursor:pointer;pointer-events:auto;transition:opacity .2s linear .25s}
+  .st-hd header nav.is-open .nav-word{opacity:0;pointer-events:none;transition:opacity .12s linear}
+  .st-hd header nav .nav-word:focus-visible{outline:2px solid var(--white-border-color);outline-offset:4px}
+
+  /* шар дужки — на всю ширину меню, тому відсотки зсуву рахуються від неї */
+  .st-hd header nav .nav-k{display:flex;align-items:center;position:absolute;inset:0;pointer-events:none;transition:transform .45s var(--mo-ease),opacity .45s var(--mo-out)}
+  .st-hd header nav .nav-k::before{content:"";width:4px;height:16px;box-sizing:border-box;border:2px solid var(--white-border-color)}
+  .st-hd header nav .nav-k.nav-k--l{transform:translateX(calc(50% - 38px))}
+  .st-hd header nav .nav-k.nav-k--r{justify-content:flex-end;transform:translateX(calc(-50% + 38px))}
+  .st-hd header nav .nav-k--l::before{border-right:0}
+  .st-hd header nav .nav-k--r::before{border-left:0}
+  .st-hd header nav.is-open .nav-k.nav-k--l{transform:translateX(var(--l,0px))}
+  .st-hd header nav.is-open .nav-k.nav-k--r{transform:translateX(var(--r,0px))}
+  /* поточний пункт останній («Контакти»): права дужка меню червона, щоб не було двох поруч */
+  .st-hd header nav.is-open:not(.has-on):has(a.h6-nv:last-of-type[aria-current]) .nav-k--r::before{border-color:var(--border-active-color)}
+  .st-hd header nav.is-open:not(.has-on) a.h6-nv:last-of-type[aria-current]::after{display:none}
+}
+
+/* 1280–1439: розкрите меню по центру не вміщується поруч з іконками — ховаємо їх, поки воно відкрите */
+@media (min-width:1280px) and (max-width:1439px) and (scripting:enabled){
+  .st-hd header > nav.is-open + div > div{opacity:0;visibility:hidden;transition:opacity .12s linear,visibility 0s linear .12s}
 }
 @media (min-width:1280px) and (hover:hover) and (pointer:fine){
-  .st-hd header nav a.h6-nv:hover{color:var(--inverse-text-color)!important}
-  .st-hd header nav a.h6-nv:hover::before,.st-hd header nav a.h6-nv:hover::after{opacity:1;transform:translateX(0);border-color:var(--white-border-color)}
-  .st-hd header nav:has(a.h6-nv:hover) a.h6-nv:not(:hover){color:var(--muted-text-color)!important}
-  .st-hd header nav a.h6-nv:hover svg{transform:rotate(135deg);color:var(--accent-text-color)}
-  /* клавіатура: той самий кінцевий стан без анімації */
-  .st-hd header nav a.h6-nv:focus-visible::before,.st-hd header nav a.h6-nv:focus-visible::after{opacity:1;transform:none;border-color:var(--white-border-color);transition:none}
+  .st-hd header > div > div > a:hover,body:not(.ai-open) .st-hd header .ai-btn:hover{background:none!important;color:var(--accent-text-color)!important}
 }
-@media (prefers-reduced-motion:reduce){
-  .st-hd header nav a.h6-nv,.st-hd header nav a.h6-nv::before,.st-hd header nav a.h6-nv::after,.st-hd header nav a.h6-nv svg{transition:none!important}
+@media (min-width:1280px) and (prefers-reduced-motion:reduce){
+  .st-hd header nav .nav-items,.st-hd header nav a.h6-nv,.st-hd header nav .nav-word,.st-hd header nav .nav-k,.st-hd header > div > div{transition:none!important}
 }
 
-/* ---------- 1280–1439: щоб усе влазило ----------
-   З клітинкою AI хедер на 1280 не вміщався (і без неї бракувало ~30px: лого
-   стискалося і впритул стояло до меню). Тут: проміжок між пунктами 16px і дужки
-   на 10px від тексту, лого 32px без фіксованої ширини, клітинки кабінету/мови/AI
-   48px, кнопка «Обговорити проєкт» за шириною тексту. */
-@media (min-width:1280px) and (max-width:1439px){
-  .st-hd header nav[aria-label]{gap:var(--space-4)!important;margin-right:var(--space-3)!important}
-  .st-hd header nav a.h6-nv::before{left:-10px;transform:translateX(calc(var(--w,0px) / 2 + 6px))}
-  .st-hd header nav a.h6-nv::after{right:-10px;transform:translateX(calc(var(--w,0px) / -2 - 6px))}
-  .st-hd header > a:first-child{width:auto!important;margin-right:var(--space-4)}
-  .st-hd header > div{gap:var(--space-2)!important}
-  .st-hd header > a:first-child img{height:32px!important}
-  .st-hd header > div > div > a,.st-hd header .ai-btn{width:48px!important}
-  .st-hd header .hd-cta{flex:none}
-  .st-hd header .hd-cta > span:first-child{width:auto!important;padding:0 var(--space-4)!important;white-space:nowrap}
-  .st-hd header .hd-cta > span:last-child{}
+/* =========================================================================
+   Лого: сигнал по лінії знака (на всіх ширинах)
+   Раз на 7 с світліший відрізок проходить усередині лінії знака (2.8 с); коли
+   минає середину, ромб повертається на 90°. У img/logo-white-mark.png ромба
+   немає — він у SVG. «Менше руху» — нерухоме лого.
+   ========================================================================= */
+.st-hd header > a:first-child{position:relative}
+.logo-fx{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.logo-fx__tail,.logo-fx__head{fill:none;stroke-width:1.4;stroke-linejoin:miter;stroke-dashoffset:30}
+.logo-fx__tail{stroke:var(--logo-signal-tail-color);stroke-dasharray:18 200}
+.logo-fx__head{stroke:var(--logo-signal-color);stroke-dasharray:4 200}
+.logo-fx__dot{fill:var(--logo-mark-color);transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+  /* !important — бо .st *{animation:none!important} у base.css */
+  .st .logo-fx .logo-fx__tail{animation:logoTail 7s linear infinite!important}
+  .st .logo-fx .logo-fx__head{animation:logoHead 7s linear infinite!important}
+  .st .logo-fx .logo-fx__dot{animation:logoDot 7s linear infinite!important}
 }
-
+@keyframes logoTail{0%{stroke-dashoffset:18;animation-timing-function:var(--mo-ease)}40%,100%{stroke-dashoffset:-101}}
+@keyframes logoHead{0%{stroke-dashoffset:4;animation-timing-function:var(--mo-ease)}40%,100%{stroke-dashoffset:-115}}
+@keyframes logoDot{0%,18%{transform:rotate(0deg);animation-timing-function:var(--mo-ease)}27%,100%{transform:rotate(90deg)}}
 }
