@@ -228,3 +228,4 @@
   .pt-page .hd-cta{margin-right:var(--space-2)}
   .pt-page .hd-cta > span:first-child{min-height:var(--btn-m)}
 }
+@media (min-width:768px) and (max-width:819px){html body.pt-page .hd-cta > span:first-child{padding-left:var(--space-3)!important;padding-right:var(--space-3)!important}html body.pt-page .header__div--v2 > a{width:44px!important;min-width:0!important}}
