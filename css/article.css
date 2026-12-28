@@ -75,6 +75,10 @@
 .ar-body p:last-child{margin-bottom:0}
 .ar-body > p:last-child{margin-bottom:0}
 .ar-body strong{font-weight:500}
+/* загальний текст (абзаци й списки статті) — сірий; заголовки, виділене жирним, посилання та блоки-акценти
+   («Коротка відповідь», «Варто знати», цитата, таблиця) лишаються темними */
+.ar-body > :is(p,ul:not([class]),ol:not([class])){color:var(--second-text-color)}
+.ar-body > :is(p,ul,ol) :is(strong,a[href]){color:var(--main-text-color)}
 .ar-body code{padding:0 var(--space-1);background:var(--second-bg-color);font-family:ui-monospace,Menlo,Consolas,monospace!important;font-size:16px}
 .ar-body > h2{margin:var(--space-16) 0 var(--space-6);font-size:32px;line-height:var(--line-height-base);letter-spacing:-.5px;text-transform:uppercase;scroll-margin-top:var(--space-10)}
 .ar-body > h3{margin:var(--space-10) 0 var(--space-4);font-size:24px;line-height:var(--line-height-base);text-transform:uppercase;scroll-margin-top:var(--space-10)}

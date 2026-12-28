@@ -1,5 +1,5 @@
 /* Molfar — блог (blog/): головна блогу, рубрики, теми.
-   Лише розкладка сторінки. Картка статті (.bl-card), перший екран із фото (.st.au-hero), хедер, футер
+   Лише розкладка сторінки. Картка статті (.bl-card), перший екран (.st.au-hero, без фото), хедер, футер
    і рух (data-mo) — спільні з головною й хабами. Підключається останнім.
    Макет: https://claude.ai/artifact/SFEJQfFPgEekvSbAUWsTx5 */
 
@@ -8,10 +8,27 @@
 .bp-sub{order:30}
 
 /* ---------- Перший екран: поле AI-агента замість кнопки (js/ai.js, data-ai-ask) ---------- */
+/* перший екран — ті самі розміри, що в contacts.css: чорне тло без фото, крихти й H1; AI-пошук — праворуч від H1,
+   висоти не додає; ≤1023 — під H1 на всю ширину */
+.bp-hero{background:var(--dark-bg-color)}
+.bp-hero .au-hero__txt{gap:var(--space-4)}
+@layer site{
+  html body .st.au-hero.bp-hero{height:auto!important;min-height:0!important;padding:var(--space-24) 0 0!important}
+  html body .st.au-hero.bp-hero > div.au-hero__txt{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;max-width:none;padding:var(--space-6) var(--pad-x) var(--space-12)!important}
+  html body .st.au-hero.bp-hero h1{font-size:48px!important;letter-spacing:-1.5px}
+  @media (max-width:767px){
+    html body .st.au-hero.bp-hero > div.au-hero__txt{padding:var(--space-2) var(--pad-x) var(--space-8)!important}
+    html body .st.au-hero.bp-hero h1{font-size:32px!important;letter-spacing:-1px}
+  }
+}
+@media (min-width:1024px){.bp-hero .bp-ask{position:absolute;right:var(--pad-x);bottom:var(--space-12);width:560px}}
+@media (min-width:1024px) and (max-width:1279px){.bp-hero .bp-ask{width:400px}}
+@media (max-width:1023px){.bp-hero .bp-ask{max-width:none;margin-top:var(--space-2)}}
 .bp-ask{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:stretch;width:100%;max-width:640px;margin:0;background:var(--card-bg-color);color:var(--main-text-color)}
 .bp-ask__ic{display:grid;place-items:center;color:var(--accent-text-color)}
 .bp-ask__in{min-width:0;margin:0;padding:0 var(--space-4) 0 0;border:0;border-radius:0;background:transparent;color:inherit;font-family:inherit;font-size:16px;line-height:var(--line-height-base);-webkit-appearance:none;appearance:none}
 .bp-ask__in::placeholder{color:var(--gray-40-text-color);opacity:1}
+.bp-ask__in:placeholder-shown{text-overflow:ellipsis}
 .bp-ask__in:focus{outline:none}
 .bp-ask:focus-within{outline:2px solid var(--main-color);outline-offset:2px}
 .bp-ask__go{display:grid;place-items:center;width:var(--btn-l);aspect-ratio:1 / 1;margin:0;padding:0;border:0;border-radius:0;background:var(--main-color);color:var(--inverse-text-color);cursor:pointer;transition:background-color .25s var(--mo-ease)}

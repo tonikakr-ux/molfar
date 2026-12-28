@@ -1,8 +1,10 @@
 @layer site{
-/* Molfar — Портфоліо (кейси) на головній: курсор «[ Переглянути ]», як у картках послуг (21.12.2026).
+/* Molfar — Портфоліо (кейси), одна секція #v2-cases на всьому сайті: курсор «[ Переглянути ]», як у картках послуг (21.12.2026).
    Лише миша: над рядком курсор-мітка йде за мишею, а «(+)» у рядку прибрано.
    На сенсорних екранах курсора немає, тож «(+)» лишається — він показує, що рядок відкривається.
-   Рух — js/cases.js. Рядок на ховері білий, тому мітка без плашки, темна; над фото — на білій плашці. */
+   Рух — js/cases.js. Рядок на ховері білий, тому мітка без плашки, темна; над фото — на білій плашці.
+   Тло: головна й галузі — темне; хаби послуг і підпослуги — світле (.au-pf, css/audit.css), бо перед кейсами
+   там уже стоїть темна секція. */
 @media (hover:hover) and (pointer:fine){
   #v2-cases .pf-open{display:none!important}
   #v2-cases .pf-row{cursor:none}
@@ -18,5 +20,12 @@
   .pf-cur{display:inline-flex}
   .pf-row.is-cur .pf-cur{--cs:1;--co:1}
   .pf-row.is-cur.on-img .pf-cur{background:var(--card-bg-color)}
+}
+/* світла секція: «Більше робіт» — звичайна світла кнопка S, а не графітова з темної */
+#v2-cases.au-pf .pf-more{background:var(--second-bg-color);color:var(--dark-text-color)!important}
+#v2-cases.au-pf .pf-more i{background:var(--gray-84-bg-color)!important;color:var(--dark-text-color)!important}
+@media (hover:hover) and (pointer:fine){
+  #v2-cases.au-pf .pf-more:hover{background:var(--main-color);color:var(--inverse-text-color)!important}
+  #v2-cases.au-pf .pf-more:hover i{background:var(--main-color-hover)!important;color:var(--inverse-text-color)!important}
 }
 }

@@ -27,14 +27,16 @@
   check();
 })();
 
-/* Планшет (768–1023): теги — не більше 2 рядків, решта ховається в «+N».
-   На десктопі показуємо як у розмітці (до 6 + «+N»), на мобайлі тегів немає. */
+/* Планшет і мобайл (≤1023): теги — не більше 2 рядків, решта ховається в «+N».
+   На десктопі показуємо як у розмітці (до 6 + «+N»). «+N» веде на сторінку послуги. */
 (function () {
-  var mq = window.matchMedia('(min-width:768px) and (max-width:1023px)');
+  var mq = window.matchMedia('(max-width:1023px)');
   var boxes = Array.prototype.slice.call(document.querySelectorAll('#v2-services .srv-chips'));
   if (!boxes.length) return;
   boxes.forEach(function (box) {
     var more = box.querySelector('.srv-chip--more');
+    box._href = box.closest('.srv-row').querySelector('.srv-ttl a').getAttribute('href');
+    if (more) more.href = box._href;
     box._base = more ? parseInt(more.textContent.replace(/\D/g, ''), 10) || 0 : 0;
     box._moreText = more ? more.textContent : '';
   });
@@ -50,7 +52,7 @@
       chips.forEach(function (c) { c.style.display = ''; });
       if (more) { more.textContent = box._moreText; more.style.display = box._moreText ? '' : 'none'; }
       if (!mq.matches) return;
-      if (!more) { more = document.createElement('a'); more.href = '#'; more.className = 'srv-chip srv-chip--more'; box.appendChild(more); box._moreText = ''; }
+      if (!more) { more = document.createElement('a'); more.href = box._href; more.className = 'srv-chip srv-chip--more'; box.appendChild(more); box._moreText = ''; }
       var hidden = 0;
       function label() { more.textContent = '+' + (hidden + box._base); more.style.display = hidden + box._base ? '' : 'none'; }
       label();
@@ -79,6 +81,7 @@
       var r = row.getBoundingClientRect(), z = row.offsetWidth ? r.width / row.offsetWidth : 1;
       row.style.setProperty('--cx', ((e.clientX - r.left) / z).toFixed(1) + 'px');
       row.style.setProperty('--cy', ((e.clientY - r.top) / z).toFixed(1) + 'px');
+      row.classList.toggle('on-img', !!e.target.closest('.srv-media'));
       row.classList.add('is-cur');
     });
     row.addEventListener('pointerleave', function () { row.classList.remove('is-cur'); });
