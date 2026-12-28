@@ -1,7 +1,7 @@
 /* Molfar — відкриття статті з картки: фото переїжджає на своє місце в статті.
-   Наведення: дві дужки розходяться від центру фото до його країв (css/blog.css, .ao-b), стаття завантажується наперед.
-   Клік: звичайний перехід за посиланням, без затримок. Фото в дужках росте й стає обкладинкою, решта сторінки темніє,
-   навколо проявляється стаття. Наприкінці дужки гаснуть, а по краю фото згортається червона лінія.
+   Наведення: стаття завантажується наперед.
+   Клік: звичайний перехід за посиланням, без затримок. Фото росте й стає обкладинкою, решта сторінки темніє,
+   навколо проявляється стаття. Наприкінці по краю фото згортається червона лінія.
    Працює на View Transitions між сторінками (Chrome, Edge, Safari 18.2+): рух і криві — у css/blog.css, скрипт лише дає імена.
    В інших браузерах, з «меншим рухом» чи без JS — миттєвий перехід без анімації. */
 (function () {
@@ -39,18 +39,11 @@
   document.addEventListener('click', function (e) {
     var a = link(e);
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
-    var ph = photo(a); if (!ph || !ph.querySelector('.ao-b')) return;
-    if (opened) opened.classList.remove('is-open');
-    opened = ph; ph.classList.add('is-open'); /* на телефоні наведення немає — дужки з'являються від дотику */
+    var ph = photo(a); if (ph) opened = ph;
   });
 
-  /* частини, що переїжджають: фото й дві дужки. Імена даємо лише на час переходу */
-  var name = function (box, on) {
-    var b = box.querySelectorAll('.ao-b');
-    box.style.viewTransitionName = on ? 'ar-photo' : '';
-    b[0].style.viewTransitionName = on ? 'ar-br-l' : '';
-    b[1].style.viewTransitionName = on ? 'ar-br-r' : '';
-  };
+  /* частина, що переїжджає, — фото. Ім'я даємо лише на час переходу */
+  var name = function (box, on) { box.style.viewTransitionName = on ? 'ar-photo' : ''; };
 
   window.addEventListener('pageswap', function (e) {
     if (!e.viewTransition) return;
@@ -62,7 +55,7 @@
   });
 
   /* «Назад»: список без сліду переходу */
-  window.addEventListener('pageshow', function () { if (opened) { name(opened, false); opened.classList.remove('is-open'); } opened = null; });
+  window.addEventListener('pageshow', function () { if (opened) name(opened, false); opened = null; });
 
   /* ---------- Куди прийшли. Скрипт стоїть на початку body, тож обробник є ще до першого кадру ---------- */
   window.addEventListener('pagereveal', function (e) {
@@ -73,7 +66,7 @@
     if (from !== location.href || !cover || still.matches) { e.viewTransition.skipTransition(); return; }
 
     document.documentElement.classList.add('ao-in');
-    cover.insertAdjacentHTML('beforeend', '<i class="ao-b ao-b--l"></i><i class="ao-b ao-b--r"></i><i class="ao-ln"></i>');
+    cover.insertAdjacentHTML('beforeend', '<i class="ao-ln"></i>');
     name(cover, true);
     var end = function () { name(cover, false); cover.classList.add('is-landed'); setTimeout(function () { cover.querySelectorAll('i').forEach(function (n) { n.remove(); }); }, 700); };
     e.viewTransition.finished.then(end, end);

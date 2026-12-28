@@ -261,7 +261,8 @@ img{max-width:100%}
 @media (hover:hover) and (pointer:fine){
 .ind-track:not(.m-b) .ind-card:hover,.ind-track:not(.m-b):hover .ind-card.on:not(:hover){flex:0 0 86%!important;height:400px}
 }
-  .ind-card .ind-body{padding:var(--space-5)}
+  .ind-card .ind-body{padding:var(--space-5) var(--space-2) var(--space-2)}
+  .ind-card .ind-lb,.ind-card .ind-s{padding-inline:var(--space-3)}
   .ind-card .ind-s{font-size:20px!important;width:auto!important}
 
   /* квіз */

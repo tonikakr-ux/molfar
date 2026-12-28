@@ -147,7 +147,7 @@
   if (up) up.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   /* Дропдаун «Як з вами зв'язатися?» у фірмовому стилі (нативний select лишається для форми) */
-  $$('select#f-contact').forEach(function (sel) {
+  $$('select#f-contact, select[data-dd]').forEach(function (sel) {
     var wrap = document.createElement('div'); wrap.className = 'dd';
     sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel);
     var btn = document.createElement('button');

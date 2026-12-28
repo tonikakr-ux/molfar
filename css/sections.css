@@ -356,3 +356,7 @@
   html body details.fq[open]:not(#_) .brk svg.plus{color:var(--accent-text-color)!important}
   html body details.fq:not(#_) > p{padding:0 var(--space-4) var(--space-6)!important;font-size:16px!important;line-height:var(--line-height-long)!important}
 }}
+
+/* футер: «Швидка в проєкті» — восьмий пункт послуг, червона блискавка */
+.footer__sos{display:inline-flex;align-items:center;gap:var(--space-2)}
+.footer__sos svg{flex:none;color:var(--accent-text-color)}
