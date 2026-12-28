@@ -20,8 +20,8 @@
   body.nav-open .st-hd header nav.svc-open .nav-sub{grid-template-rows:1fr}
   .nav-sub > ul{min-height:0;overflow:hidden;list-style:none;margin:0;padding:0}
   .nav-sub a{display:block;padding:var(--space-3) 0 var(--space-3) var(--space-4);font-size:14px;line-height:var(--line-height-base);color:var(--main-text-color)!important;text-decoration:none;border-bottom:1px solid var(--gray-89-border-color)}
-  .st-hd header nav > a.h6-nv[aria-controls] svg{transition:transform .25s var(--mo-ease)}
-  .st-hd header nav.svc-open > a.h6-nv[aria-controls] svg{transform:rotate(45deg)}
+  .st-hd header nav a.h6-nv[aria-controls] svg{transition:transform .25s var(--mo-ease)}
+  .st-hd header nav.svc-open a.h6-nv[aria-controls] svg{transform:rotate(45deg)}
 }
 
 /* ---------- мобайл: меню на весь екран ---------- */
@@ -52,8 +52,8 @@
   body.nav-open .st-hd header nav a.h6-nv::before{content:"/0" counter(nv);font-family:"e-Ukraine",Arial,sans-serif!important;font-size:12px;font-weight:300;line-height:var(--line-height-base);letter-spacing:0;text-transform:none;color:var(--muted-text-color)}
   body.nav-open .st-hd header nav a.h6-nv svg{width:24px;height:24px;justify-self:end}
   body.nav-open .st-hd header nav a.h6-nv:hover{color:var(--inverse-text-color)!important;text-decoration:none!important}
-  body.nav-open .st-hd header nav.svc-open > a.h6-nv[aria-controls]{border-bottom-color:transparent!important}
-  body.nav-open .st-hd header nav.svc-open > a.h6-nv[aria-controls]::before{color:var(--accent-text-color)}
+  body.nav-open .st-hd header nav.svc-open a.h6-nv[aria-controls]{border-bottom-color:transparent!important}
+  body.nav-open .st-hd header nav.svc-open a.h6-nv[aria-controls]::before{color:var(--accent-text-color)}
   body.nav-open .st-hd header nav a.h6-nv:nth-of-type(2){animation-delay:.07s}
   body.nav-open .st-hd header nav a.h6-nv:nth-of-type(3){animation-delay:.14s}
   body.nav-open .st-hd header nav a.h6-nv:nth-of-type(4){animation-delay:.21s}

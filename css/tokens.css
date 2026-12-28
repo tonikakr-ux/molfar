@@ -143,6 +143,11 @@
   --white-border-color: #ffffff;
   --white-shadow-color: #ffffff;
 
+  /* Лого: ромб знака і сигнал, що йде по лінії (css/nav-brk.css) */
+  --logo-mark-color: #e70e1e;
+  --logo-signal-color: #ffb0ac;
+  --logo-signal-tail-color: #f74a4a;
+
   /* Типографіка: база 16px / 120% */
   --font-main: "e-Ukraine", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-accent: "NAMU Pro", "e-Ukraine", "Helvetica Neue", Helvetica, Arial, sans-serif;
