@@ -20,7 +20,7 @@ ARW='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d=
 MORE=re.search(r'class="pf-more"><span>.*?</span><i>(.*?)</i>',hubs['development'],re.S).group(1)
 HOME=open(R+'index.html').read()
 OPEN=re.search(r'<span class="pf-open">.*?</span>(?=<span class="pf-imgs">)',HOME,re.S).group(0)
-HMORE=re.search(r'<a href="[^"]*" class="pf-more cases__pf-more">.*?</a>',HOME,re.S).group(0).replace('href="#"','href="index.html#v2-cases"').replace('Більше робіт','Усі кейси')
+HMORE=re.search(r'<a href="[^"]*" class="pf-more cases__pf-more">.*?</a>',HOME,re.S).group(0).replace('Більше робіт','Усі кейси')
 # рядок кейсу: екрани <img>-2, -3 (якщо є), далі обкладинка
 import os
 def pics_of(im): return [f'{im}-{i}' for i in (2,3) if os.path.exists(R+f'img/industries/{im}-{i}.webp')]+[im]
