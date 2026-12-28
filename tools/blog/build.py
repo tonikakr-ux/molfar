@@ -222,7 +222,7 @@ def foot(up, scripts=""):
 <script src="{up}js/main.js?v={MAIN}"></script>
 <script src="{up}js/motion.js?v=20261202a"></script>
 <script src="{up}js/menu.js?v=20261204a"></script>
-<script src="{up}js/ai.js?v=20261221c"></script>
+<script src="{up}js/ai.js?v=20261228a"></script>
 <script src="{up}js/blog.js?v={VER}"></script>
 {scripts}<div class="ai-toast" role="status" aria-live="polite"></div>
 </body>

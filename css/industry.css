@@ -1,0 +1,119 @@
+/* Molfar — шаблон сторінки галузі. Підключається після service.css.
+   Спільне: перший екран (.au-hero), болі (.au-reason), специфіка (.sv-scope), кроки (.sa), послуги (.au-svc), FAQ, SEO-текст, форма, футер.
+   Нове (префікс in-): пакети, інтеграції, інші галузі. Кейси — секція головної (.pf). Опис: claude/INDUSTRY_PAGE.md. */
+
+/* порядок секцій */
+.in-page .au-reasons{order:20}
+.in-page .in-packs{order:40}
+.in-page .in-int{order:50}
+.in-page .cases__pf{order:60}
+.in-page .in-spec{order:70}
+.in-page .sv-process{order:80}
+.in-page .in-svc{order:90}
+.in-page .faq__section{order:100}
+.in-page .seo__section{order:110}
+.in-page .form__section{order:120}
+.in-page .in-oth{order:130}
+.in-page .au-head > h2 > span{display:block}
+.in-page .au-reasons{padding-top:var(--sv-y);padding-bottom:var(--sv-y)}
+.in-page .sv-process{margin-bottom:var(--sv-y)}
+.in-page .in-svc{padding-top:0;padding-bottom:0}
+.in-page .seo__section{padding-bottom:0}
+.in-ph{color:var(--muted-text-color)}
+:is(.in-pack__a,.in-o__p) svg{display:block;flex:none}
+/* болі: лінії на одному рівні, рекомендація — внизу картки */
+.in-page .au-reason__body{flex:1;margin-top:0}
+.in-page .au-reason__rec{margin-top:auto;padding-top:var(--space-4)}
+
+/* 1. Перший екран: фото галузі праворуч, без лупи */
+.in-hero .in-photo .au-photo__img{left:auto;right:0;width:62%;transform-origin:50% 50%}
+.in-page .in-hero .hero__sh{background:linear-gradient(180deg,var(--overlay-dark-90) 0,var(--overlay-dark-0) 34%),linear-gradient(90deg,var(--dark-bg-color) 38%,var(--overlay-dark-70) 56%,var(--overlay-dark-20) 100%)}
+@layer site{
+  html body.in-page .st.in-hero{height:640px!important}
+  html body.in-page .st.in-hero h1{font-size:56px!important}
+  @media (max-width:1023px){html body.in-page .st.in-hero h1{font-size:48px!important}}
+  @media (max-width:767px){
+    html body.in-page .st.in-hero{height:auto!important;padding-top:var(--space-55)!important}
+    html body.in-page .st.in-hero h1{font-size:32px!important;letter-spacing:-1px}
+  }
+}
+
+/* Темні секції */
+.in-packs,.in-oth{padding:var(--sv-y) 0;background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.in-packs .wrap,.in-int .wrap,.in-oth .wrap{display:flex;flex-direction:column;gap:var(--space-12)}
+.in-packs .au-head h2,.in-oth .au-head h2{color:var(--inverse-text-color)}
+.in-page :is(.in-packs,.in-oth) .au-head > h2 > span{color:var(--gray-63-text-color)}
+/* 3. Пакети: білі картки на темному */
+.in-packs__g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6)}
+.in-pack{color:var(--main-text-color);display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0;background:var(--card-bg-color)}
+.in-pack__t{margin:0;padding:var(--space-8) var(--space-8) 0;font-family:var(--font-accent);font-weight:400;font-size:32px;line-height:var(--line-height-base);text-transform:uppercase}
+.in-pack__w{margin:0;padding:var(--space-3) var(--space-8) var(--space-6);font-size:16px;line-height:var(--line-height-long);color:var(--second-text-color)}
+.in-pack__l{display:grid;align-content:start;gap:var(--space-3);margin:0 var(--space-8);padding:var(--space-6) 0 var(--space-8);border-top:1px solid var(--border-color);list-style:none;font-size:16px;line-height:var(--line-height-base)}
+.in-pack__l li{display:grid;grid-template-columns:8px minmax(0,1fr);gap:var(--space-3)}
+.in-pack__l li::before{content:"";width:8px;height:8px;margin-top:6px;background:var(--main-color)}
+.in-pack__l .in-pack__all{color:var(--second-text-color)}
+.in-pack__l .in-pack__all::before{background:var(--main-text-color)}
+.in-pack__f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 var(--space-8);border-top:1px solid var(--border-color)}
+.in-pack__f div{display:grid;gap:var(--space-2);padding:var(--space-4) 0}
+.in-pack__f div + div{padding-left:var(--space-5);border-left:1px solid var(--border-color)}
+.in-pack__f dt{font-size:12px;line-height:var(--line-height-base);color:var(--second-text-color)}
+.in-pack__f dd{margin:0;font-size:16px;font-weight:500;line-height:var(--line-height-base)}
+.in-pack__a{display:grid;grid-template-columns:minmax(0,1fr) 56px;align-items:center;border-top:1px solid var(--border-color);color:var(--main-text-color);font-weight:500;text-decoration:none;transition:background-color .25s,color .25s}
+.in-pack__a span{padding:var(--space-4) var(--space-8)}
+.in-pack__a i{display:grid;place-items:center;width:56px;height:56px;background:var(--main-color);color:var(--inverse-text-color)}
+
+/* 4. Інтеграції */
+.in-int{padding:var(--sv-y) 0}
+.in-int__l{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--gray-83-border-color)}
+.in-int__l li{display:grid;grid-template-columns:241px minmax(0,1fr) auto;align-items:baseline;gap:var(--space-5);padding:var(--space-6) 0;border-top:1px solid var(--gray-83-border-color)}
+.in-page .in-int__l h3{margin:0;font-family:"e-Ukraine",Arial,sans-serif!important;font-weight:400;font-size:16px;line-height:var(--line-height-base);text-transform:none;color:var(--second-text-color)}
+.in-int__l p{margin:0;font-size:24px;line-height:var(--line-height-base);color:var(--main-text-color)}
+.in-int__l a{color:var(--main-text-color);font-size:16px;line-height:var(--line-height-base);text-decoration:underline;text-decoration-color:var(--main-color);text-underline-offset:4px}
+.in-st{display:grid;grid-template-columns:261px minmax(0,1fr);align-items:center;border-top:1px solid var(--gray-83-border-color)}
+
+/* 5. Кейси: секція головної на темному, без перемикання теми */
+.in-page .cases__pf{padding:var(--sv-y) 0;background:var(--dark-bg-color);color:var(--inverse-text-color)}
+
+/* 6. Специфіка: шість плиток */
+.in-spec .sv-scope__top{margin-bottom:var(--space-4)}
+
+/* 12. Інші галузі */
+.in-oth{border-bottom:1px solid var(--gray-19-border-color)}
+.in-oth__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-1)}
+.in-o{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4 / 3;overflow:hidden;background:var(--gray-12-bg-color);color:var(--inverse-text-color);text-decoration:none}
+.in-o img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--mo-out)}
+.in-o__p{position:relative;display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);min-height:56px;padding:0 var(--space-4) 0 var(--space-5);background:var(--gray-12-bg-color);font-size:16px;line-height:var(--line-height-base);transition:background-color .25s}
+.in-o__q{margin:auto var(--space-5) auto;font-family:var(--font-accent);font-size:24px;line-height:var(--line-height-base);text-transform:uppercase}
+.in-o--ask .in-o__p{background:var(--main-color)}
+
+@media (hover:hover) and (pointer:fine){
+  .in-pack__a:hover{background:var(--main-color);color:var(--inverse-text-color)}
+  .in-pack__a:hover i{background:var(--main-color-hover)}
+  .in-int__l a:hover{color:var(--main-color)}
+  .in-o:hover img{transform:scale(1.05)}
+  .in-o:hover .in-o__p{background:var(--main-color)}
+}
+@media (max-width:1279px){
+  .in-pack__t,.in-pack__w,.in-pack__a span{padding-left:var(--space-5);padding-right:var(--space-5)}
+  .in-pack__l,.in-pack__f{margin-left:var(--space-5);margin-right:var(--space-5)}
+  .in-oth__g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .in-o{aspect-ratio:2 / 1}
+}
+@media (max-width:1023px){
+  .in-st{grid-template-columns:minmax(0,1fr);padding-top:var(--space-5)}
+  .in-packs__g{grid-template-columns:minmax(0,1fr)}
+  .in-pack{grid-template-rows:none;grid-row:auto}
+}
+@media (max-width:767px){
+  .in-int__l li{grid-template-columns:minmax(0,1fr);gap:var(--space-2);padding:var(--space-5) 0}
+  .in-page .in-int__l h3,.in-int__l a{font-size:14px}
+  .in-int__l a{justify-self:start}
+  .in-int__l p{font-size:20px}
+  .in-hero .in-photo .au-photo__img{width:100%;height:62%;bottom:auto}
+  html body.in-page .in-hero .hero__sh{background:linear-gradient(180deg,var(--overlay-dark-70) 0,var(--overlay-dark-20) 24%,var(--dark-bg-color) 62%)!important}
+  .in-oth__g{grid-template-columns:minmax(0,1fr)}
+  .in-o{aspect-ratio:auto}
+  .in-o img{display:none}
+  .in-o__q{display:none}
+}
+@media (prefers-reduced-motion:reduce){.in-o img{transition:none}}
