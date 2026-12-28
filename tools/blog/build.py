@@ -25,7 +25,7 @@ TYPES = D["types"]
 AUTHORS = D["authors"]
 ALL = D["articles"]
 ARTS = [a for a in ALL if not a.get("unlisted")]  # unlisted — сторінка є, у списках немає
-VER = "20261228a"
+VER = "20261228b"
 MAIN = "20261202-1100"
 PLACEHOLDER = "placeholder"
 
@@ -74,7 +74,6 @@ DOCK = cut(r'<div class="rb-stack dock__rb-stack">.*?(?=\n<!-- |\n<section)', "�
 FOOTER = cut(r'<footer class="ft footer__ft">.*?</footer>', "футер")
 STYLES = re.findall(r'<link rel="stylesheet" href="css/(?!theme-scroll)[^"]+">', SRC)
 BOOT = cut(r'<script>\(function\(\)\{var r=document\.documentElement.*?</script>', "стартовий скрипт")
-HERO = cut(r'<div class="pst hero__pst au-photo">.*?<div class="grain hero__grain"></div>', "фото першого екрана")
 
 CHEV = '<path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="currentColor"></path>'
 BACK = '<path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"></path>'
@@ -258,8 +257,8 @@ def page(path, info, items, crumbs, heading, cat=None, tag=None, pinned=None):
 '''
         more = ' data-more="6"' if len(chunk) > 6 else ""
         body = head(title, desc, url, robots, [crumb_ld, ld(coll)], up, "bp-page") + f'''
-<!-- ПЕРШИЙ ЕКРАН: крихти, H1, поле AI-агента (компонент хабу .st.au-hero) -->
-<div class="st hero__st au-hero bp-hero">{relink(HERO, up)[0]}<div class="st-hd hero__st-hd">{header}</div><div class="hero__div pos-b76 au-hero__txt">
+<!-- ПЕРШИЙ ЕКРАН: як на «Контактах» (чорне тло без фото): крихти, H1; плюс поле AI-агента -->
+<div class="st hero__st au-hero bp-hero"><div class="st-hd hero__st-hd">{header}</div><div class="hero__div pos-b76 au-hero__txt">
 <nav aria-label="Навігаційний шлях"><ol class="au-hero__crumbs">{crumbs_html}</ol></nav>
 <h1 class="hero__h1 t-upper">{D["blog"]["h1"][0]} <span class="hero__span">{D["blog"]["h1"][1]}</span></h1>
 <form class="bp-ask" role="search" data-ai-ask><span class="bp-ask__ic">{STAR}</span><input class="bp-ask__in" type="search" name="q" autocomplete="off" maxlength="300" aria-label="Запитання до AI-агента Molfar" placeholder="Запитайте AI-агента" data-placeholder-wide="Запитайте AI-агента: яка CRM мені підійде?"><button class="bp-ask__go" type="submit" aria-label="Запитати AI-агента">{icon(24, CHEV)}</button></form>
