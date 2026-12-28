@@ -19,11 +19,9 @@
   .st-hd header > nav[aria-label]{position:relative;gap:0!important;margin:0!important;padding:0 var(--space-1)}
   .st-hd header > div{justify-self:end;gap:var(--space-3)!important}
 
-  /* ---------- праворуч: іконки без коробок, кнопка S ---------- */
-  .st-hd header > div > div{min-height:0!important;border:0!important;background:none!important;backdrop-filter:none!important;transition:opacity .25s var(--mo-ease),visibility 0s}
-  .st-hd header > div > div > a,.st-hd header .ai-btn{width:var(--btn-s)!important;height:var(--btn-s);border:0!important}
-  .st-hd header > div > div > a,.st-hd header .ai-btn:not(:hover){background:none!important}
-  body.ai-open .st-hd header .ai-btn{background:var(--card-bg-color)!important}
+  /* ---------- праворуч: іконки на темній плашці, заввишки з кнопку S ---------- */
+  .st-hd header > div > div{min-height:0!important;height:var(--btn-s);transition:opacity .25s var(--mo-ease),visibility 0s}
+  .st-hd header > div > div > a,.st-hd header .ai-btn{width:var(--btn-s)!important}
   .st-hd header > div > div svg{width:20px;height:20px}
   .st-hd header .hd-cta{flex:none}
   .st-hd header .hd-cta > span:first-child{width:auto!important;padding:0 var(--space-4)!important;font-size:14px!important;white-space:nowrap}
@@ -71,9 +69,6 @@
 /* 1280–1439: розкрите меню по центру не вміщується поруч з іконками — ховаємо їх, поки воно відкрите */
 @media (min-width:1280px) and (max-width:1439px) and (scripting:enabled){
   .st-hd header > nav.is-open + div > div{opacity:0;visibility:hidden;transition:opacity .12s linear,visibility 0s linear .12s}
-}
-@media (min-width:1280px) and (hover:hover) and (pointer:fine){
-  .st-hd header > div > div > a:hover,body:not(.ai-open) .st-hd header .ai-btn:hover{background:none!important;color:var(--accent-text-color)!important}
 }
 @media (min-width:1280px) and (prefers-reduced-motion:reduce){
   .st-hd header nav .nav-items,.st-hd header nav a.h6-nv,.st-hd header nav .nav-word,.st-hd header nav .nav-k,.st-hd header > div > div{transition:none!important}
