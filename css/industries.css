@@ -4,7 +4,6 @@
 @layer site{
   html body.il-page .st.il-hero{height:320px!important;min-height:0!important}
   html body.il-page .st.il-hero > div.au-hero__txt{bottom:var(--space-12)!important;max-width:none;right:var(--space-20)}
-  @media (min-width:768px){html body.il-page .st.il-hero h1{font-size:min(64px,calc((100vw - 176px) / 18.4))!important;white-space:nowrap}} /* заголовок в один рядок */
   @media (max-width:767px){
     html body.il-page .st.il-hero{height:auto!important;padding-top:var(--space-30)!important;padding-bottom:var(--space-10)!important}
     html body.il-page .st.il-hero h1{font-size:32px!important;letter-spacing:-1px}
