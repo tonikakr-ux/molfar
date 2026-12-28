@@ -7,9 +7,8 @@
 .bp-layout{order:20}
 .bp-sub{order:30}
 
-/* ---------- Перший екран: поле AI-агента замість кнопки (js/ai.js, data-ai-ask) ---------- */
-/* перший екран — ті самі розміри, що в contacts.css: чорне тло без фото, крихти й H1; AI-пошук — праворуч від H1,
-   висоти не додає; ≤1023 — під H1 на всю ширину */
+/* ---------- Перший екран і поле AI-агента (js/ai.js, data-ai-ask) ---------- */
+/* перший екран — ті самі розміри, що в contacts.css: чорне тло без фото, крихти й H1 */
 .bp-hero{background:var(--dark-bg-color)}
 .bp-hero .au-hero__txt{gap:var(--space-4)}
 @layer site{
@@ -21,10 +20,8 @@
     html body .st.au-hero.bp-hero h1{font-size:32px!important;letter-spacing:-1px}
   }
 }
-@media (min-width:1024px){.bp-hero .bp-ask{position:absolute;right:var(--pad-x);bottom:var(--space-12);width:560px}}
-@media (min-width:1024px) and (max-width:1279px){.bp-hero .bp-ask{width:400px}}
-@media (max-width:1023px){.bp-hero .bp-ask{max-width:none;margin-top:var(--space-2)}}
-.bp-ask{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:stretch;width:100%;max-width:640px;margin:0;background:var(--card-bg-color);color:var(--main-text-color)}
+/* AI-пошук — на полотні сторінки, над фільтром, на всю ширину контенту */
+.bp-ask{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:stretch;width:100%;margin:0;background:var(--card-bg-color);color:var(--main-text-color)}
 .bp-ask__ic{display:grid;place-items:center;color:var(--accent-text-color)}
 .bp-ask__in{min-width:0;margin:0;padding:0 var(--space-4) 0 0;border:0;border-radius:0;background:transparent;color:inherit;font-family:inherit;font-size:16px;line-height:var(--line-height-base);-webkit-appearance:none;appearance:none}
 .bp-ask__in::placeholder{color:var(--gray-40-text-color);opacity:1}
@@ -42,10 +39,11 @@
 }
 
 /* ---------- Розкладка ---------- */
-.bp-layout{display:grid;gap:var(--space-12);width:100%;padding-top:var(--space-24);padding-bottom:var(--space-24)}
+.bp-layout{display:grid;gap:var(--space-12);width:100%;padding-top:var(--space-16);padding-bottom:var(--space-24)}
 .bp-main{display:grid;gap:var(--space-20);min-width:0}
 
 /* ---------- Фільтр: рубрики й теми в одному рядку, активна — з червоною лінією ---------- */
+.bp-ask + .bp-filter{margin-top:calc(-1 * var(--space-4))}
 .bp-filter{min-width:0;border-bottom:1px solid var(--gray-79-border-color)}
 .bp-filter ul{display:flex;flex-wrap:wrap;gap:0 var(--space-8);margin:0;padding:0;list-style:none}
 .bp-filter a{position:relative;display:block;padding:var(--space-4) 0;font-family:var(--font-accent)!important;font-size:16px;line-height:var(--line-height-base);text-transform:uppercase;white-space:nowrap;color:var(--gray-40-text-color);text-decoration:none;transition:color .25s var(--mo-ease)}
@@ -96,7 +94,7 @@
 
 /* ---------- Адаптив (брейкпоінти сайту: 1279 / 1023 / 767) ---------- */
 @media (max-width:1279px){
-  .bp-layout{padding-top:var(--space-16)}
+  .bp-layout{padding-top:var(--space-12)}
   .bp-main{gap:var(--space-16)}
   .bp-sub{padding-bottom:var(--space-24)}
 }

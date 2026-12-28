@@ -25,7 +25,7 @@ TYPES = D["types"]
 AUTHORS = D["authors"]
 ALL = D["articles"]
 ARTS = [a for a in ALL if not a.get("unlisted")]  # unlisted — сторінка є, у списках немає
-VER = "20261228b"
+VER = "20261228c"
 MAIN = "20261202-1100"
 PLACEHOLDER = "placeholder"
 
@@ -257,18 +257,18 @@ def page(path, info, items, crumbs, heading, cat=None, tag=None, pinned=None):
 '''
         more = ' data-more="6"' if len(chunk) > 6 else ""
         body = head(title, desc, url, robots, [crumb_ld, ld(coll)], up, "bp-page") + f'''
-<!-- ПЕРШИЙ ЕКРАН: як на «Контактах» (чорне тло без фото): крихти, H1; плюс поле AI-агента -->
+<!-- ПЕРШИЙ ЕКРАН: як на «Контактах» (чорне тло без фото): крихти, H1 -->
 <div class="st hero__st au-hero bp-hero"><div class="st-hd hero__st-hd">{header}</div><div class="hero__div pos-b76 au-hero__txt">
 <nav aria-label="Навігаційний шлях"><ol class="au-hero__crumbs">{crumbs_html}</ol></nav>
 <h1 class="hero__h1 t-upper">{D["blog"]["h1"][0]} <span class="hero__span">{D["blog"]["h1"][1]}</span></h1>
-<form class="bp-ask" role="search" data-ai-ask><span class="bp-ask__ic">{STAR}</span><input class="bp-ask__in" type="search" name="q" autocomplete="off" maxlength="300" aria-label="Запитання до AI-агента Molfar" placeholder="Запитайте AI-агента" data-placeholder-wide="Запитайте AI-агента: яка CRM мені підійде?"><button class="bp-ask__go" type="submit" aria-label="Запитати AI-агента">{icon(24, CHEV)}</button></form>
 </div></div>
 
 <!-- Мобільна панель і бокові дії — без змін -->
 {relink(DOCK, up)[0]}
 
-<!-- ФІЛЬТР + СТАТТІ (картки .bl-card з головної) -->
+<!-- AI-ПОШУК + ФІЛЬТР + СТАТТІ (картки .bl-card з головної) -->
 <div class="wrap bp-layout">
+<form class="bp-ask" role="search" data-ai-ask><span class="bp-ask__ic">{STAR}</span><input class="bp-ask__in" type="search" name="q" autocomplete="off" maxlength="300" aria-label="Запитання до AI-агента Molfar" placeholder="Запитайте AI-агента" data-placeholder-wide="Запитайте AI-агента: яка CRM мені підійде?"><button class="bp-ask__go" type="submit" aria-label="Запитати AI-агента">{icon(24, CHEV)}</button></form>
 {nav(up, cat, tag)}
 <div class="bp-main">
 {feat}<section class="bp-list" aria-labelledby="bp-list-title">
