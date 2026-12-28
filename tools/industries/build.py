@@ -64,7 +64,7 @@ def page(k):
     H=H.replace('<li><a href="development.html" aria-current="page">','<li><a href="development.html">')
     H=re.sub(r'<div class="pst hero__pst au-photo">.*?</div>',f'<div class="pst hero__pst au-photo in-photo"><img class="au-photo__img" src="{img}" alt="{n}: фото" style="object-position:{d["pos"]}" fetchpriority="high" decoding="async"></div>',H,count=1,flags=re.S)
     H=H.replace('<div class="st hero__st au-hero">','<div class="st hero__st au-hero in-hero">')
-    H=H.replace('<li><a href="development.html">Розробка</a></li><li aria-hidden="true">','<li><a href="index.html#v2-industries">Галузі</a></li><li aria-hidden="true">')
+    H=H.replace('<li><a href="development.html">Розробка</a></li><li aria-hidden="true">','<li><a href="industries.html">Галузі</a></li><li aria-hidden="true">')
     H=re.sub(r'<li aria-current="page">.*?</li>',f'<li aria-current="page">{n}</li>',H)
     H=re.sub(r'<h1 .*?</h1>',f'<h1 class="hero__h1 t-upper">{d["h"][0]} <span class="hero__span">{d["h"][1]}</span></h1>',H,flags=re.S)
     H=re.sub(r'<p class="au-hero__lead">.*?</p>',lambda m:f'<p class="au-hero__lead">{d["lead"]}</p>',H,flags=re.S)
