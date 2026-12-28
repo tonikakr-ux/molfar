@@ -7,8 +7,8 @@
    Три розкладки (макет: https://claude.ai/artifact/Sg2LN2D4CudgbXbCZVy2NP):
    Секція на темному фоні #141414 (21.12.2026). Картки кольору фону, на ховер — білі; на мобайлі білі (21.12.2026).
    Побудова картки — як у списку «Галузі роботи» (css/industries.css), 28.12.2026: фото впритул до країв
-   картки, стрілка в його куті, підпослуги тегами внизу середньої колонки, без опису. Номер — над назвою.
-   ≥1024  десктоп: назва | теги | фото. Фото й стрілку видно лише в активному рядку.
+   картки, стрілка в його куті, підпослуги тегами під назвою, без опису. Номер — над назвою.
+   ≥1024  десктоп: назва й теги | фото. Фото й стрілку видно лише в активному рядку.
           Ховер (миша): картка стає білою, теги чорні, стрілка червона, курсор над карткою — «[ Переглянути ]»
           без плашки; над тегами, назвою й стрілкою курсор звичайний.
    768–1023 планшет: теги під назвою, до 2 рядків; фото вужче.
@@ -21,22 +21,20 @@
   /* смужка складеного рядка: відступ + номер (12px × 120% + 4px) + назва + такий самий відступ */
   --srv-step:calc(var(--srv-pt) * 2 + 18px + var(--srv-ttl) * 1.2);
   --srv-top:24px;     /* відступ стопки від верху екрана */
-  /* однакова висота рядка: усе, що лишається під стопкою, від 260 до 400px.
-     / --z — бо на екранах >1920 сторінку масштабує html{zoom} */
-  --srv-h:clamp(260px, calc(100vh / var(--z,1) - var(--srv-top) - (var(--n) - 1) * var(--srv-step) - 16px), 400px);
+  --srv-h:216px;      /* однакова висота картки: номер, назва, 2 рядки тегів; нижчі картки — 28.12.2026 */
   /* пауза на кожній картці: стільки ще треба проскролити, поки відкрита картка стоїть на місці,
-     перш ніж під'їде наступна. Без неї картка змінювалась кожні ~200px скролу — не встигали прочитати
-     й побачити кейс. Рядок сітки вищий за картку на цю величину, сама картка лишається --srv-h */
-  --srv-hold:clamp(240px, calc(50vh / var(--z,1)), 480px);
+     перш ніж її накриє наступна. Коротка (було 240–480px), щоб картки з'являлися одна за одною швидше.
+     / --z — бо на екранах >1920 сторінку масштабує html{zoom} */
+  --srv-hold:clamp(80px, calc(12vh / var(--z,1)), 120px);
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  grid-template-rows:repeat(var(--n),calc(var(--srv-h) + var(--srv-hold))) 240px;
+  grid-template-rows:repeat(var(--n),calc(var(--srv-h) + var(--srv-hold))) 160px;
 }
 .srv-wrap{grid-column:1;margin-bottom:calc((var(--n) - 1 - var(--i)) * var(--srv-step));pointer-events:none}
 .srv-row{
   position:sticky;top:calc(var(--srv-top) + var(--i) * var(--srv-step));pointer-events:auto;
   height:var(--srv-h);box-sizing:border-box;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 400px;gap:var(--space-8);
+  display:grid;grid-template:"head side" auto "chips side" minmax(0,1fr) / minmax(0,1fr) 400px;gap:var(--space-6) var(--space-8);
   padding:0 0 0 var(--space-8);background:var(--bg-color);border-top:1px solid var(--gray-79-border-color);
   transition:background .45s cubic-bezier(.7,0,.2,1);
 }
@@ -55,7 +53,7 @@
 
 .srv-main{display:contents}
 /* номер над назвою: тонкий, світло-сірий, у форматі /01 */
-.srv-head{min-width:0;padding-top:var(--srv-pt);display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1)}
+.srv-head{grid-area:head;min-width:0;padding-top:var(--srv-pt);display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1)}
 .srv-num{font-size:12px;font-weight:300;line-height:var(--line-height-base);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--gray-62-text-color);transition:color .25s cubic-bezier(.7,0,.2,1)}
 .srv-on .srv-num{color:var(--accent-text-color)}
 
@@ -68,8 +66,8 @@
 .srv-ttl a:hover{color:var(--accent-text-color)}
 }
 
-/* підпослуги тегами; до 6 видно всі, далі «+N». Стоять унизу картки, тож у стопці не визирають */
-.srv-chips{display:flex;flex-wrap:wrap;gap:var(--space-1);align-self:end;min-width:0;padding-bottom:var(--space-8)}
+/* підпослуги тегами; до 6 видно всі, далі «+N». Стоять під назвою, на 24px нижче, тож у стопці не визирають */
+.srv-chips{display:flex;flex-wrap:wrap;gap:var(--space-1);grid-area:chips;align-self:start;min-width:0;max-width:520px;padding-bottom:var(--space-5)}
 .srv-chip{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-3);background:var(--dark-bg-color);color:var(--inverse-text-color);font-size:14px;line-height:var(--line-height-base);text-decoration:none;transition:background .2s,color .2s}
 .srv-chip--more{color:var(--gray-62-text-color)}
 @media (hover:hover) and (pointer:fine){
@@ -77,7 +75,7 @@
 }
 
 /* фото кейсу впритул до країв картки, стрілка — у його правому нижньому куті */
-.srv-side{grid-column:3;position:relative;align-self:stretch;min-width:0}
+.srv-side{grid-area:side;position:relative;align-self:stretch;min-width:0}
 /* фото видно лише в активному рядку: проявляється шторкою знизу, коли рядок біліє */
 .srv-media{position:absolute;inset:0;display:block;overflow:hidden;background:var(--graphite-bg-color);
   clip-path:inset(100% 0 0 0);opacity:0;pointer-events:none;
@@ -117,7 +115,7 @@
 /* вузький десктоп: вужче фото й менша назва, щоб вона вміщалась у свою колонку */
 @media (min-width:1024px) and (max-width:1439px){
   .srv-list{--srv-ttl:24px}
-  .srv-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 320px;gap:var(--space-6)}
+  .srv-row{grid-template-columns:minmax(0,1fr) 320px}
 }
 /* ноутбуки: менша назва, щоб відкрита картка вміщалася під стопкою */
 @media (min-width:1024px) and (max-height:939px){
@@ -130,7 +128,7 @@
 @media (min-width:1024px) and (max-height:619px){
   .srv-list{display:flex;flex-direction:column}
   .srv-wrap{margin-bottom:0;pointer-events:auto}
-  .srv-row{position:relative;top:auto;height:auto;min-height:260px}
+  .srv-row{position:relative;top:auto;height:auto;min-height:216px}
   .srv-spacer{height:0}
 }
 /* планшет: повний відступ секції замість половинного з adaptive.css */
@@ -164,7 +162,7 @@
 }
 /* ======================= ПЛАНШЕТ (768–1023) ======================= */
 @media (min-width:768px) and (max-width:1023px){
-  .srv-list{--srv-ttl:24px;--srv-h:180px;--srv-hold:clamp(160px, 30vh, 320px)}
+  .srv-list{--srv-ttl:24px;--srv-h:180px}
   .srv-row{
     grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:auto minmax(0,1fr);
     grid-template-areas:"head side" "chips side";
