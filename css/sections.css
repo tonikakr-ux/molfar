@@ -239,13 +239,12 @@
 .fd__div--v4{grid-column:6/span 7;display:flex;flex-direction:column;gap:var(--space-5)}
 .fd__up{margin:0;font-size:32px;line-height:var(--line-height-base);font-weight:500;letter-spacing:-.5px;font-style:normal;font-family:"Helvetica Neue", Helvetica, Arial, sans-serif}
 .fd__span--v5{color:var(--second-text-color)}
-.fd__form{display:flex;flex-direction:column;gap:var(--space-6)}
+.fd__form{margin-top:var(--space-4);display:flex;flex-direction:column;gap:var(--space-6)}
 .fd__div--v5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6) var(--space-4);align-items:start}
 .fd__fl{display:flex;flex-direction:column;gap:var(--space-2)}
 .fd__fl-l{color:var(--second-text-color);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .fd__span--v6{color:var(--accent-text-color)}
 .fd__input{background:var(--bg-color);color:var(--main-text-color);border:0;height:52px;padding:0px var(--space-4);box-sizing:border-box;border-bottom:2px solid var(--gray-95-border-color);font-size:16px}
-.fd__span--v7{color:var(--gray-55-text-color);text-transform:none;letter-spacing:0}
 .fd__select{color:var(--main-text-color);height:52px;padding:0px var(--space-12) 0px var(--space-4);box-sizing:border-box;border-bottom-style:solid;border-bottom-color:var(--gray-95-border-color);font-size:16px;appearance:none;border-width:0px 0px 2px;border-image:initial;border-top-style:initial;border-right-style:initial;border-left-style:initial;border-top-color:initial;border-right-color:initial;border-left-color:initial;-webkit-appearance:none;background-position:right 16px center;background-size:initial;background-repeat:no-repeat;background-attachment:initial;background-origin:initial;background-clip:initial;background-color:var(--bg-color);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2357575f' stroke-width='2'/%3E%3C/svg%3E")}
 .fd__span--v8{font-size:12px;line-height:var(--line-height-base);color:var(--second-text-color);display:none}
 .fd__textarea{background:var(--bg-color);color:var(--main-text-color);border:0;padding:var(--space-4) var(--space-4);box-sizing:border-box;border-bottom:2px solid var(--gray-95-border-color);font-size:16px}
