@@ -1,0 +1,22 @@
+/* Molfar — плашка-заклик (.strip): одна чорна смуга для всіх закликів між секціями. Червона лінія зверху, назва у два рядки, текст, кнопка L.
+   Де стоїть: industries.html («Вашої галузі немає в списку?»), vacancies.html («Не знайшли своєї вакансії?»). Макет — Н3. */
+.strip{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(280px,auto);align-items:center;gap:var(--space-5) var(--space-12);box-sizing:border-box;padding:var(--space-10);border-top:2px solid var(--main-color);background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.strip .strip__t{margin:0;font-family:var(--font-accent)!important;font-size:24px;font-weight:400;line-height:var(--line-height-base);text-transform:uppercase;color:inherit}
+.strip .strip__t span{display:block;font-family:inherit!important;color:var(--gray-63-text-color)}
+.strip .strip__d{margin:0;font-size:14px;line-height:var(--line-height-long);color:var(--gray-78-text-color)}
+.strip .split{justify-self:end}
+.strip a:focus-visible{outline:2px solid var(--main-color);outline-offset:2px}
+@media (max-width:1279px){
+  .strip{grid-template-columns:minmax(0,1fr) auto;padding:var(--space-8)}
+  .strip .strip__d{grid-column:1;grid-row:2}
+  .strip .split{grid-column:2;grid-row:1 / 3}
+}
+@media (max-width:767px){
+  .strip{grid-template-columns:minmax(0,1fr);gap:var(--space-4);padding:var(--space-6) var(--space-5)}
+  .strip .strip__t{font-size:20px}
+  .strip .strip__d,.strip .split{grid-column:1;grid-row:auto}
+  .strip .split{justify-self:stretch;width:100%;margin-top:var(--space-2)}
+}
+/* без появи під час скролу: рух лише за дією користувача */
+.mo section h2.strip__t{clip-path:none;animation:none}
+.mo section h2.strip__t > span{opacity:1;animation:none}

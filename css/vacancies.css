@@ -1,0 +1,80 @@
+/* Molfar — вакансії. Префікс vc-. Підключається останнім.
+   .vc-l — рядки вакансій: спільні для секції на інших сторінках (.vc-l--on: перший рядок одразу чорний) і для vacancies.html.
+   Далі — лише сторінка vacancies.html: перший екран, фільтр. Плашка внизу — css/strip.css. Макети — Н17, Н18. */
+
+/* ---------- 1. Рядки ---------- */
+.vc{overflow-x:clip;background:var(--card-bg-color);color:var(--main-text-color)}
+.vc .vc-l{position:relative;margin:0;padding:0;list-style:none}
+.vc-l::before{content:"";position:absolute;top:0;left:-100vw;right:-100vw;height:1px;background:var(--gray-84-border-color)}
+.vc-i[hidden]{display:none}
+.vc .vc-a{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 300px 180px;align-items:center;gap:var(--space-5) var(--space-12);box-sizing:border-box;min-height:120px;padding:var(--space-8) 0;border-bottom:1px solid var(--gray-84-border-color);color:var(--main-text-color);text-decoration:none;transition:color .25s var(--mo-ease)}
+.vc-a::before{content:"";position:absolute;inset:0 -100vw;z-index:-1;background:var(--dark-bg-color);clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--mo-ease)}
+.vc .vc-t{margin:0;max-width:680px;font-family:var(--font-accent)!important;font-size:24px;font-weight:400;line-height:var(--line-height-base);text-transform:uppercase;color:inherit}
+.vc-m{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.vc-m span{padding:var(--space-2) var(--space-3);background:var(--bg-color);font-size:12px;line-height:var(--line-height-base);transition:background-color .25s var(--mo-ease)}
+/* кнопка S, як .pf-more: сіра, червона лише на ховері */
+.vc-b{display:inline-flex;align-items:center;justify-self:end;gap:var(--space-4);padding-left:var(--space-4);background:var(--second-bg-color);color:var(--dark-text-color);font-size:12px;line-height:var(--line-height-base);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;transition:background-color .25s var(--mo-ease),color .25s var(--mo-ease)}
+.vc-b i{display:grid;place-items:center;width:var(--btn-s);aspect-ratio:1 / 1;background:var(--gray-84-bg-color);transition:background-color .25s var(--mo-ease)}
+.vc-b svg{display:block}
+
+/* без появи під час скролу: рух лише за дією користувача */
+.mo section h2.vc-t{clip-path:none;animation:none}
+
+/* чорний рядок: перший у секції, на ховері й у фокусі — той, на якому користувач */
+.vc-l--on:not(:hover):not(:focus-within) .vc-i:first-child .vc-a,.vc .vc-a:focus-visible{color:var(--inverse-text-color)}
+.vc-l--on:not(:hover):not(:focus-within) .vc-i:first-child .vc-a::before,.vc-a:focus-visible::before{clip-path:inset(0)}
+.vc-l--on:not(:hover):not(:focus-within) .vc-i:first-child .vc-m span,.vc-a:focus-visible .vc-m span{background:var(--gray-20-bg-color)}
+.vc-l--on:not(:hover):not(:focus-within) .vc-i:first-child .vc-b{background:var(--graphite-bg-color);color:var(--inverse-text-color)}
+.vc-l--on:not(:hover):not(:focus-within) .vc-i:first-child .vc-b i{background:var(--gray-20-bg-color)}
+.vc-a:focus-visible .vc-b{background:var(--main-color);color:var(--inverse-text-color)}
+.vc-a:focus-visible .vc-b i{background:var(--main-color-hover)}
+.vc .vc-a:focus-visible{outline:2px solid var(--main-color);outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){
+  .vc .vc-a:hover{color:var(--inverse-text-color)}
+  .vc-a:hover::before{clip-path:inset(0)}
+  .vc-a:hover .vc-m span{background:var(--gray-20-bg-color)}
+  .vc-a:hover .vc-b{background:var(--main-color);color:var(--inverse-text-color)}
+  .vc-a:hover .vc-b i{background:var(--main-color-hover)}
+}
+@media (max-width:1279px){.vc .vc-a{grid-template-columns:minmax(0,1fr) 200px auto;gap:var(--space-5) var(--space-8)}}
+@media (max-width:1023px){
+  .vc .vc-a{grid-template-columns:minmax(0,1fr) auto;gap:var(--space-4) var(--space-5);min-height:0;padding:var(--space-6) 0}
+  .vc .vc-t{grid-column:1 / -1;font-size:20px}
+}
+
+/* «Про нас» */
+.ab-page .page__div > section.vc{background:var(--card-bg-color)}
+/* знизу менше на внутрішній відступ останнього рядка: від тексту до краю секції стільки ж, як в інших */
+.ab-page .page__div > section#ab-jobs{padding-bottom:var(--space-20)}
+@media (max-width:1023px){.ab-page .page__div > section#ab-jobs{padding-bottom:var(--space-18)}}
+@media (max-width:767px){.ab-page .page__div > section#ab-jobs{padding-bottom:var(--space-10)}}
+.ab-page .ab-join{margin-top:var(--space-8)}
+
+/* ---------- 2. Сторінка vacancies.html ---------- */
+.vc-main{order:20;display:block}
+.vc-page .sr-only{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vc-main .vc{padding:var(--space-16) 0 var(--space-30)}
+.vc-main .vc-l{margin-bottom:var(--space-16)}
+.vc-hero{background:var(--dark-bg-color)}
+.vc-page .au-hero__txt{gap:var(--space-4)}
+@layer site{
+  html body.vc-page .st.au-hero{height:auto!important;min-height:0!important;padding:var(--space-24) 0 0!important}
+  html body.vc-page .st.au-hero > div.au-hero__txt{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;max-width:none;padding:var(--space-6) var(--pad-x) var(--space-12)!important}
+  html body.vc-page .st.au-hero h1{font-size:var(--h1-size)!important;letter-spacing:var(--h1-spacing)}
+  @media (max-width:767px){html body.vc-page .st.au-hero > div.au-hero__txt{padding:var(--space-2) var(--pad-x) var(--space-8)!important}}
+  @media (min-width:768px) and (max-width:1279px){html body.vc-page .hd-cta > span:first-child{white-space:nowrap}}
+  @media (min-width:768px) and (max-width:899px){html body.vc-page .header__div--v2{display:none!important}}
+}
+/* фільтр: вигляд вкладок «Технологій» */
+.vc-f{display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));margin-bottom:var(--space-6);background:var(--bg-color);scrollbar-width:none}
+.vc-f::-webkit-scrollbar{display:none}
+.vc-main .vc-f button{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:var(--space-1);margin:0;padding:var(--space-4) var(--space-2);border:0;border-radius:0;background:var(--bg-color);color:var(--main-text-color);font:inherit;font-size:16px;line-height:var(--line-height-base);white-space:nowrap;cursor:pointer;transition:background-color .25s var(--mo-ease),color .25s var(--mo-ease)}
+.vc-f button::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--main-color);transform:scaleX(0);transform-origin:left}
+.vc-f button span{font-size:12px;line-height:var(--line-height-base);color:var(--accent-text-color)}
+.vc-main .vc-f button[aria-pressed="true"]{background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.vc-f button[aria-pressed="true"]::before{transform:none;transition:transform .45s var(--mo-ease)}
+.vc-f button:focus-visible{outline:2px solid var(--main-color);outline-offset:-4px;z-index:1}
+@media (hover:hover) and (pointer:fine){.vc-main .vc-f button[aria-pressed="false"]:hover{background:var(--second-bg-color)}}
+@media (max-width:1023px){.vc-f{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);margin-right:calc(-1 * var(--pad-x));overflow-x:auto}.vc-main .vc-f button{padding:var(--space-4) var(--space-5)}}
+@media (max-width:767px){.vc-main .vc{padding:var(--space-10) 0 var(--space-16)}.vc-main .vc-l{margin-bottom:var(--space-10)}}
+@media (prefers-reduced-motion:reduce){.vc-a,.vc-a::before,.vc-m span,.vc-b,.vc-b i,.vc-f button,.vc-f button::before{transition:none!important}}

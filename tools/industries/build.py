@@ -62,7 +62,7 @@ def page(k):
     H=re.sub(r'<meta name="description" content="[^"]*">',lambda m:f'<meta name="description" content="{html.escape(d["lead"])}">',H)
     H=re.sub(r'<link rel="canonical"[^>]*>',f'<link rel="canonical" href="{url}">',H)
     H=re.sub(r'(<script type="application/ld\+json">.*?</script>\n?)+',lambda m:''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>\n' for x in ld),H,count=1,flags=re.S)
-    H=H.replace('</head>','<link rel="stylesheet" href="css/industry.css?v=20261231e">\n</head>')
+    H=H.replace('</head>','<link rel="stylesheet" href="css/industry.css?v=20261231f">\n</head>')
     H=re.sub(r'<!-- Сторінка підпослуги.*?-->','<!-- Сторінка галузі, згенерована за шаблоном (claude/INDUSTRY_PAGE.md). -->',H)
     H=re.sub(r'<body[^>]*>',f'<body class="au-page sv-page in-page" data-industry="{n}">',H)
     H=H.replace('<li><a href="development.html" aria-current="page">','<li><a href="development.html">')
@@ -89,15 +89,15 @@ def page(k):
 <section class="in-packs" id="in-packs" aria-labelledby="in-packs-title"><div class="wrap">
 {head("Пакетні рішення","Почніть з малого.","Решту додамо, коли знадобиться.","in-packs-title")}
 <div class="in-packs__g">'''+'\n'.join(pk(i,p) for i,p in enumerate(d['packs']))+'</div></div></section>\n')
-    slugs={d['lead_case']['name']:d['lead_case']['slug']}|{c[1]:c[0] for c in d['cases']}
-    def pr(x): return f'<a href="{P}{slugs[x]}">{x}</a>' if x in slugs else ph(x)
-    wires=sorted(d['integ'],key=lambda r:r[3] not in slugs)
-    cs=lambda c:f'<a href="{P}{slugs[c]}"><span>Кейс </span>{c}</a>' if c in slugs else ''
-    b.append(f"""<!-- 4. ІНТЕГРАЦІЇ: напрям, системи, кейс -->
+    # інтеграції: вкладки за напрямом і плитки систем, як «Технології» на головній. Знак — перша літера, доки немає логотипа
+    groups=[(a,sy.split(', ')) for a,sy,_,_ in d['integ']]
+    tab=lambda n,c,g:f'<button type="button" class="in-int__tab" data-g="{g}" aria-pressed="{"false" if g else "true"}">{n}<span>{c}</span></button>'
+    b.append(f"""<!-- 4. ІНТЕГРАЦІЇ: вкладки за напрямом, плитки систем (css/industry.css .in-int, js/industry.js) -->
 <section class="in-int" id="in-int" aria-labelledby="in-int-title"><div class="wrap">
 {head("Інтеграції","З’єднаємо з тим,","чим ви вже користуєтеся.","in-int-title",'<div class="au-head__act">'+more("Усі інтеграції","integrations.html")+'</div>')}
-<ul class="in-int__l">
-"""+'\n'.join(f'<li><h3>{a}</h3><p>{sy}</p>{cs(c)}</li>' for a,sy,_,c in wires)+'\n</ul></div></section>\n')
+<div class="in-int__b"><div class="in-int__tabs" role="group" aria-label="Напрям інтеграції">"""+tab('Усі',sum(len(x) for _,x in groups),'')+''.join(tab(n,len(x),i) for i,(n,x) in enumerate(groups,1))+"""</div>
+<ul class="in-int__g">
+"""+'\n'.join(f'<li class="in-int__i" data-g="{i}"><span class="in-int__m" aria-hidden="true">{x[0].upper()}</span><span>{ph(x[0].upper()+x[1:])}<span class="sr-only"> — {n}</span></span></li>' for i,(n,g) in enumerate(groups,1) for x in g)+'\n</ul></div></div></section>\n')
     c=d['lead_case']
     rows=[(c['slug'],c['name'],c['img'],c['tags'])]+[(s,nm,im,[t,NICHE[im]]) for s,nm,im,t,_ in d['cases']]
     def row(s,nm,im,tags):
@@ -144,7 +144,7 @@ def page(k):
     FT=FOOT.replace('<a href="development.html" aria-current="page">','<a href="development.html">')
     FT=FT.replace(f'<a href="industry-{k}.html">',f'<a href="industry-{k}.html" aria-current="page">')
     assert FT.count('href="industry-')==len(ORDER),'у футері dev-ecommerce.html немає посилань на галузі'
-    FT=FT.replace('<script src="js/service.js','<script src="js/industry.js?v=20261228d"></script>\n<script src="js/service.js')
+    FT=FT.replace('<script src="js/service.js','<script src="js/industry.js?v=20261231a"></script>\n<script src="js/service.js')
     b.append(FT)
     s='\n'.join(b)
     left=[w for w in('інтернет-магазину</span>','Розробка інтернет-магазину') if w in s and k not in()]

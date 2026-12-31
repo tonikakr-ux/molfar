@@ -1,0 +1,30 @@
+/* Molfar — відео під заголовком сторінки (.vid). Той самий блок, що .pt-vid на «Партнерам».
+   Поки монтаж із чотирьох фото; коли буде ролик, замінити вміст .vid__m на <video>. */
+.vid{position:relative;order:10;height:640px;overflow:hidden;background:var(--dark-bg-color)}
+.vid__m{position:absolute;inset:0;animation:vid-o 1.2s var(--mo-ease) .3s both}
+.vid__s{position:absolute;inset:0;overflow:hidden;opacity:0;animation:vid-c 16s step-end infinite}
+.vid__s img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(1) contrast(1.08) brightness(.82);animation:vid-1 16s linear infinite}
+.vid__s:nth-child(even) img{animation-name:vid-2}
+.vid__s:nth-child(1) img{object-position:60% 30%}
+.vid__s:nth-child(2),.vid__s:nth-child(2) img{animation-delay:4s}
+.vid__s:nth-child(3),.vid__s:nth-child(3) img{animation-delay:8s}
+.vid__s:nth-child(4),.vid__s:nth-child(4) img{animation-delay:12s}
+.vid__b{position:absolute;z-index:1;left:0;right:0;bottom:0;height:4px;background:var(--main-color);transform-origin:left;animation:vid-b 16s linear infinite}
+/* звук і пауза поруч, як група іконок у хедері */
+.vid__c{position:absolute;z-index:1;left:var(--pad-x);bottom:var(--space-10);display:flex;border:1px solid var(--divider-dark-color);background:var(--graphite-bg-color)}
+.vid__c button{display:grid;place-items:center;width:52px;height:48px;padding:0;border:0;background:var(--graphite-bg-color);color:var(--inverse-text-color);cursor:pointer;transition:background .25s var(--mo-ease),color .25s var(--mo-ease)}
+.vid__c button + button{border-left:1px solid var(--divider-dark-color)}
+.vid__c svg{display:block}
+.vid__c button:focus-visible{outline:2px solid var(--main-color);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.vid__c button:hover{background:var(--card-bg-color);color:var(--dark-text-color)}}
+.vid__c .vid__i2,.vid__c .is-alt .vid__i1{display:none}
+.vid__c .is-alt .vid__i2{display:block}
+.vid.is-off :is(.vid__s,.vid__s img,.vid__b){animation-play-state:paused}
+@keyframes vid-o{from{clip-path:inset(0 var(--pad-x) 25% var(--pad-x))}to{clip-path:inset(0)}}
+@keyframes vid-c{0%{opacity:1}25%,100%{opacity:0}}
+@keyframes vid-1{0%{transform:scale(1.04)}25%,100%{transform:scale(1.16) translate(-2%,1%)}}
+@keyframes vid-2{0%{transform:scale(1.16) translate(2%,0)}25%,100%{transform:scale(1.08) translate(-2%,0)}}
+@keyframes vid-b{from{transform:scaleX(0)}to{transform:none}}
+@media (max-width:1279px){.vid{height:480px}}
+@media (max-width:767px){.vid{height:420px}.vid__c{bottom:var(--space-5)}}
+@media (prefers-reduced-motion:reduce){.vid *{animation:none!important}.vid__s:first-child{opacity:1}.vid__c,.vid__b{display:none}}

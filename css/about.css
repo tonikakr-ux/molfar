@@ -1,0 +1,157 @@
+/* Molfar — сторінка «Про нас» (about.html). Підключається останнім.
+   З головної без змін: статистика (.ab-stat), «Як ми працюємо» (.sa), «Технології» (#v2-tech), партнери, відгуки, форма.
+   З хабів: перший екран (.au-hero) і шапка секції (.au-head). Тут лише порядок, ритм і нові блоки з префіксом ab-. */
+
+/* ---------- Порядок (як у розмітці) і вертикальний ритм ---------- */
+.ab-page{--ab-y:var(--space-30)}
+@media (max-width:1279px){.ab-page{--ab-y:var(--space-24)}}
+@media (max-width:767px){.ab-page{--ab-y:var(--space-16)}}
+.ab-page .page__div > section{order:20}
+.ab-page .ab-sec{padding:var(--ab-y) 0}
+.ab-sec > .wrap{display:flex;flex-direction:column;gap:var(--space-12)}
+.ab-page .testimonials__section{padding-top:0;padding-bottom:var(--ab-y)}
+.ab-page .form__section{padding-bottom:var(--ab-y)}
+.ab-page .ab-stats .about__wrap--v2{margin-top:0}
+.ab-page .process-compact__sa + .partners__section{border-top:1px solid var(--divider-dark-color)}
+@layer site{
+  html body.ab-page #v2-process-compact{margin-bottom:0!important}
+  html body.ab-page #v2-partners{margin-top:0!important}
+  html body.ab-page #v2-about .about__wrap--v2{margin-top:0!important}
+}
+/* H2 і колонка мітки — як у секціях головної */
+.ab-page .au-head > h2{font-size:32px;font-weight:500;line-height:var(--line-height-base);letter-spacing:-.5px}
+@media (min-width:1280px){.ab-page .au-head > div:first-child{width:300px}}
+.ab-page :is(.ab-sec) :is(ul,ol){margin:0;padding:0;list-style:none}
+.ab-page .ab-sec :is(h3,p){margin:0}
+.ab-page .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Перший екран — як на «Контактах»: чорний, лише крихти й H1 */
+.ab-hero{background:var(--dark-bg-color)}
+.ab-page .au-hero__txt{gap:var(--space-4)}
+@media (min-width:768px){.ab-page .au-hero h1 > span{display:block}}
+@layer site{
+  html body.ab-page .st.au-hero{height:auto!important;min-height:0!important;padding:var(--space-24) 0 0!important}
+  html body.ab-page .st.au-hero > div.au-hero__txt{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;max-width:none;padding:var(--space-6) var(--pad-x) var(--space-12)!important}
+  html body.ab-page .st.au-hero h1{font-size:48px!important;letter-spacing:-1.5px}
+  @media (max-width:767px){
+    html body.ab-page .st.au-hero > div.au-hero__txt{padding:var(--space-2) var(--pad-x) var(--space-8)!important}
+    html body.ab-page .st.au-hero h1{font-size:32px!important;letter-spacing:-1px}
+  }
+  /* поточний пункт меню — у червоних дужках */
+  @media (min-width:1280px){
+    html body .st-hd header nav a.h6-nv[aria-current]::before,html body .st-hd header nav a.h6-nv[aria-current]::after{opacity:1;transform:none;border-color:var(--border-active-color)}
+  }
+}
+
+/* «Про нас» у меню — у червоних дужках, як «Блог» на сторінках блогу */
+@layer site{
+  @media (min-width:1280px){
+    html body .st-hd header nav a.h6-nv[aria-current]::before,html body .st-hd header nav a.h6-nv[aria-current]::after{opacity:1;transform:none;border-color:var(--border-active-color)}
+  }
+}
+@layer site{
+  @media (min-width:768px){html body.ab-page .st.au-hero > div.au-hero__txt{max-width:1000px}}
+  @media (min-width:768px) and (max-width:1023px){html body.ab-page .st.au-hero h1{font-size:48px!important}}
+}
+
+/* ---------- 10. Відгуки: сітка головної, але списком (ul) ---------- */
+.ab-tc{list-style:none}
+@media (min-width:1024px){.ab-tc{margin:0;padding:0}}
+
+/* ---------- 5. Експертиза ---------- */
+/* сірий фон сторінки, плитки білі (28.12.2026) */
+.ab-exp__i{background:var(--card-bg-color)}
+.ab-exp__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--border-color);border-left:1px solid var(--border-color)}
+.ab-exp__g > li{display:grid;border-right:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
+.ab-exp__i{position:relative;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-6);color:var(--main-text-color);text-decoration:none;transition:background .25s}
+.ab-exp__i::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--main-color);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--mo-ease)}
+.ab-exp__t{font-size:20px;font-weight:400;line-height:var(--line-height-base);text-transform:uppercase}
+.ab-exp__d{font-size:14px;line-height:var(--line-height-long);color:var(--second-text-color)}
+.ab-exp__go{display:grid;margin-top:auto;padding-top:var(--space-6);justify-content:end;color:var(--main-text-color);transition:color .25s}
+.ab-exp__go svg{display:block}
+.ab-exp__i--all{background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.ab-exp__i--all .ab-exp__d{color:var(--gray-63-text-color)}
+.ab-exp__i--all .ab-exp__go{color:var(--accent-text-color)}
+
+/* ---------- 6. Географія: карта з квадратів ---------- */
+.ab-geo{background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.ab-page .ab-geo .au-head > h2{color:var(--inverse-text-color)}
+.ab-page .ab-geo .au-head > h2 > span{color:var(--gray-63-text-color)}
+.ab-geo__b2{display:grid;gap:var(--space-10)}
+.ab-map{display:block;width:100%;height:auto}
+.ab-map path{transition:fill .25s var(--mo-ease)}
+.ab-map__w{fill:var(--gray-20-bg-color)}
+.ab-map__c{fill:var(--gray-63-border-color)}
+.ab-map__c.is-on{fill:var(--main-color)}
+.ab-map__p{fill:var(--main-color);transition:fill .25s var(--mo-ease)}
+.ab-map__p.is-on{fill:var(--inverse-text-color)}
+.ab-geo__l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--space-5)}
+.ab-geo__b{position:relative;display:block;width:100%;margin:0;padding:var(--space-5) 0;border:0;border-top:1px solid var(--divider-dark-color);background:none;color:var(--inverse-text-color);font:inherit;font-size:20px;line-height:var(--line-height-base);text-align:left;cursor:pointer}
+.ab-geo__b::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--main-color);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--mo-ease)}
+.ab-geo__b.is-on::before{transform:none}
+
+/* ---------- 9. Рейтинги: плашка Clutch + нагороди одним блоком ---------- */
+.ab-aw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card-bg-color)}
+.ab-aw__i{display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-8)}
+.ab-aw__i + .ab-aw__i{border-left:1px solid var(--border-color)}
+.ab-aw__i > div{display:grid;gap:var(--space-2)}
+.ab-aw__l{display:grid;place-items:center;aspect-ratio:2 / 1;border:1px dashed var(--gray-78-border-color);font-size:14px;color:var(--muted-text-color)}
+.ab-aw__t{font-size:16px;font-weight:500;line-height:var(--line-height-base)}
+
+/* ---------- Ховери (лише миша) і фокус ---------- */
+@media (hover:hover) and (pointer:fine){
+  .ab-exp__i:not(.ab-exp__i--all):hover{background:var(--card-hover-bg-color)}
+  .ab-exp__i:hover .ab-exp__go{color:var(--accent-text-color)}
+}
+.ab-page .ab-sec :is(a,button):focus-visible{outline:2px solid var(--main-color);outline-offset:2px}
+
+/* ---------- Адаптив ---------- */
+@media (max-width:1279px){
+  .ab-exp__g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-aw{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-aw__i:nth-child(3){border-left:0}
+  .ab-aw__i:nth-child(n+3){border-top:1px solid var(--border-color)}
+}
+@media (max-width:1023px){
+  .ab-rate .testimonials__div--v3,.ab-rate .testimonials__div--v4{gap:var(--space-4)}
+  .ab-rate .testimonials__l{width:auto}
+  .ab-rate .testimonials__span--v5{white-space:nowrap}
+  .ab-geo__l{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .ab-sec > .wrap{gap:var(--space-8)}
+  .ab-exp__i{padding:var(--space-5) var(--space-4)}
+  .ab-exp__t{font-size:16px;overflow-wrap:anywhere}
+  .ab-geo__b{font-size:16px;padding:var(--space-4) 0}
+  .ab-geo__b2{gap:var(--space-8)}
+  .ab-map{width:calc(100% + 2 * var(--pad-x));margin-inline:calc(-1 * var(--pad-x))}
+  .ab-aw__i{padding:var(--space-5)}
+  .ab-rate .testimonials__div--v3{flex-direction:column;align-items:stretch;padding:var(--space-5)}
+  .ab-rate .testimonials__div--v4{flex-wrap:wrap;gap:var(--space-4)}
+  .ab-rate .testimonials__div--v4 > span{display:none}
+  .ab-rate .testimonials__split{width:100%;align-self:stretch}
+  .ab-rate .testimonials__l{width:auto}
+}
+@media (max-width:479px){
+  .ab-exp__g{grid-template-columns:minmax(0,1fr)}
+  .ab-exp__i{display:grid;grid-template-columns:minmax(0,1fr) 24px;column-gap:var(--space-4);row-gap:var(--space-2)}
+  .ab-exp__d{grid-column:1}
+  .ab-exp__go{grid-column:2;grid-row:1 / span 2;padding:0;margin:0;align-content:center}
+  .ab-aw{grid-template-columns:minmax(0,1fr)}
+  .ab-aw__i{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:var(--space-4)}
+  .ab-aw__i + .ab-aw__i{border-left:0;border-top:1px solid var(--border-color)}
+}
+@media (prefers-reduced-motion:reduce){.ab-page .ab-sec *,.ab-page .ab-sec *::before,.ab-page .ab-sec *::after{transition:none!important}}
+
+/* ---------- Хто ми: опис, як на «Партнерам», під ним статистика; біла ---------- */
+.ab-page .ab-stats{padding:var(--space-24) 0 var(--ab-y);background:var(--card-bg-color)}
+.ab-page .ab-intro{display:grid;grid-template-columns:300px minmax(0,1fr);gap:var(--space-5);margin-bottom:var(--space-18)}
+.ab-intro .ey{margin-top:var(--space-2)}
+.ab-intro__b{display:grid;justify-items:start;gap:var(--space-6)}
+.ab-page .ab-intro__h{margin:0;font-size:32px;font-weight:500;line-height:var(--line-height-base);letter-spacing:-.5px;text-transform:uppercase}
+.ab-page .ab-intro__h span{color:var(--second-text-color)}
+.ab-page .ab-intro__t{max-width:840px;margin:0;font-size:20px;line-height:var(--line-height-long);text-wrap:pretty}
+.ab-intro__t span{color:var(--second-text-color)}
+@media (hover:hover) and (pointer:fine){.ab-page .ab-stats .ab-stat:hover{background:var(--card-hover-bg-color)}}
+@media (max-width:1279px){.ab-page .ab-intro{grid-template-columns:200px minmax(0,1fr);margin-bottom:var(--space-12)}}
+@media (max-width:1023px){.ab-page .ab-intro{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}}
+@media (max-width:767px){.ab-page .ab-stats{padding-top:var(--space-16)}.ab-page .ab-intro__h{font-size:24px}.ab-page .ab-intro__t{font-size:16px}}
