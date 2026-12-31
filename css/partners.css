@@ -24,10 +24,10 @@
   /* перший екран — як на «Контактах» і «Про нас»: чорний, лише крихти й H1 */
   html body.pt-page .st.au-hero{height:auto!important;min-height:0!important;padding:var(--space-24) 0 0!important}
   html body.pt-page .st.au-hero > div.au-hero__txt{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;max-width:none;padding:var(--space-6) var(--pad-x) var(--space-12)!important}
-  html body.pt-page .st.au-hero h1{font-size:48px!important;letter-spacing:-1.5px}
+  html body.pt-page .st.au-hero h1{font-size:var(--h1-size)!important;letter-spacing:var(--h1-spacing)}
   @media (max-width:767px){
     html body.pt-page .st.au-hero > div.au-hero__txt{padding:var(--space-2) var(--pad-x) var(--space-8)!important}
-    html body.pt-page .st.au-hero h1{font-size:32px!important;letter-spacing:-1px}
+    html body.pt-page .st.au-hero h1{font-size:var(--h1-size)!important;letter-spacing:var(--h1-spacing)}
   }
 }
 @media (min-width:768px){.pt-page .au-hero h1 > span{display:block}}
@@ -46,17 +46,17 @@
 /* ---------- 3. Кому підходить ---------- */
 /* біла: стоїть між темними «Моделями» і сірою «Як це працює» */
 .pt-who{overflow-x:clip;background:var(--card-bg-color)}
-.pt-who__g{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:1px!important;border-left:1px solid var(--gray-83-border-color)}
-.pt-who__g > li{position:relative;display:grid;padding-bottom:1px;border-right:1px solid var(--gray-83-border-color)}
+.pt-who__g{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid var(--gray-84-border-color)}
+.pt-who__g > li{position:relative;display:grid;border-right:1px solid var(--gray-84-border-color)}
 /* горизонтальні лінії — на всю ширину екрана */
-.pt-who__g::before,.pt-who__g > li::after{content:"";position:absolute;left:-100vw;right:-100vw;height:1px;background:var(--gray-83-bg-color);pointer-events:none}
+.pt-who__g::before,.pt-who__g > li::after{content:"";position:absolute;left:-100vw;right:-100vw;height:1px;background:var(--gray-84-bg-color);pointer-events:none}
 .pt-who__g::before{top:0}
 .pt-who__g > li::after{bottom:0}
-.pt-who__i{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--space-3);padding:var(--space-8);color:var(--main-text-color);text-decoration:none;transition:background .25s}
+.pt-who__i{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--space-3);padding:var(--space-8);color:var(--main-text-color);text-decoration:none;transition:background .25s var(--mo-ease)}
 .pt-who__i::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--main-color);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--mo-ease)}
 .pt-who__t{font-size:20px;font-weight:400;line-height:var(--line-height-base);text-transform:uppercase}
 .pt-who__d{font-size:16px;line-height:var(--line-height-long);color:var(--second-text-color)}
-.pt-who__go{display:grid;justify-content:end;padding-top:var(--space-8);transition:color .25s}
+.pt-who__go{display:grid;justify-content:end;padding-top:var(--space-8);transition:color .25s var(--mo-ease)}
 .pt-who__go svg{display:block}
 .pt-who__i--all{background:var(--dark-bg-color);color:var(--inverse-text-color)}
 .pt-who__i--all .pt-who__d{color:var(--gray-63-text-color)}
@@ -65,7 +65,7 @@
 /* ---------- 4. Моделі ---------- */
 .pt-mod{background:var(--dark-bg-color);color:var(--inverse-text-color)}
 .pt-mod .au-head > h2{color:var(--inverse-text-color)}
-.pt-page .pt-mod .au-head > h2 > span{color:var(--muted-text-color)}
+.pt-page .pt-mod .au-head > h2 > span{color:var(--gray-63-text-color)}
 /* Одна картка завжди активна (.is-on): біла шторка знизу. Миша — наведення, клавіатура — фокус */
 .pt-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)}
 /* ряди всіх карток спільні: цифри, лінії й кнопки стоять на одному рівні */
@@ -84,7 +84,7 @@
 .pt-m__d{font-size:16px;line-height:var(--line-height-long);color:var(--gray-63-text-color);text-wrap:pretty;transition:color .45s var(--mo-ease)}
 .is-on .pt-m__d{color:var(--second-text-color)}
 .pt-m__w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,5fr);gap:var(--space-1)}
-.pt-m__w > div{display:grid;gap:var(--space-2);padding:var(--space-4) var(--space-2) var(--space-4) var(--space-3);background:var(--gray-16-bg-color);transition:background .45s var(--mo-ease)}
+.pt-m__w > div{display:grid;gap:var(--space-2);padding:var(--space-4) var(--space-2) var(--space-4) var(--space-3);background:var(--graphite-bg-color);transition:background .45s var(--mo-ease)}
 .pt-m__w > div:first-child{padding-left:var(--space-6)}
 .is-on .pt-m__w > div{background:var(--bg-color)}
 .pt-m__w dt{font-size:12px;line-height:var(--line-height-base);color:var(--gray-63-text-color)}
@@ -129,7 +129,7 @@
 .pt-rev figcaption{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:var(--space-4);margin-top:auto}
 .pt-rev figcaption > span:last-child{display:grid;gap:var(--space-2);font-size:14px;line-height:var(--line-height-base);color:var(--gray-63-text-color)}
 .pt-rev b{font-size:16px;font-weight:500;color:var(--inverse-text-color)}
-.pt-rev__ph{display:grid;place-items:center;aspect-ratio:1 / 1;border:1px dashed var(--gray-34-border-color);font-size:12px;color:var(--gray-63-text-color)}
+.pt-rev__ph{display:grid;place-items:center;aspect-ratio:1 / 1;border:1px dashed var(--gray-36-border-color);font-size:12px;color:var(--gray-63-text-color)}
 
 /* ---------- 9. Форма партнера ---------- */
 /* картка менеджера їде за скролом і зупиняється внизу форми */
@@ -148,10 +148,10 @@
 .pt-hint{font-weight:400;letter-spacing:0;text-transform:none;color:var(--second-text-color)}
 .pt-opt small{font-size:14px;color:var(--second-text-color);transition:color .25s var(--mo-ease)}
 .pt-opt--m .pt-opt__b{padding:var(--space-4) var(--space-15) var(--space-4) var(--space-4)}
-.pt-opt--m .pt-opt__b::after{content:"";position:absolute;right:var(--space-4);top:0;bottom:0;width:24px;height:24px;margin:auto 0;box-sizing:border-box;border:1px solid var(--gray-79-border-color);background:var(--card-bg-color) center / 16px no-repeat;transition:background-color .25s var(--mo-ease),border-color .25s var(--mo-ease)}
+.pt-opt--m .pt-opt__b::after{content:"";position:absolute;right:var(--space-4);top:0;bottom:0;width:24px;height:24px;margin:auto 0;box-sizing:border-box;border:1px solid var(--gray-78-border-color);background:var(--card-bg-color) center / 16px no-repeat;transition:background-color .25s var(--mo-ease),border-color .25s var(--mo-ease)}
 .pt-opt input:checked + .pt-opt__b{color:var(--inverse-text-color)}
 .pt-opt input:checked + .pt-opt__b::before{clip-path:inset(0)}
-.pt-opt input:checked + .pt-opt__b small{color:var(--gray-82-text-color)}
+.pt-opt input:checked + .pt-opt__b small{color:var(--gray-78-text-color)}
 .pt-opt input:checked + .pt-opt__b::after{border-color:var(--main-color);background-color:var(--main-color);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E")}
 .pt-opt input:focus-visible + .pt-opt__b{outline:2px solid var(--main-color);outline-offset:2px}
 .pt-send{padding:0;border:0;font:inherit;text-align:left;cursor:pointer}
@@ -205,7 +205,7 @@
   .pt-who__g,.pt-rev{grid-template-columns:minmax(0,1fr)}
   .pt-rev figure{padding:var(--space-6) var(--space-5)}
   .pt-intro{padding:var(--space-16) 0}
-  .pt-intro__t{font-size:18px}
+  .pt-intro__t{font-size:16px}
   .pt-page .pt-intro__h{font-size:24px}
   .pt-who__i{grid-template-columns:minmax(0,1fr) 24px;grid-template-rows:none;column-gap:var(--space-4);padding:var(--space-5)}
   .pt-who__d{grid-column:1}

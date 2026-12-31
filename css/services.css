@@ -35,8 +35,8 @@
   position:sticky;top:calc(var(--srv-top) + var(--i) * var(--srv-step));pointer-events:auto;
   height:var(--srv-h);box-sizing:border-box;
   display:grid;grid-template:"head side" auto "chips side" minmax(0,1fr) / minmax(0,1fr) 400px;gap:var(--space-6) var(--space-8);
-  padding:0 0 0 var(--space-8);background:var(--bg-color);border-top:1px solid var(--gray-79-border-color);
-  transition:background .45s cubic-bezier(.7,0,.2,1);
+  padding:0 0 0 var(--space-8);background:var(--bg-color);border-top:1px solid var(--gray-78-border-color);
+  transition:background .45s var(--mo-ease);
 }
 /* активний рядок (той, що щойно прилип у стопці; визначає js/services.js): білий фон, лінія, червоний номер */
 .srv-on{background:var(--card-bg-color)}
@@ -46,21 +46,21 @@
 .srv-row:hover .srv-ttl a{color:var(--inverse-text-color)}
 .srv-row:hover .srv-chip{background:var(--graphite-bg-color);color:var(--inverse-text-color)}
 }
-.srv-spacer{grid-column:1;border-top:1px solid var(--gray-79-border-color)}
+.srv-spacer{grid-column:1;border-top:1px solid var(--gray-78-border-color)}
 
-.srv-line{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--main-color);transform-origin:left;transform:scaleX(0);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.srv-line{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--main-color);transform-origin:left;transform:scaleX(0);transition:transform .45s var(--mo-ease)}
 .srv-on .srv-line{transform:scaleX(1)}
 
 .srv-main{display:contents}
 /* номер над назвою: тонкий, світло-сірий, у форматі /01 */
 .srv-head{grid-area:head;min-width:0;padding-top:var(--srv-pt);display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1)}
-.srv-num{font-size:12px;font-weight:300;line-height:var(--line-height-base);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--gray-62-text-color);transition:color .25s cubic-bezier(.7,0,.2,1)}
+.srv-num{font-size:12px;font-weight:300;line-height:var(--line-height-base);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--gray-63-text-color);transition:color .25s var(--mo-ease)}
 .srv-on .srv-num{color:var(--accent-text-color)}
 
 /* NAMU Pro має одне накреслення, тому «жирніше» — тонким обведенням кольором тексту */
 .srv-ttl{margin:0;font-size:var(--srv-ttl);line-height:var(--line-height-base)}
 .srv-ttl a{-webkit-text-stroke:.5px currentColor}
-.srv-ttl a{display:inline-flex;white-space:nowrap;color:var(--main-text-color);text-decoration:none;transition:color .25s cubic-bezier(.7,0,.2,1),transform .45s cubic-bezier(.7,0,.2,1)}
+.srv-ttl a{display:inline-flex;white-space:nowrap;color:var(--main-text-color);text-decoration:none;transition:color .25s var(--mo-ease),transform .45s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
 .srv-row:hover .srv-ttl a{transform:translateX(8px)}
 .srv-ttl a:hover{color:var(--accent-text-color)}
@@ -68,8 +68,8 @@
 
 /* підпослуги тегами; до 6 видно всі, далі «+N». Стоять під назвою, на 24px нижче, тож у стопці не визирають */
 .srv-chips{display:flex;flex-wrap:wrap;gap:var(--space-1);grid-area:chips;align-self:start;min-width:0;max-width:520px;padding-bottom:var(--space-5)}
-.srv-chip{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-3);background:var(--dark-bg-color);color:var(--inverse-text-color);font-size:14px;line-height:var(--line-height-base);text-decoration:none;transition:background .2s,color .2s}
-.srv-chip--more{color:var(--gray-62-text-color)}
+.srv-chip{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-3);background:var(--dark-bg-color);color:var(--inverse-text-color);font-size:14px;line-height:var(--line-height-base);text-decoration:none;transition:background .25s var(--mo-ease),color .25s var(--mo-ease)}
+.srv-chip--more{color:var(--gray-63-text-color)}
 @media (hover:hover) and (pointer:fine){
 .srv-chip:hover,.srv-row:hover .srv-chip:hover{background:var(--main-color);color:var(--inverse-text-color)}
 }
@@ -79,9 +79,9 @@
 /* фото видно лише в активному рядку: проявляється шторкою знизу, коли рядок біліє */
 .srv-media{position:absolute;inset:0;display:block;overflow:hidden;background:var(--graphite-bg-color);
   clip-path:inset(100% 0 0 0);opacity:0;pointer-events:none;
-  transition:clip-path .7s cubic-bezier(.7,0,.2,1),opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.7,0,.2,1)}
+  transition:clip-path .7s var(--mo-ease),opacity .45s var(--mo-out),transform .45s var(--mo-ease)}
 .srv-on .srv-media{clip-path:inset(0 0 0 0);opacity:1;pointer-events:auto}
-.srv-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.srv-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--mo-ease)}
 /* ховер: кейс збільшується — без кнопки видно, що на нього можна натиснути */
 @media (hover:hover) and (pointer:fine){
 .srv-row{cursor:none}
@@ -94,7 +94,7 @@
 .srv-cur{position:absolute;left:0;top:0;z-index:3;display:none;align-items:center;min-height:40px;padding:0 var(--space-4);
   background:var(--card-bg-color);color:var(--dark-text-color);font-size:14px;line-height:var(--line-height-base);white-space:nowrap;pointer-events:none;
   transform:translate(calc(var(--cx,0px) - 50%),calc(var(--cy,0px) - 50%)) scale(var(--cs,.6));opacity:var(--co,0);
-  transition:opacity .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
+  transition:opacity .25s var(--mo-ease),transform .25s var(--mo-out)}
 .srv-cur::before{content:"";position:absolute;inset:0;border:1.3px solid currentColor;pointer-events:none;
   -webkit-mask:linear-gradient(#000000 0 0) top left/6px 6px no-repeat,linear-gradient(#000000 0 0) top right/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom left/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom right/6px 6px no-repeat;
   mask:linear-gradient(#000000 0 0) top left/6px 6px no-repeat,linear-gradient(#000000 0 0) top right/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom left/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom right/6px 6px no-repeat}
@@ -103,7 +103,7 @@
 .srv-row.is-cur .srv-cur{--cs:1;--co:1}
 }
 .srv-go{position:absolute;right:0;bottom:0;z-index:2;display:grid;place-items:center;width:48px;height:48px;background:var(--card-bg-color);color:var(--main-text-color);
-  clip-path:inset(100% 0 0 0);transition:clip-path .45s cubic-bezier(.7,0,.2,1),background-color .25s cubic-bezier(.7,0,.2,1),color .25s cubic-bezier(.7,0,.2,1)}
+  clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--mo-ease),background-color .25s var(--mo-ease),color .25s var(--mo-ease)}
 /* стрілка з'являється разом із фото */
 .srv-on .srv-go,.srv-go:focus-visible{clip-path:inset(0)}
 @media (hover:hover) and (pointer:fine){
@@ -202,7 +202,7 @@
   /* на мобайлі активного рядка немає: усі картки білі */
   .srv-on{background:var(--card-bg-color)}
   .srv-on .srv-line{transform:scaleX(0)}
-  .srv-on .srv-num{color:var(--gray-62-text-color)}
+  .srv-on .srv-num{color:var(--gray-63-text-color)}
   .srv-spacer{display:none}
 }
 

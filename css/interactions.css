@@ -15,7 +15,7 @@
 .ind-card .ind-btn{grid-column:1;justify-self:stretch;width:100%;margin:var(--space-3) 0 0}
 .ind-card .ind-btn > span{flex:1}
 @media (min-width:900px){
-  .ind-track.js .ind-card{flex:0 0 96px!important;transition:flex-grow .5s cubic-bezier(.4,0,.2,1),flex-basis .5s cubic-bezier(.4,0,.2,1)!important}
+  .ind-track.js .ind-card{flex:0 0 96px!important;transition:flex-grow .45s var(--mo-ease),flex-basis .45s var(--mo-ease)!important}
   .ind-track.js .ind-card.on{flex:1 1 0!important}
   .ind-track.js .ind-card.on::before{opacity:1!important;transform-origin:left;animation:indTimeline 6s linear both}
   .ind-track.js.hovering .ind-card.on::before{animation:none;transform:none}
@@ -26,10 +26,10 @@
   .ind-track.js .ind-card.on .ind-bg::after{background:transparent!important}
   .ind-track.js .ind-card:not(.on) .ind-bg::after{background:var(--dark-bg-color)!important}
   @media (hover:hover) and (pointer:fine){
-.ind-track.js .ind-card:not(.on):hover .ind-bg::after{background:var(--gray-12-2-bg-color)!important}
+.ind-track.js .ind-card:not(.on):hover .ind-bg::after{background:var(--graphite-bg-color)!important}
 }
   .ind-track.js .ind-card.on .ind-v,.ind-track.js .ind-card.on .ind-no{opacity:0!important}
-  .ind-track.js .ind-card:not(.on) .ind-v,.ind-track.js .ind-card:not(.on) .ind-no{opacity:1!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;color:var(--muted-text-color)!important}
+  .ind-track.js .ind-card:not(.on) .ind-v,.ind-track.js .ind-card:not(.on) .ind-no{opacity:1!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;color:var(--gray-63-text-color)!important}
   .ind-track.js .ind-card:not(.on) .ind-v{transform:translateX(-50%) rotate(180deg)!important;color:var(--inverse-text-color)!important}
 }
 @media (min-width:900px) and (max-width:1439px){
@@ -40,34 +40,34 @@
 @keyframes indTimeline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 /* ---------- Хедер ---------- */
-.st-hd header nav a.h6-nv{transition:color .2s;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
+.st-hd header nav a.h6-nv{transition:color .25s var(--mo-ease);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
 @media (hover:hover) and (pointer:fine){
 /* ховер пунктів меню на десктопі — css/nav-brk.css (квадрат → дужки) */
 .st-hd header nav a.h6-nv:hover{color:var(--inverse-text-color)!important}
 }
-.st-hd header > div > div > a{transition:background .2s,color .2s}
+.st-hd header > div > div > a{transition:background .25s var(--mo-ease),color .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
 .st-hd header > div > div > a:hover{background:var(--card-bg-color);color:var(--main-text-color)!important}
 }
 
 /* плашка Clutch на першому екрані */
-.st a[href="https://clutch.co"]{transition:background .2s,border-color .2s}
+.st a[href="https://clutch.co"]{transition:background .25s var(--mo-ease),border-color .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
-.st a[href="https://clutch.co"]:hover{background:var(--gray-19-bg-color)!important;border-color:var(--gray-34-border-color)!important}
+.st a[href="https://clutch.co"]:hover{background:var(--gray-20-bg-color)!important;border-color:var(--gray-36-border-color)!important}
 }
 
 /* ---------- Послуги ---------- */
-#v2-services details > summary{cursor:pointer;transition:background .2s}
+#v2-services details > summary{cursor:pointer;transition:background .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
 #v2-services details:not([open]) > summary:hover{background:var(--card-hover-bg-color)}
 }
-#v2-services details > summary svg{transition:color .2s}
+#v2-services details > summary svg{transition:color .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
 #v2-services details > summary:hover svg{color:var(--accent-text-color)}
 }
 
 /* ---------- Технології та «Як ми працюємо» ---------- */
-.sa-row{transition:background .2s}
+.sa-row{transition:background .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
 .sa-row:not(.on):hover{background:var(--gray-12-bg-color)}
 .sa-row:not(.on):hover .sa-t{color:var(--inverse-text-color)!important}
@@ -78,12 +78,12 @@ figure.tc{cursor:default}
 @media (hover:hover) and (pointer:fine){
 figure.tc:hover{background:var(--dark-bg-color)!important;color:var(--inverse-text-color);border-top-color:var(--border-active-color)!important}
 figure.tc:hover b,figure.tc:hover p,figure.tc:hover blockquote{color:var(--inverse-text-color)!important}
-figure.tc:hover .mono{color:var(--gray-72-2-text-color)!important}
-figure.tc:hover [aria-label="Логотип компанії"]{border-color:var(--gray-26-border-color)!important;color:var(--muted-text-color)!important}
+figure.tc:hover .mono{color:var(--gray-78-text-color)!important}
+figure.tc:hover [aria-label="Логотип компанії"]{border-color:var(--gray-36-border-color)!important;color:var(--gray-63-text-color)!important}
 }
 
 /* ---------- Форма: соцмережі менеджера ---------- */
-.sm-btn{transition:background .2s,color .2s}
+.sm-btn{transition:background .25s var(--mo-ease),color .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
 .sm-btn:hover{background:var(--main-color)!important;color:var(--inverse-text-color)!important}
 }
@@ -91,16 +91,16 @@ figure.tc:hover [aria-label="Логотип компанії"]{border-color:var(
 /* фірмовий дропдаун «Як з вами зв'язатися» */
 .dd{position:relative}
 .dd select{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none}
-.dd-btn{all:unset;box-sizing:border-box;width:100%;height:52px;padding:0 var(--space-12) 0 var(--space-4);display:flex;align-items:center;background:var(--bg-color);color:var(--main-text-color);font-size:16px;font-weight:300;border-bottom:2px solid var(--gray-95-border-color);cursor:pointer;position:relative;transition:background .2s,border-color .2s}
+.dd-btn{all:unset;box-sizing:border-box;width:100%;min-height:var(--btn-m);padding:var(--space-3) var(--space-12) var(--space-3) var(--space-4);display:flex;align-items:center;background:var(--bg-color);color:var(--main-text-color);font-size:16px;font-weight:300;border-bottom:2px solid var(--bg-color);cursor:pointer;position:relative;transition:background .25s var(--mo-ease),border-color .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
-.dd-btn:hover{background:var(--gray-92-bg-color);border-bottom-color:var(--gray-92-border-color)}
+.dd-btn:hover{background:var(--second-bg-color);border-bottom-color:var(--border-color)}
 }
 .dd-btn:focus-visible{outline:2px solid var(--border-strong-color);outline-offset:2px}
-.dd.open .dd-btn{background:var(--gray-92-bg-color);border-bottom-color:var(--border-active-color)}
+.dd.open .dd-btn{background:var(--second-bg-color);border-bottom-color:var(--border-active-color)}
 .dd-btn > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dd-btn svg{position:absolute;right:16px;top:50%;width:24px;height:24px;margin-top:calc(-1 * var(--space-3));transition:transform .2s}
+.dd-btn svg{position:absolute;right:16px;top:50%;width:24px;height:24px;margin-top:calc(-1 * var(--space-3));transition:transform .25s var(--mo-ease)}
 .dd.open .dd-btn svg{transform:rotate(180deg)}
-.dd-list{display:none;position:absolute;left:0;right:0;top:100%;z-index:20;margin:0;padding:var(--space-1) 0;list-style:none;background:var(--card-bg-color);border:1px solid var(--gray-79-border-color);border-top:0}
+.dd-list{display:none;position:absolute;left:0;right:0;top:100%;z-index:20;margin:0;padding:var(--space-1) 0;list-style:none;background:var(--card-bg-color);border:1px solid var(--gray-78-border-color);border-top:0}
 .dd.open .dd-list{display:block}
 .dd-opt{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-4);font-size:16px;font-weight:300;color:var(--main-text-color);cursor:pointer}
 .dd-opt.hl{background:var(--bg-color)}
@@ -111,28 +111,28 @@ figure.tc:hover [aria-label="Логотип компанії"]{border-color:var(
 .dd-opt[aria-selected="true"]::after{content:"";width:8px;height:8px;background:var(--main-color);flex:none}
 
 /* ---------- FAQ ---------- */
-details.fq > summary{cursor:pointer;transition:background .2s}
+details.fq > summary{cursor:pointer;transition:background .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
 details.fq:not([open]) > summary:hover{background:var(--card-hover-bg-color)}
 }
-details.fq .fq-n{transition:background .2s,color .2s}
+details.fq .fq-n{transition:background .25s var(--mo-ease),color .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
 details.fq:not([open]):hover .fq-n{background:var(--gray-84-bg-color);color:var(--dark-text-color)}
 }
-details.fq > summary svg{transition:color .2s}
+details.fq > summary svg{transition:color .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
 details.fq > summary:hover svg{color:var(--accent-text-color)}
 }
 
 /* ---------- SEO «Читати більше» ---------- */
-.seo-btn{transition:color .2s,border-color .2s}
+.seo-btn{transition:color .25s var(--mo-ease),border-color .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
 .seo-btn:hover{color:var(--accent-text-color)!important;border-bottom-color:var(--border-active-color)!important}
 }
 
 /* ---------- Футер: стрілка вгору ---------- */
-.ft-up{transition:background .2s}
-.ft-up svg{transition:transform .2s}
+.ft-up{transition:background .25s var(--mo-ease)}
+.ft-up svg{transition:transform .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
 .ft-up:hover{background:var(--main-color-hover)!important}
 .ft-up:hover svg{transform:translateY(-4px)}
@@ -148,23 +148,23 @@ details.fq > summary:hover svg{color:var(--accent-text-color)}
 .ai-ex{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-3) 0;border-top:1px solid var(--divider-dark-color)}
 .ai-ex > .lb{white-space:nowrap}
 .ai-ex-b{display:flex;gap:var(--space-2)}
-.ai-ex-btn{display:flex;align-items:center;justify-content:center;background:var(--gray-12-bg-color);border:1px solid var(--divider-dark-color);transition:background-color .2s,border-color .2s}
-.ai-ex-btn img{width:20px;height:20px;display:block;filter:brightness(.9);transition:filter .2s,transform .2s}
+.ai-ex-btn{display:flex;align-items:center;justify-content:center;background:var(--gray-12-bg-color);border:1px solid var(--divider-dark-color);transition:background-color .25s var(--mo-ease),border-color .25s var(--mo-ease)}
+.ai-ex-btn img{width:20px;height:20px;display:block;filter:brightness(.9);transition:filter .25s var(--mo-ease),transform .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
-.ai-ex-btn:hover{background:var(--gray-15-bg-color);border-color:var(--gray-54-border-color)}
+.ai-ex-btn:hover{background:var(--graphite-bg-color);border-color:var(--gray-63-border-color)}
 }
 .ai-ex-btn:focus-visible img{filter:none;transform:scale(1.08)}
 @media (hover:hover) and (pointer:fine){
 .ai-ex-btn:hover img{filter:none;transform:scale(1.08)}
 }
 .ai-ex-btn:focus-visible{outline:2px solid var(--border-active-color);outline-offset:2px}
-.ai-toast{position:fixed;left:var(--space-4);right:var(--space-4);margin-inline:auto;width:max-content;bottom:32px;z-index:1000;padding:var(--space-3) var(--space-5);background:var(--gray-12-bg-color);border:1px solid var(--divider-dark-color);border-left:2px solid var(--border-active-color);color:var(--inverse-text-color);font-size:14px;line-height:var(--line-height-base);transform:translateY(12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.ai-toast{position:fixed;left:var(--space-4);right:var(--space-4);margin-inline:auto;width:max-content;bottom:32px;z-index:1000;padding:var(--space-3) var(--space-5);background:var(--gray-12-bg-color);border:1px solid var(--divider-dark-color);border-left:2px solid var(--border-active-color);color:var(--inverse-text-color);font-size:14px;line-height:var(--line-height-base);transform:translateY(12px);opacity:0;pointer-events:none;transition:opacity .25s var(--mo-ease),transform .25s var(--mo-ease)}
 .ai-toast.on{opacity:1;transform:none}
 @media (max-width:480px){.ai-ex-b{gap:var(--space-1)}.ai-ex-btn{}}
 @media (prefers-reduced-motion:reduce){.ai-ex-btn img,.ai-toast{transition:none}}
 
 /* лінія прогресу під горизонтальними стрічками (js/hscroll.js) */
-.hs-bar{position:relative;height:2px;overflow:hidden;opacity:0;transition:opacity .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.hs-bar{position:relative;height:2px;overflow:hidden;opacity:0;transition:opacity .45s var(--mo-out);pointer-events:none}
 .hs-bar[hidden]{display:none}
 .hs-bar.on{opacity:1;transition-duration:.15s}
 .hs-bar::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--gray-84-bg-color)}

@@ -14,17 +14,17 @@
 @layer site{
   html body .st.au-hero.bp-hero{height:auto!important;min-height:0!important;padding:var(--space-24) 0 0!important}
   html body .st.au-hero.bp-hero > div.au-hero__txt{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;max-width:none;padding:var(--space-6) var(--pad-x) var(--space-12)!important}
-  html body .st.au-hero.bp-hero h1{font-size:48px!important;letter-spacing:-1.5px}
+  html body .st.au-hero.bp-hero h1{font-size:var(--h1-size)!important;letter-spacing:var(--h1-spacing)}
   @media (max-width:767px){
     html body .st.au-hero.bp-hero > div.au-hero__txt{padding:var(--space-2) var(--pad-x) var(--space-8)!important}
-    html body .st.au-hero.bp-hero h1{font-size:32px!important;letter-spacing:-1px}
+    html body .st.au-hero.bp-hero h1{font-size:var(--h1-size)!important;letter-spacing:var(--h1-spacing)}
   }
 }
 /* AI-пошук — на полотні сторінки, над фільтром, на всю ширину контенту */
 .bp-ask{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:stretch;width:100%;margin:0;background:var(--card-bg-color);color:var(--main-text-color)}
 .bp-ask__ic{display:grid;place-items:center;color:var(--accent-text-color)}
 .bp-ask__in{min-width:0;margin:0;padding:0 var(--space-4) 0 0;border:0;border-radius:0;background:transparent;color:inherit;font-family:inherit;font-size:16px;line-height:var(--line-height-base);-webkit-appearance:none;appearance:none}
-.bp-ask__in::placeholder{color:var(--gray-40-text-color);opacity:1}
+.bp-ask__in::placeholder{color:var(--muted-text-color);opacity:1}
 .bp-ask__in:placeholder-shown{text-overflow:ellipsis}
 .bp-ask__in:focus{outline:none}
 .bp-ask:focus-within{outline:2px solid var(--main-color);outline-offset:2px}
@@ -44,9 +44,9 @@
 
 /* ---------- Фільтр: рубрики й теми в одному рядку, активна — з червоною лінією ---------- */
 .bp-ask + .bp-filter{margin-top:calc(-1 * var(--space-4))}
-.bp-filter{min-width:0;border-bottom:1px solid var(--gray-79-border-color)}
+.bp-filter{min-width:0;border-bottom:1px solid var(--gray-78-border-color)}
 .bp-filter ul{display:flex;flex-wrap:wrap;gap:0 var(--space-8);margin:0;padding:0;list-style:none}
-.bp-filter a{position:relative;display:block;padding:var(--space-4) 0;font-family:var(--font-accent)!important;font-size:16px;line-height:var(--line-height-base);text-transform:uppercase;white-space:nowrap;color:var(--gray-40-text-color);text-decoration:none;transition:color .25s var(--mo-ease)}
+.bp-filter a{position:relative;display:block;padding:var(--space-4) 0;font-family:var(--font-accent)!important;font-size:16px;line-height:var(--line-height-base);text-transform:uppercase;white-space:nowrap;color:var(--muted-text-color);text-decoration:none;transition:color .25s var(--mo-ease)}
 .bp-filter a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--main-color);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--mo-ease)}
 .bp-filter a[aria-current]{color:var(--main-text-color)}
 .bp-filter a[aria-current]::after{transform:none}
@@ -76,7 +76,7 @@
 .bp-sub__txt{display:grid;gap:var(--space-3)}
 .bp-sub .blog-title__up{font-size:24px}
 .bp-sub__txt h2 > span{color:var(--gray-63-text-color)}
-.bp-sub__txt p{margin:0;font-size:16px;line-height:var(--line-height-long);color:var(--gray-86-text-color)}
+.bp-sub__txt p{margin:0;font-size:16px;line-height:var(--line-height-long);color:var(--gray-84-text-color)}
 .bp-sub__act{display:flex;gap:var(--space-10)}
 .bp-sub__a{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:48px;border-bottom:2px solid currentColor;font-size:20px;line-height:var(--line-height-base);color:var(--inverse-text-color);text-decoration:none;transition:color .25s var(--mo-ease)}
 
@@ -135,7 +135,7 @@
 /* фото вже на місці: червона лінія згортається */
 .ar-cover{position:relative}
 .ar-cover .ao-ln{position:absolute;left:0;right:0;top:0;height:2px;background:var(--main-color);transform-origin:left;visibility:hidden}
-.ar-cover.is-landed .ao-ln{visibility:visible;transform:scaleX(0);transition:transform .6s var(--mo-ease)}
+.ar-cover.is-landed .ao-ln{visibility:visible;transform:scaleX(0);transition:transform .7s var(--mo-ease)}
 
 /* перехід між сторінками: лише від картки до статті, решту скрипт пропускає */
 @view-transition{navigation:auto}

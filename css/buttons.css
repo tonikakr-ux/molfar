@@ -23,4 +23,4 @@
 .nav-burger{width:var(--btn-m);aspect-ratio:1 / 1;box-sizing:border-box}
 
 /* поле поруч із кнопкою L у футері — тієї ж висоти */
-.qf input{height:var(--btn-l)}
+.qf input{min-height:var(--btn-l)}

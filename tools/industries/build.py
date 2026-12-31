@@ -45,6 +45,10 @@ def svc(id):
             assert '<a ' in c,(id,c[-500:])
             return c
     raise KeyError(id)
+def dims(p):
+    w,h=Image.open(R+p).size
+    return f' width="{w}" height="{h}"'
+def pos_cls(p): return "img-pos--"+p.replace("%","").replace(" ","-")
 def page(k):
     d=I[k];n=d['n'];no=ORDER.index(k)+1;img=f'img/ind-{ {"industrial":"industrial"}.get(k,k)}.jpg'
     url=f'https://molfar.net/industries/{k}/'
@@ -58,11 +62,11 @@ def page(k):
     H=re.sub(r'<meta name="description" content="[^"]*">',lambda m:f'<meta name="description" content="{html.escape(d["lead"])}">',H)
     H=re.sub(r'<link rel="canonical"[^>]*>',f'<link rel="canonical" href="{url}">',H)
     H=re.sub(r'(<script type="application/ld\+json">.*?</script>\n?)+',lambda m:''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>\n' for x in ld),H,count=1,flags=re.S)
-    H=H.replace('</head>','<link rel="stylesheet" href="css/industry.css?v=20261228d">\n</head>')
+    H=H.replace('</head>','<link rel="stylesheet" href="css/industry.css?v=20261231a">\n</head>')
     H=re.sub(r'<!-- Сторінка підпослуги.*?-->','<!-- Сторінка галузі, згенерована за шаблоном (claude/INDUSTRY_PAGE.md). -->',H)
     H=re.sub(r'<body[^>]*>',f'<body class="au-page sv-page in-page" data-industry="{n}">',H)
     H=H.replace('<li><a href="development.html" aria-current="page">','<li><a href="development.html">')
-    H=re.sub(r'<div class="pst hero__pst au-photo">.*?</div>',f'<div class="pst hero__pst au-photo in-photo"><img class="au-photo__img" src="{img}" alt="{n}: фото" style="object-position:{d["pos"]}" fetchpriority="high" decoding="async"></div>',H,count=1,flags=re.S)
+    H=re.sub(r'<div class="pst hero__pst au-photo">.*?</div>',f'<div class="pst hero__pst au-photo in-photo"><img class="au-photo__img {pos_cls(d["pos"])}" src="{img}" alt="{n}: фото" fetchpriority="high" decoding="async"{dims(img)}></div>',H,count=1,flags=re.S)
     H=H.replace('<div class="st hero__st au-hero">','<div class="st hero__st au-hero in-hero">')
     H=H.replace('<li><a href="development.html">Розробка</a></li><li aria-hidden="true">','<li><a href="industries.html">Галузі</a></li><li aria-hidden="true">')
     H=re.sub(r'<li aria-current="page">.*?</li>',f'<li aria-current="page">{n}</li>',H)
@@ -136,7 +140,7 @@ def page(k):
     oth=[x for x in ORDER if x!=k]
     b.append('''<!-- 12. ІНШІ ГАЛУЗІ -->
 <section class="in-oth" id="in-oth" aria-labelledby="in-oth-title"><div class="wrap">
-'''+head("Інші галузі","Працюємо","не лише з вашою галуззю.","in-oth-title")+'<div class="in-oth__g">'+''.join(f'<a class="in-o" href="industry-{x}.html"><img src="img/ind-{x}.jpg" alt="" loading="lazy"><span class="in-o__p"><span>{I[x]["n"]}</span>{ARW}</span></a>' for x in oth)+f'<a class="in-o in-o--ask" href="#v2-form"><span class="in-o__q">Вашої галузі немає в списку?</span><span class="in-o__p"><span>Розкажіть про неї</span>{ARW}</span></a></div></div></section>\n')
+'''+head("Інші галузі","Працюємо","не лише з вашою галуззю.","in-oth-title")+'<div class="in-oth__g">'+''.join(f'<a class="in-o" href="industry-{x}.html"><img src="img/ind-{x}.jpg" alt="" loading="lazy"{dims(f"img/ind-{x}.jpg")}><span class="in-o__p"><span>{I[x]["n"]}</span>{ARW}</span></a>' for x in oth)+f'<a class="in-o in-o--ask" href="#v2-form"><span class="in-o__q">Вашої галузі немає в списку?</span><span class="in-o__p"><span>Розкажіть про неї</span>{ARW}</span></a></div></div></section>\n')
     FT=FOOT.replace('<a href="development.html" aria-current="page">','<a href="development.html">')
     FT=FT.replace(f'<a href="industry-{k}.html">',f'<a href="industry-{k}.html" aria-current="page">')
     assert FT.count('href="industry-')==len(ORDER),'у футері dev-ecommerce.html немає посилань на галузі'
