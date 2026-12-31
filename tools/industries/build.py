@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Сторінки галузей: python3 tools/industries/build.py (потрібен Pillow — читає розміри фото кейсів).
 Тексти — content.py. Шапка, «Як ми працюємо», форма й футер беруться з dev-ecommerce.html, картки послуг — з хабів,
-рядок кейсу — з index.html. Після їх зміни сторінки перезібрати. industry-*.html руками не правити.
+рядок кейсу й «Інші галузі» — з index.html. Після їх зміни сторінки перезібрати. industry-*.html руками не правити.
 Фото кейсу: img/industries/<назва>.webp (обкладинка), <назва>-2.webp і -3.webp (екрани, якщо є)."""
 from PIL import Image
 import re,html,json,sys
@@ -33,6 +33,16 @@ def head(ey,a,b,id,act=''):
     return f'<div class="au-head"><div><span class="ey">{ey}</span></div><h2 id="{id}" class="up">{a} <span>{b}</span></h2>{act}</div>'
 def more(t,h,cls=''): return f'<a href="{h}" class="pf-more{cls}"><span>{t}</span><i>{MORE}</i></a>'
 def split(t,h,c): return f'<a href="{h}" class="split {c}"><span class="l">{t}</span><span class="t">{ARW}</span></a>'
+def others(k):
+    """«Інші галузі»: секція «Галузі» з головної без поточної галузі; картки — без змін, номери ті самі"""
+    s=re.search(r'<section class="industries__section".*?</section>',HOME,re.S).group(0)
+    s,n=re.subn(rf'<a href="industry-{k}\.html" class="ind-card[^"]*">.*?</a>\n','',s,flags=re.S);assert n==1,k
+    s=s.replace('class="ind-card on"','class="ind-card"').replace('class="ind-card"','class="ind-card on"',1)
+    s=s.replace('<section class="industries__section"','<section class="industries__section in-oth" aria-labelledby="in-oth-title"')
+    s=s.replace('<span class="ey">Галузі</span>','<span class="ey">Інші галузі</span>')
+    s=re.sub(r'<h2 class="up industries__up">.*?</h2>','<h2 class="up industries__up" id="in-oth-title">Працюємо <span class="industries__span">не лише з вашою галуззю.</span></h2>',s,flags=re.S)
+    s=s.replace('<b>01</b> / 08',f'<b>01</b> / 0{len(ORDER)-1}')
+    return '<!-- 12. ІНШІ ГАЛУЗІ: секція «Галузі» з головної, картки ті самі -->\n'+s+'\n'
 def svc(id):
     for h,s in hubs.items():
         m=re.search(rf'<article class="au-svc" id="svc-{id}".*?</article>',s,re.S)
@@ -62,7 +72,7 @@ def page(k):
     H=re.sub(r'<meta name="description" content="[^"]*">',lambda m:f'<meta name="description" content="{html.escape(d["lead"])}">',H)
     H=re.sub(r'<link rel="canonical"[^>]*>',f'<link rel="canonical" href="{url}">',H)
     H=re.sub(r'(<script type="application/ld\+json">.*?</script>\n?)+',lambda m:''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>\n' for x in ld),H,count=1,flags=re.S)
-    H=H.replace('</head>','<link rel="stylesheet" href="css/industry.css?v=20261231f">\n</head>')
+    H=H.replace('</head>','<link rel="stylesheet" href="css/industry.css?v=20261231h">\n</head>')
     H=re.sub(r'<!-- Сторінка підпослуги.*?-->','<!-- Сторінка галузі, згенерована за шаблоном (claude/INDUSTRY_PAGE.md). -->',H)
     H=re.sub(r'<body[^>]*>',f'<body class="au-page sv-page in-page" data-industry="{n}">',H)
     H=H.replace('<li><a href="development.html" aria-current="page">','<li><a href="development.html">')
@@ -137,10 +147,7 @@ def page(k):
     F=re.sub(r'<h2 class="up fd__up">.*?</h2>',f'<h2 class="up fd__up">Розкажіть про свій процес. <span class="fd__span--v5">Запропонуємо перший етап.</span></h2>',F,flags=re.S)
     F=F.replace('aria-label="Заявка: Розробка інтернет-магазину"',f'aria-label="Заявка: {n}"').replace('>Розробка інтернет-магазину. </textarea>',f'>Галузь: {n}. </textarea>')
     b.append(F)
-    oth=[x for x in ORDER if x!=k]
-    b.append('''<!-- 12. ІНШІ ГАЛУЗІ -->
-<section class="in-oth" id="in-oth" aria-labelledby="in-oth-title"><div class="wrap">
-'''+head("Інші галузі","Працюємо","не лише з вашою галуззю.","in-oth-title")+'<div class="in-oth__g">'+''.join(f'<a class="in-o" href="industry-{x}.html"><img src="img/ind-{x}.jpg" alt="" loading="lazy"{dims(f"img/ind-{x}.jpg")}><span class="in-o__p"><span>{I[x]["n"]}</span>{ARW}</span></a>' for x in oth)+f'<a class="in-o in-o--ask" href="#v2-form"><span class="in-o__q">Вашої галузі немає в списку?</span><span class="in-o__p"><span>Розкажіть про неї</span>{ARW}</span></a></div></div></section>\n')
+    b.append(others(k))
     FT=FOOT.replace('<a href="development.html" aria-current="page">','<a href="development.html">')
     FT=FT.replace(f'<a href="industry-{k}.html">',f'<a href="industry-{k}.html" aria-current="page">')
     assert FT.count('href="industry-')==len(ORDER),'у футері dev-ecommerce.html немає посилань на галузі'
