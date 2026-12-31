@@ -10,6 +10,23 @@
     card.addEventListener('click', on);
   });
 
+  /* Відео під заголовком: звук і пауза. Коли в .pt-vid__m стоятиме <video>, кнопки керуватимуть ним */
+  var vid = $('pt-vid');
+  if (vid) {
+    var film = vid.querySelector('video');
+    $('pt-vid-snd').addEventListener('click', function () {
+      var on = this.classList.toggle('is-alt');
+      this.setAttribute('aria-label', on ? 'Вимкнути звук' : 'Увімкнути звук');
+      if (film) film.muted = !on;
+    });
+    $('pt-vid-stop').addEventListener('click', function () {
+      var off = this.classList.toggle('is-alt');
+      this.setAttribute('aria-label', off ? 'Увімкнути відео' : 'Зупинити відео');
+      vid.classList.toggle('is-off', off);
+      if (film) film[off ? 'pause' : 'play']();
+    });
+  }
+
   /* Клік по плитці «хто ви» або по кнопці моделі одразу позначає варіант у формі */
   document.querySelectorAll('[data-who],[data-model]').forEach(function (a) {
     a.addEventListener('click', function () {
