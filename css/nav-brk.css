@@ -31,7 +31,7 @@
   /* ---------- пункти ---------- */
   .nav-items{display:flex}
   .st-hd header nav a.h6-nv{position:relative;height:auto;padding:var(--space-3) var(--space-2);line-height:var(--line-height-base);color:var(--inverse-text-color)!important;text-decoration:none!important;transition:color .25s var(--mo-ease)}
-  .st-hd header nav.has-on a.h6-nv:not(.is-on){color:var(--muted-text-color)!important}
+  .st-hd header nav.has-on a.h6-nv:not(.is-on){color:var(--gray-63-text-color)!important}
   /* «+» потрібен лише в меню планшета й мобайлу, де послуги розкриваються */
   .st-hd header nav a.h6-nv svg{display:none}
   /* поточний розділ — у власних червоних дужках (колір і видимість: blog.css, contacts.css) */

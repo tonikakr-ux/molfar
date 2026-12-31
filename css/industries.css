@@ -6,10 +6,10 @@
 @layer site{
   html body.il-page .st.au-hero{height:auto!important;min-height:0!important;padding:var(--space-24) 0 0!important}
   html body.il-page .st.au-hero > div.au-hero__txt{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;max-width:none;padding:var(--space-6) var(--pad-x) var(--space-12)!important}
-  html body.il-page .st.au-hero h1{font-size:48px!important;letter-spacing:-1.5px}
+  html body.il-page .st.au-hero h1{font-size:var(--h1-size)!important;letter-spacing:var(--h1-spacing)}
   @media (max-width:767px){
     html body.il-page .st.au-hero > div.au-hero__txt{padding:var(--space-2) var(--pad-x) var(--space-8)!important}
-    html body.il-page .st.au-hero h1{font-size:32px!important;letter-spacing:-1px}
+    html body.il-page .st.au-hero h1{font-size:var(--h1-size)!important;letter-spacing:var(--h1-spacing)}
   }
 }
 .il-l{margin:0;padding:0;list-style:none;background:var(--card-bg-color)}
