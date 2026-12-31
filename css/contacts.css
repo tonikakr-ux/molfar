@@ -135,8 +135,8 @@
 .ct-now{margin:0;font-size:12px;line-height:var(--line-height-base);color:var(--second-text-color)}
 .ct-now time{font-variant-numeric:tabular-nums}
 .ct-sum{grid-column:1 / -1;display:grid;gap:var(--space-5);padding:var(--space-6) var(--space-8) var(--space-6);border-top:1px solid var(--border-color)}
-.ct-when{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:64px;box-sizing:border-box;padding:var(--space-3) var(--space-4);background:var(--second-bg-color);font-family:var(--font-accent);font-size:24px;line-height:var(--line-height-base);font-variant-numeric:tabular-nums}
-.ct-when > :last-child{white-space:nowrap}
+.ct-when{display:flex;align-items:center;justify-content:center;gap:var(--space-4);min-height:64px;box-sizing:border-box;padding:var(--space-3) var(--space-4);background:var(--bg-color);font-family:var(--font-accent);font-size:24px;line-height:var(--line-height-base);font-variant-numeric:tabular-nums}
+.ct-when > span{position:relative;top:2.4px;left:-1px;white-space:nowrap} /* оптичний центр: у NAMU Pro літери стоять у рядку не посередині */
 .ct-when .is-empty{color:var(--second-text-color)}
 
 .ct-sum form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);align-items:start}
@@ -211,6 +211,7 @@
   .ct-page .ct-sum form > .split{margin-top:0}
   .ct-soc__i{grid-template-columns:80px minmax(0,1fr) 24px;gap:var(--space-4);padding-right:var(--space-4)}
   .ct-when{min-height:56px;font-size:16px}
+  .ct-when > span{top:.4px;left:-.5px}
 }
 
 @media (min-width:1024px) and (max-width:1279px){
