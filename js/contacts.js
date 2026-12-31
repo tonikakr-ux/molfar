@@ -77,7 +77,6 @@
     $('#ct-sumw').textContent = cap(human(day, { weekday: 'long' }));
     $('#ct-sumday').textContent = human(day, { day: 'numeric', month: 'long' });
     $('#ct-whent').classList.toggle('is-empty', !slot);
-    $('#ct-sumz').textContent = 'Час за Києвом';
     $('#ct-sumt').textContent = slot ? parts(slot, KYIV).time : 'Оберіть';
     bookB.disabled = !slot;
   }
