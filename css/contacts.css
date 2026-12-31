@@ -101,9 +101,9 @@
 .ct-offer__l{display:grid;grid-auto-rows:minmax(0,1fr);flex:1;gap:var(--space-2)}
 .ct-offer__l li,.ct-offer__m{display:grid;align-items:center;gap:var(--space-4)}
 .ct-offer__l li{grid-template-columns:72px minmax(0,1fr);min-height:88px;margin:0 var(--space-4)}
-.ct-offer__l li,.ct-offer__m{padding-top:var(--space-2);border-top:1px solid var(--divider-dark-color)}
+.ct-offer__l li{padding-top:var(--space-2);border-top:1px solid var(--divider-dark-color)}
 .ct-offer__l li > div{padding:var(--space-3) 0}
-.ct-offer__m{grid-template-columns:72px minmax(0,1fr);margin:var(--space-1) var(--space-4) var(--space-4)}
+.ct-offer__m{grid-template-columns:72px minmax(0,1fr);margin:var(--space-3) calc(var(--space-2) * -1) calc(var(--space-2) * -1);padding:var(--space-6);background:var(--graphite-bg-color)}
 .ct-num{display:grid;place-items:center;align-self:stretch;background:var(--gray-20-bg-color);font-family:var(--font-accent);font-size:24px;line-height:var(--line-height-base);color:var(--inverse-text-color)}
 .ct-offer__l div{display:grid;gap:var(--space-1)}
 
@@ -175,7 +175,7 @@
   .ct-offer{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}
   .ct-offer__l{grid-column:2;grid-row:1 / span 2}
   .ct-offer__l{align-self:stretch}
-  .ct-offer__m{align-self:end;padding-top:0;border-top:0}
+  .ct-offer__m{align-self:end;margin-right:0}
   .ct-offer__l li:first-child{border-top:0}
   .ct-offer__l{padding-bottom:var(--space-4)}
 }
@@ -199,8 +199,9 @@
   .ct-map__t{font-size:48px}
   .ct-offer{display:flex;align-items:stretch}
   .ct-offer__t{flex-direction:row;align-items:center}
-  .ct-offer__m{align-self:stretch;padding-top:var(--space-2)}
-  .ct-offer__l li:first-child,.ct-offer__m{border-top:1px solid var(--divider-dark-color)}
+  .ct-offer__m{align-self:stretch;margin-right:calc(var(--space-2) * -1)}
+  .ct-offer__l li:first-child{border-top:1px solid var(--divider-dark-color)}
+  .ct-offer__l{padding-bottom:0}
   .ct-plan{grid-template-columns:minmax(0,1fr)}
   .ct-cal,.ct-time{padding:var(--space-4) var(--space-5)}
   .ct-time{border-left:0;border-top:1px solid var(--border-color)}
