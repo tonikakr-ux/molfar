@@ -1,5 +1,4 @@
-/* Molfar — сторінка «Контакти»: запис на дзвінок, копіювання, годинник Києва.
-   Підключається перед main.js: той перетворює select[data-dd] на фірмовий дропдаун. */
+/* Molfar — сторінка «Контакти»: запис на дзвінок (час завжди за Києвом), копіювання, годинник Києва. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -17,19 +16,9 @@
   var isMail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
 
   /* ---------- Запис на дзвінок. Слоти демонстраційні: будні, 10:00–17:30 за Києвом. ---------- */
-  var tzSel = $('#ct-tz'), grid = $('#ct-days'), slotsBox = $('#ct-slots'), dayT = $('#ct-dayt'), monT = $('#ct-mon');
+  var grid = $('#ct-days'), slotsBox = $('#ct-slots'), dayT = $('#ct-dayt'), monT = $('#ct-mon');
   var prev = $('#ct-prev'), next = $('#ct-nextm'), book = $('#ct-bookf'), bookB = $('#ct-bookb');
   var DAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'], day = null, slot = null, month = null, byDay = {};
-
-  try {
-    var mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    var known = $$('option', tzSel).filter(function (o) { return o.value === mine || (o.value === KYIV && mine === 'Europe/Kiev'); })[0];
-    if (known) known.selected = true;
-    else if (mine) {
-      var o = document.createElement('option'); o.value = mine; o.textContent = 'Ваш час: ' + mine.split('/').pop().replace(/_/g, ' ');
-      tzSel.insertBefore(o, tzSel.firstChild); o.selected = true;
-    }
-  } catch (e) { /* лишається Київ */ }
 
   function parts(ts, tz) {
     var r = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
@@ -49,11 +38,10 @@
   })();
   var human = function (key, opt) { var k = key.split('-'); return new Intl.DateTimeFormat('uk', Object.assign({ timeZone: 'UTC' }, opt)).format(new Date(Date.UTC(k[0], k[1] - 1, k[2]))); };
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
-  var utc = function (min) { var a = Math.abs(min); return 'UTC' + (min < 0 ? '−' : '+') + Math.floor(a / 60) + (a % 60 ? ':' + String(a % 60).padStart(2, '0') : ''); };
 
   function regroup() {
-    byDay = {}; slots.forEach(function (ts) { var k = parts(ts, tzSel.value).key; (byDay[k] = byDay[k] || []).push(ts); });
-    if (slot) day = parts(slot, tzSel.value).key;
+    byDay = {}; slots.forEach(function (ts) { var k = parts(ts, KYIV).key; (byDay[k] = byDay[k] || []).push(ts); });
+    if (slot) day = parts(slot, KYIV).key;
     if (!byDay[day]) day = Object.keys(byDay)[0];
     month = day.slice(0, 7);
     drawCal(); drawSlots(); drawSum();
@@ -79,25 +67,22 @@
     dayT.textContent = cap(human(day, { weekday: 'long', day: 'numeric', month: 'long' }));
     slotsBox.textContent = '';
     byDay[day].forEach(function (ts, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'ct-s'; b.textContent = parts(ts, tzSel.value).time;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ct-s'; b.textContent = parts(ts, KYIV).time;
       b.setAttribute('aria-pressed', String(ts === slot));
       b.addEventListener('click', function () { slot = ts; drawSlots(); drawSum(); slotsBox.children[i].focus(); });
       slotsBox.appendChild(b);
     });
   }
   function drawSum() {
-    var tz = tzSel.value, away = slot && offset(slot, tz) !== offset(slot, KYIV);
-    $('#ct-sumw').textContent = cap(human(day, { weekday: 'long' }));
-    $('#ct-sumday').textContent = human(day, { day: 'numeric', month: 'long' });
-    $('#ct-whent').classList.toggle('is-empty', !slot);
-    $('#ct-sumz').textContent = !slot ? 'Час' : away ? utc(offset(slot, tz)) + ', у Києві ' + parts(slot, KYIV).time : 'Час за Києвом';
-    $('#ct-sumt').textContent = slot ? parts(slot, tz).time : 'Оберіть';
+    var t = $('#ct-sumt');
+    $('#ct-sumday').textContent = cap(human(day, { weekday: 'long' })) + ', ' + human(day, { day: 'numeric', month: 'long' });
+    t.textContent = slot ? parts(slot, KYIV).time : 'Оберіть час';
+    t.classList.toggle('is-empty', !slot);
     bookB.disabled = !slot;
   }
   function shift(n) { var y = +month.slice(0, 4), m = +month.slice(5) - 1 + n; month = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 7); drawCal(); }
   prev.addEventListener('click', function () { shift(-1); });
   next.addEventListener('click', function () { shift(1); });
-  tzSel.addEventListener('change', regroup);
   regroup();
 
   var bName = $('#ct-bname'), bMail = $('#ct-bmail'), bOk = $('#ct-bok');
