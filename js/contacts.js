@@ -74,9 +74,10 @@
     });
   }
   function drawSum() {
-    $('#ct-sumday').textContent = cap(human(day, { weekday: 'short' })) + ', ' + human(day, { day: 'numeric', month: 'long' });
-    $('#ct-whent').classList.toggle('is-empty', !slot);
-    $('#ct-sumt').textContent = slot ? parts(slot, KYIV).time : 'Оберіть';
+    var t = $('#ct-sumt');
+    $('#ct-sumday').textContent = cap(human(day, { weekday: 'long' })) + ', ' + human(day, { day: 'numeric', month: 'long' });
+    t.textContent = slot ? parts(slot, KYIV).time : 'Оберіть час';
+    t.classList.toggle('is-empty', !slot);
     bookB.disabled = !slot;
   }
   function shift(n) { var y = +month.slice(0, 4), m = +month.slice(5) - 1 + n; month = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 7); drawCal(); }
