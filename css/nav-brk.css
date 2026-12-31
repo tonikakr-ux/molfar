@@ -48,8 +48,8 @@
   .st-hd header nav .nav-items{clip-path:inset(0 50%);visibility:hidden;transition:clip-path .45s var(--mo-ease),visibility 0s linear .45s}
   .st-hd header nav.is-open .nav-items{clip-path:inset(0 0%);visibility:visible;transition:clip-path .45s var(--mo-ease),visibility 0s}
 
-  .st-hd header nav .nav-word{display:block;position:absolute;inset:0 auto 0 50%;width:80px;margin:0 0 0 -40px;padding:0;border:0;background:none;color:var(--inverse-text-color)!important;font:500 14px/120% var(--font-main);cursor:pointer;pointer-events:auto;transition:opacity .2s linear .25s}
-  .st-hd header nav.is-open .nav-word{opacity:0;pointer-events:none;transition:opacity .12s linear}
+  .st-hd header nav .nav-word{display:block;position:absolute;inset:0 auto 0 50%;width:80px;margin:0 0 0 -40px;padding:0;border:0;background:none;color:var(--inverse-text-color)!important;font:500 14px/120% var(--font-main);cursor:pointer;pointer-events:auto;clip-path:inset(0);transition:clip-path .25s var(--mo-ease) .25s}
+  .st-hd header nav.is-open .nav-word{clip-path:inset(0 0 100% 0);pointer-events:none;transition:clip-path .25s var(--mo-ease)}
   .st-hd header nav .nav-word:focus-visible{outline:2px solid var(--white-border-color);outline-offset:4px}
 
   /* шар дужки — на всю ширину меню, тому відсотки зсуву рахуються від неї */

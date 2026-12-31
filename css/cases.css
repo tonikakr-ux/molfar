@@ -9,18 +9,29 @@
   #v2-cases .pf-open{display:none!important}
   #v2-cases .pf-row{cursor:none}
 }
-.pf-cur{position:absolute;left:0;top:0;z-index:3;display:none;align-items:center;min-height:40px;padding:0 var(--space-4);
-  background:transparent;color:var(--dark-text-color);font-size:14px;font-weight:400;line-height:var(--line-height-base);white-space:nowrap;pointer-events:none;
-  transform:translate(calc(var(--cx,0px) - 50%),calc(var(--cy,0px) - 50%)) scale(var(--cs,.6));opacity:var(--co,0);
-  transition:opacity .25s var(--mo-ease),transform .25s var(--mo-out),background-color .25s var(--mo-ease)}
-.pf-cur::before{content:"";position:absolute;inset:0;border:1.3px solid currentColor;pointer-events:none;
-  -webkit-mask:linear-gradient(#000000 0 0) top left/6px 6px no-repeat,linear-gradient(#000000 0 0) top right/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom left/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom right/6px 6px no-repeat;
-  mask:linear-gradient(#000000 0 0) top left/6px 6px no-repeat,linear-gradient(#000000 0 0) top right/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom left/6px 6px no-repeat,linear-gradient(#000000 0 0) bottom right/6px 6px no-repeat}
+/* один курсор на весь сайт: квадрат 8×8 → дужки 4×16, як у мітках і меню (js/cases.js) */
+.cur{position:fixed;left:0;top:0;z-index:60;display:none;width:0;height:0;pointer-events:none;will-change:transform}
+.cur__b{--cl:0px;position:absolute;left:0;top:0;display:grid;place-items:center;width:max-content;min-height:40px;padding:0 var(--space-5);container-type:normal;translate:-50% -50%;color:var(--dark-text-color);font-size:14px;line-height:var(--line-height-base);white-space:nowrap}
+/* біла плашка росте від центру разом із дужками: на білому рядку її не видно, над фото й чорними тегами тримає контраст */
+.cur__b::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--card-bg-color);clip-path:inset(0 50%);transition:clip-path .25s var(--mo-ease)}
+.cur__t{clip-path:inset(0 50%);transition:clip-path .25s var(--mo-ease)}
+.cur__k{position:absolute;top:50%;left:50%;width:4px;height:16px;margin-top:calc(-1 * var(--space-2));box-sizing:border-box;border:2px solid var(--main-color);clip-path:inset(4px 0);visibility:hidden;
+  transition:left .25s var(--mo-ease),clip-path .25s var(--mo-ease),border-color .25s var(--mo-ease),visibility 0s .25s}
+.cur__k--l{border-right-width:0;margin-left:-4px;box-shadow:inset 4px 0 0 var(--main-color)}
+.cur__k--r{border-left-width:0;box-shadow:inset -4px 0 0 var(--main-color)}
 @media (hover:hover) and (pointer:fine){
-  .pf-cur{display:inline-flex}
-  .pf-row.is-cur .pf-cur{--cs:1;--co:1}
-  .pf-row.is-cur.on-img .pf-cur{background:var(--card-bg-color)}
+  .cur{display:block}
+  .cur.is-on .cur__t{clip-path:inset(0);transition-duration:.45s}
+  .cur.is-on .cur__b::before{clip-path:inset(0);transition-duration:.45s}
+  .cur.is-on .cur__k{visibility:visible;clip-path:inset(0);border-color:currentColor;box-shadow:none;transition:left .45s var(--mo-ease),clip-path .45s var(--mo-ease),box-shadow .25s var(--mo-ease) .1s,border-color .25s var(--mo-out) .4s,visibility 0s}
+  .cur.is-on .cur__k--l{left:8px}
+  .cur.is-on .cur__k--r{left:calc(100% - 8px)}
+  /* натискання: дужки стискаються до слова */
+  .cur.is-down .cur__k{border-color:var(--main-color);transition:left .25s var(--mo-out),border-color .25s var(--mo-out)}
+  .cur.is-down .cur__k--l{left:14px}
+  .cur.is-down .cur__k--r{left:calc(100% - 14px)}
 }
+@media (prefers-reduced-motion:reduce){.cur :is(.cur__t,.cur__k),.cur__b::before{transition:none!important}}
 /* світла секція: «Більше робіт» — звичайна світла кнопка S, а не графітова з темної */
 #v2-cases.au-pf .pf-more{background:var(--second-bg-color);color:var(--dark-text-color)!important}
 #v2-cases.au-pf .pf-more i{background:var(--gray-84-bg-color)!important;color:var(--dark-text-color)!important}
