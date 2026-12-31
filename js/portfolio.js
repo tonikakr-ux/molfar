@@ -7,7 +7,7 @@
   var rows = [].slice.call(box.querySelectorAll('.pf-row'));
   var tabs = [].slice.call(box.querySelectorAll('.pl-tab'));
   var more = box.querySelector('.pl-more'), btn = more.querySelector('button');
-  var num = more.querySelector('.pl-more__n'), count = document.getElementById('pl-count');
+  var num = more.querySelector('.more-btn__n'), count = document.getElementById('pl-count');
   var mobile = window.matchMedia('(max-width:767px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Таби й «Показати ще» ---------- */

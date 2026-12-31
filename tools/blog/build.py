@@ -25,7 +25,7 @@ TYPES = D["types"]
 AUTHORS = D["authors"]
 ALL = D["articles"]
 ARTS = [a for a in ALL if not a.get("unlisted")]  # unlisted — сторінка є, у списках немає
-VER = "20261228c"
+VER = "20261231a"
 MAIN = "20261202-1100"
 PLACEHOLDER = "placeholder"
 
@@ -203,6 +203,7 @@ def head(title, desc, url, robots, data, up, body_class, og_type="website", extr
 {extra}{chr(10).join(data)}
 {BOOT}
 {chr(10).join(relink(s, up)[0] for s in STYLES)}
+<link rel="stylesheet" href="{up}css/more-btn.css?v={VER}">
 <link rel="stylesheet" href="{up}css/blog.css?v={VER}">{f'{chr(10)}<link rel="stylesheet" href="{up}css/{css}?v={VER}">{chr(10)}<link rel="expect" href="#ar-cover" blocking="render">' if css else ""}
 <script type="speculationrules">{{"prefetch":[{{"where":{{"selector_matches":".bl-card__link"}},"eagerness":"moderate"}}]}}</script>
 </head>
@@ -255,7 +256,7 @@ def page(path, info, items, crumbs, heading, cat=None, tag=None, pinned=None):
 {card(pinned, up, "h2", True)}
 </section>
 '''
-        more = ' data-more="6"' if len(chunk) > 6 else ""
+        more = f' data-total="{len(items)}"' if n == 1 and len(items) > 6 else ""  # «Показати ще», js/blog.js
         body = head(title, desc, url, robots, [crumb_ld, ld(coll)], up, "bp-page") + f'''
 <!-- ПЕРШИЙ ЕКРАН: як на «Контактах» (чорне тло без фото): крихти, H1 -->
 <div class="st hero__st au-hero bp-hero"><div class="st-hd hero__st-hd">{header}</div><div class="hero__div pos-b76 au-hero__txt">

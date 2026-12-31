@@ -4,7 +4,7 @@
 .pl-page .page__div{background:var(--dark-bg-color)}
 .pl-main{order:20;display:block}
 .pl-page .sr-only{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.pl-main button{margin:0;border:0;border-radius:0;font:inherit;cursor:pointer}
+.pl-main .pl-tab{margin:0;border:0;border-radius:0;font:inherit;cursor:pointer}
 .pl-page .pl-main :is(a,button):focus-visible{outline:2px solid var(--main-color);outline-offset:2px}
 .pl-page .pl-main [hidden]{display:none}
 
@@ -58,20 +58,10 @@
   }
 }
 
-/* «Показати ще» у фірмових дужках */
+/* «Показати ще»: сама кнопка — css/more-btn.css */
 .pl-more{display:flex;justify-content:center;padding:var(--space-10) var(--pad-x) var(--space-24)}
 html:not(.mo) .pl-more{display:none}
 .pl-more.is-done{padding-top:0}
-.pl-page .pl-more__b{position:relative;display:flex;align-items:flex-start;gap:var(--space-1);padding:var(--space-3) var(--space-6);background:none;color:var(--inverse-text-color)}
-.pl-more__l{font-family:var(--font-accent);font-size:20px;line-height:var(--line-height-base);text-transform:uppercase}
-.pl-more__n{font-size:12px;line-height:var(--line-height-base);vertical-align:baseline;color:var(--logo-signal-tail-color)}
-.pl-more__b::before,.pl-more__b::after{content:"";position:absolute;top:var(--space-2);bottom:var(--space-2);width:8px;box-sizing:border-box;border:2px solid var(--main-color);transition:transform .45s var(--mo-ease)}
-.pl-more__b::before{left:0;border-right:0}
-.pl-more__b::after{right:0;border-left:0}
-@media (hover:hover) and (pointer:fine){
-  .pl-more__b:hover::before{transform:translateX(-12px)}
-  .pl-more__b:hover::after{transform:translateX(12px)}
-}
 
 /* ---------- 4. Відгуки: секція з головної, на такому самому світло-сірому тлі ---------- */
 .pl-page .testimonials__section{padding:var(--space-30) 0;background:var(--bg-color);color:var(--main-text-color)}
