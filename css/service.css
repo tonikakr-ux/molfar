@@ -100,21 +100,42 @@
 .sv-term__line + .sv-term__v + .sv-term__line i{transition-delay:.6s}
 
 /* =====================================================================
-   6. ЧОМУ MOLFAR: 4 причини з доказом, темна секція
+   6. ЧОМУ MOLFAR: сцена «чотири причини», як «Моделі співпраці» (31.12.2026)
+   Від 1280px активна колонка (.is-on) біла, вдвічі ширша, з описом; решта — назва й номер. Перемикає js/service.js.
+   Вужче — усе видно одразу. Назви 17–25 знаків (два рядки), описи 75–96: тримати однаковий обсяг.
    ===================================================================== */
-.sv-why{padding:var(--sv-y) 0;background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.sv-why{padding:var(--sv-y) 0;background:var(--dark-bg-color);color:var(--inverse-text-color);overflow-x:clip}
 .sv-why .wrap{display:flex;flex-direction:column;gap:var(--space-12)}
 .sv-why .au-head h2{color:var(--inverse-text-color)}
 .sv-page .sv-why .au-head > h2 > span{color:var(--gray-63-text-color)}
-.sv-why__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
-.sv-why__i{position:relative;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-8) var(--space-6) 0;border-top:1px solid var(--divider-dark-color)}
-.sv-why__i:first-child{padding-left:0}
-.sv-why__i + .sv-why__i{border-left:1px solid var(--divider-dark-color)}
-.sv-why__i::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--main-color);transform-origin:left;transition:transform 1.2s var(--mo-ease) .2s}
-.mo .sv-why__i:not(.in)::before{transform:scaleX(0)}
-.sv-why__p{margin-bottom:var(--space-5);font-family:var(--font-accent);font-size:40px;line-height:var(--line-height-base);letter-spacing:-1px}
-.sv-why__t{margin:0;font-size:16px;font-weight:500;line-height:var(--line-height-base);text-transform:uppercase}
-.sv-why__d{margin:0;font-size:14px;line-height:var(--line-height-long);color:var(--gray-63-text-color)}
+.sv-why__grid{--x:var(--divider-dark-color);position:relative;display:flex;margin:0;padding:0;border-left:1px solid var(--x);list-style:none}
+.sv-why__grid::before,.sv-why__grid::after{content:"";position:absolute;left:-100vw;right:-100vw;height:1px;background:var(--x);pointer-events:none}
+.sv-why__grid::before{top:0}
+.sv-why__grid::after{bottom:0}
+.sv-why__i{position:relative;isolation:isolate;flex:1 1 0;min-width:0;height:560px;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:var(--space-8);border-right:1px solid var(--x);overflow:hidden;transition:flex-grow .7s var(--mo-ease),color .45s var(--mo-ease)}
+.sv-why__i::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--card-bg-color);clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--mo-ease)}
+.sv-why__i::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--main-color);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--mo-ease)}
+.sv-why__t{margin:0;font-family:var(--font-accent);font-size:20px;font-weight:400;line-height:var(--line-height-base);text-transform:uppercase}
+.sv-why__n{align-self:end;font-family:var(--font-accent);font-size:88px;line-height:100%;letter-spacing:-.04em;transition:font-size .7s var(--mo-ease)}
+.sv-why__m{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--mo-ease)}
+.sv-why__m > div{min-height:0;overflow:hidden}
+.sv-why__d{width:400px;max-width:100%;margin:var(--space-6) 0 0;padding-top:var(--space-6);border-top:1px solid var(--gray-84-border-color);font-size:16px;line-height:var(--line-height-long);color:var(--second-text-color)}
+.sv-why__i.is-on{flex-grow:2;color:var(--main-text-color)}
+.sv-why__i.is-on::before{clip-path:inset(0)}
+.sv-why__i.is-on::after{transform:none}
+.sv-why__i.is-on .sv-why__n{font-size:176px}
+.sv-why__i.is-on .sv-why__m{grid-template-rows:1fr}
+.sv-why__i:focus-visible{outline:2px solid var(--main-color);outline-offset:-4px}
+@media (max-width:1279px){
+  .sv-why__grid{display:grid}
+  .sv-why__i{height:auto;padding:var(--space-6) var(--space-5)}
+  .sv-why__i + .sv-why__i{border-top:1px solid var(--x)}
+  .sv-why__n,.sv-why__i.is-on .sv-why__n{margin-top:var(--space-8);font-size:88px}
+  .sv-why__m{grid-template-rows:1fr}
+  .sv-why__d{width:auto}
+  .sv-why__i:not(.is-on) .sv-why__d{border-color:var(--x);color:var(--gray-63-text-color)}
+}
+@media (prefers-reduced-motion:reduce){.sv-why *,.sv-why__i,.sv-why__i::before,.sv-why__i::after{transition:none!important}}
 
 /* =====================================================================
    11. SEO-ТЕКСТ: компонент головної; підзаголовки h3 і список
@@ -134,9 +155,6 @@
   .sv-get__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sv-buy{grid-template-columns:max-content minmax(0,1fr)}
   .sv-buy__cta{grid-column:1 / -1;justify-self:start}
-  .sv-why__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sv-why__i:nth-child(3){padding-left:0;border-left:0}
-  .sv-why__i:nth-child(n+3){margin-top:var(--space-8)}
 }
 @media (max-width:767px){
   .sv-scope .wrap,.sv-get .wrap,.sv-why .wrap{gap:var(--space-8)}
@@ -154,10 +172,6 @@
   .sv-buy__cta{justify-self:stretch}
   .sv-term{gap:var(--space-2)}
   .sv-term__v{font-size:16px;padding:var(--space-1) var(--space-2)}
-  .sv-why__grid{grid-template-columns:minmax(0,1fr)}
-  .sv-why__i,.sv-why__i + .sv-why__i,.sv-why__i:nth-child(n+3){padding:var(--space-6) 0 0;margin-top:0;border-left:0}
-  .sv-why__i + .sv-why__i{margin-top:var(--space-6)}
-  .sv-why__p{font-size:40px;margin-bottom:var(--space-2)}
 }
 
 /* Калькулятор головної: на головній відступ над ним дає попередня секція, тут — свій */
@@ -185,46 +199,9 @@
 @media (hover: hover) and (pointer: fine) {
 .sv-get .sv-doc:hover .sv-doc__k { background: var(--main-color); }
 }
-/* Чому Molfar — комірки з лініями до країв (як «Що входить у послугу») */
-.sv-why { overflow-x: clip; }
-.sv-why__grid { --x: var(--divider-dark-color); position: relative; border-left: 1px solid var(--x); }
-.sv-why__grid::before, .sv-why__grid::after { content: ""; position: absolute; left: -100vw; right: -100vw; height: 1px; background: var(--x); pointer-events: none; }
-.sv-why__grid::before { top: 0px; }
-.sv-why__grid::after { bottom: 0px; }
-.sv-why__i, .sv-why__i:first-child, .sv-why__i + .sv-why__i { padding: var(--space-8) var(--space-8) var(--space-10); margin-top: 0px; border-top: 0px; border-left: 0px; border-right: 1px solid var(--x); transition: background .25s var(--mo-ease); }
-.sv-why__i::before { top: 0px; z-index: 1; }
-.sv-why__i::after { content: ""; position: absolute; left: -100vw; right: -100vw; top: 0px; height: 1px; background: var(--x); pointer-events: none; display: none; }
-@media (hover: hover) and (pointer: fine) {
-.sv-why__i:hover { background: var(--gray-12-bg-color); }
-}
-@media (max-width: 1279px) {
-.sv-why__i:nth-child(3), .sv-why__i:nth-child(n+3) { padding-left: var(--space-8); margin-top: 0px; border-left: 0px; }
-.sv-why__i:nth-child(n+3)::after { display: block; }
-}
-@media (max-width: 767px) {
-.sv-why__i, .sv-why__i:first-child, .sv-why__i + .sv-why__i, .sv-why__i:nth-child(n+3) { padding: var(--space-6) var(--space-5) var(--space-8); margin-top: 0px; border-left: 0px; }
-.sv-why__i + .sv-why__i::after { display: block; }
-}
-/* Чому Molfar: заголовок — головне в комірці, доказ — рамка внизу (як шкала терміну) */
-.sv-why__t { font-family: var(--font-accent); font-weight: 400; font-size: 24px; line-height: var(--line-height-base); }
-.sv-why__p { order: 3; align-self: flex-start; margin: auto 0 0; padding: var(--space-1) var(--space-3); border: 1px solid var(--main-color); font-size: 20px; letter-spacing: 0px; white-space: nowrap; }
-.sv-why__d { margin-bottom: var(--space-6); }
-@media (max-width: 767px) {
-.sv-why__t { font-size: 20px; }
-.sv-why__p { font-size: 16px; margin: 0; }
-.sv-why__d { margin-bottom: var(--space-4); }
-}
 /* Номер плитки «Що входить у послугу» — тег із кутовими рамками, як .pf-open: без власної появи; на ховер кути сходяться до номера */
 .sv-scope__n { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 32px; height: 32px; padding: 0 var(--space-3);  }
 .sv-scope__n::before { content: ""; position: absolute; inset: 0; box-sizing: border-box; border: 1.3px solid var(--main-text-color); pointer-events: none; mask: linear-gradient(#000000 0 0) left top / 6px 6px no-repeat, linear-gradient(#000000 0 0) right top / 6px 6px no-repeat, linear-gradient(#000000 0 0) left bottom / 6px 6px no-repeat, linear-gradient(#000000 0 0) right bottom / 6px 6px no-repeat; transition: inset .45s var(--mo-ease), border-color .25s var(--mo-ease); }
-.sv-why__n { align-self: flex-start; width: 32px; min-width: 32px; padding: 0; margin-bottom: var(--space-5); line-height: 100%; text-align: center; font-variant-numeric: tabular-nums lining-nums; color: var(--inverse-text-color); }
-.sv-why__n::before { border-color: var(--inverse-text-color); }
-@media (hover: hover) and (pointer: fine) {
-.sv-why__i:hover .sv-why__n::before { inset: 4px; border-color: var(--main-color); }
-}
-@media (max-width: 767px) {
-.sv-why__n { margin-bottom: var(--space-2); }
-}
 @media (hover: hover) and (pointer: fine) {
 .sv-scope__i:hover .sv-scope__n::before { inset: 4px; border-color: var(--main-color); }
 }
