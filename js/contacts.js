@@ -74,8 +74,7 @@
     });
   }
   function drawSum() {
-    $('#ct-sumw').textContent = cap(human(day, { weekday: 'long' }));
-    $('#ct-sumday').textContent = human(day, { day: 'numeric', month: 'long' });
+    $('#ct-sumday').textContent = cap(human(day, { weekday: 'short' })) + ', ' + human(day, { day: 'numeric', month: 'long' });
     $('#ct-whent').classList.toggle('is-empty', !slot);
     $('#ct-sumt').textContent = slot ? parts(slot, KYIV).time : 'Оберіть';
     bookB.disabled = !slot;
