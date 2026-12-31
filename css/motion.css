@@ -28,8 +28,9 @@
 /* заголовки: підйом з маски, сіра частина — з паузою */
 .mo section h2,.mo .st h1{clip-path:inset(100% 0 0 0)}
 .mo section h2.in,.mo .st h1.in{animation:moUp var(--mo-section) var(--mo-ease) both}
+.mo section h2.in{animation-delay:.15s}
 .mo section h2 > span,.mo .st h1 > span{opacity:0}
-.mo section h2.in > span,.mo .st h1.in > span{animation:moFade var(--mo-el) var(--mo-out) both;animation-delay:calc(var(--d,0s) + .35s)}
+.mo section h2.in > span,.mo .st h1.in > span{animation:moFade var(--mo-el) var(--mo-out) both;animation-delay:calc(var(--d,0s) + .45s)}
 /* блоки й картки: короткий підйом, по черзі */
 .mo [data-mo="rise"]{opacity:0}
 .mo [data-mo="rise"].in{animation:moRise var(--mo-section) var(--mo-ease) both}
@@ -61,12 +62,21 @@
 .mo-plus{display:inline-flex;opacity:0;transform:translateY(8px);transition:opacity var(--mo-micro) var(--mo-out),transform var(--mo-el) var(--mo-ease)}
 .mo-plus.on{opacity:1;transform:none}
 
-/* ---- дужки з плюсом: варіант «Креслення» ---- */
-svg.c path{stroke-dasharray:12;stroke-dashoffset:0;transition:stroke-dashoffset .5s var(--mo-ease),stroke var(--mo-micro)}
-details[open] > summary svg.c path{stroke:var(--accent-text-color)}
+/* ---- дужки з плюсом: фокус ---- */
+/* наведення: чотири кути сходяться на 4px до плюса, як фокус видошукача; відкрито — лишаються зведеними й червоними */
+svg.c path{transform:none;transition:transform var(--mo-el) var(--mo-ease)}
+/* колір один на дужки й знак: задається на .brk, обидва SVG беруть currentColor */
+.brk{color:var(--main-text-color);transition:color var(--mo-micro) var(--mo-ease)}
+details[open] > summary .brk{color:var(--accent-text-color)}
+details[open] > summary svg.c path{transform:translate(var(--fx),var(--fy))}
+svg.c path{--fx:4px;--fy:4px}
+svg.c path:nth-child(2){--fx:-4px}
+svg.c path:nth-child(3){--fx:-4px;--fy:-4px}
+svg.c path:nth-child(4){--fy:-4px}
 @media (hover:hover) and (pointer:fine){
-summary:hover svg.c path{stroke:var(--accent-text-color)}
-summary:hover svg.c path{stroke-dashoffset:24}
+summary:hover .brk{color:var(--accent-text-color)}
+summary:hover svg.c path{transform:translate(var(--fx),var(--fy))}
+summary:active svg.c path{transform:translate(calc(var(--fx) * 1.5),calc(var(--fy) * 1.5))}
 }
 .brk-s{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center;color:var(--main-text-color)}
 .brk-s svg.c{position:absolute;inset:0;width:40px;height:40px;overflow:visible}
@@ -84,15 +94,17 @@ summary:hover svg.c path{stroke-dashoffset:24}
 
 /* ---- менше руху ---- */
 @media (prefers-reduced-motion:reduce){
-  svg.c path,.mo-plus,.fl input,.fl textarea,.qf input,.dd-btn{transition:none!important}
+  svg.c path,.brk,.mo-plus,.fl input,.fl textarea,.qf input,.dd-btn{transition:none!important}
   .tk-grid.mo-swap .tl-tile{animation:none}
 }
 
 /* ---- мітки секцій: квадрат → дужки ----
-   0–300 мс червоний квадрат; 300–750 половинки розходяться до країв і витягуються в дужки;
-   450–700 заливка втягується до зовнішніх країв; 500–950 текст проявляється від центру;
-   750–1000 червоне обведення гасне, лишаються дужки кольору тексту. Без .mo (немає JS або
-   «менше руху») — одразу кінцевий стан. */
+   Три рівні, щоб прийом не набридав (js/motion.js):
+   · перша мітка сторінки — повна версія, 900 мс: квадрат 100 мс → розріз на 4px → розліт до країв;
+   · решта міток секцій — коротка, 450 мс, без паузи й розрізу;
+   · .ey--still (футер, картка форми, панель кошторису) — дужки стоять одразу.
+   Текст відкривають самі дужки: та сама крива й той самий час. Червоний гасне останнім.
+   Заголовок секції стартує на 150 мс пізніше — ніби його випустила мітка. */
 .ey.ey--brk::before{display:none}
 .mo .ey.ey--brk{clip-path:none;animation:none}
 .ey-b{position:relative;display:inline-grid;align-items:center;padding:0 var(--space-4)}
@@ -103,16 +115,25 @@ summary:hover svg.c path{stroke-dashoffset:24}
 .ey-br--l .ey-br__r{border-right:0}.ey-br--r .ey-br__r{border-left:0}
 .ey-br__r::after{content:"";position:absolute;inset:-2px;background:var(--main-color);transform:scaleX(0);transform-origin:left}
 .ey-br--r .ey-br__r::after{transform-origin:right}
-@keyframes moBrL{from{transform:translateX(calc(50cqw - 4px));clip-path:inset(4px 0 4px 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
-@keyframes moBrR{from{transform:translateX(calc(4px - 50cqw));clip-path:inset(4px 0 4px 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes moBrL{from{transform:translateX(calc(50cqw - 4px));clip-path:inset(4px 0)}to{transform:none;clip-path:inset(0)}}
+@keyframes moBrR{from{transform:translateX(calc(4px - 50cqw));clip-path:inset(4px 0)}to{transform:none;clip-path:inset(0)}}
+/* повна версія: 0–11% квадрат, 11–28% розріз, далі розліт */
+@keyframes moBrLs{0%,11%{transform:translateX(calc(50cqw - 4px));clip-path:inset(4px 0);animation-timing-function:cubic-bezier(.2,.7,.2,1)}28%{transform:translateX(calc(50cqw - 8px));clip-path:inset(4px 0);animation-timing-function:cubic-bezier(.7,0,.2,1)}100%{transform:none;clip-path:inset(0)}}
+@keyframes moBrRs{0%,11%{transform:translateX(calc(4px - 50cqw));clip-path:inset(4px 0);animation-timing-function:cubic-bezier(.2,.7,.2,1)}28%{transform:translateX(calc(8px - 50cqw));clip-path:inset(4px 0);animation-timing-function:cubic-bezier(.7,0,.2,1)}100%{transform:none;clip-path:inset(0)}}
 @keyframes moBrFill{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @keyframes moBrOut{from{opacity:1}to{opacity:0}}
-@keyframes moBrMid{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
-.mo .ey--brk .ey-br--l{animation:moBrL var(--mo-el) var(--mo-ease) .3s both paused}
-.mo .ey--brk .ey-br--r{animation:moBrR var(--mo-el) var(--mo-ease) .3s both paused}
-.mo .ey--brk .ey-br__r{animation:moBrOut var(--mo-micro) var(--mo-out) .75s both paused}
-.mo .ey--brk .ey-br__r::after{animation:moBrFill var(--mo-micro) var(--mo-ease) .45s both paused}
-.mo .ey--brk .ey-b__t{animation:moBrMid var(--mo-el) var(--mo-ease) .5s both paused}
+@keyframes moBrMid{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+.mo .ey--brk .ey-br--l{animation:moBrL var(--mo-el) var(--mo-ease) both paused}
+.mo .ey--brk .ey-br--r{animation:moBrR var(--mo-el) var(--mo-ease) both paused}
+.mo .ey--brk .ey-br__r{animation:moBrOut var(--mo-micro) var(--mo-out) .4s both paused}
+.mo .ey--brk .ey-br__r::after{animation:moBrFill var(--mo-micro) var(--mo-ease) .1s both paused}
+.mo .ey--brk .ey-b__t{animation:moBrMid var(--mo-el) var(--mo-ease) both paused}
+.mo .ey--sig .ey-br--l{animation:moBrLs .9s linear both paused}
+.mo .ey--sig .ey-br--r{animation:moBrRs .9s linear both paused}
+.mo .ey--sig .ey-br__r{animation-delay:.85s}
+.mo .ey--sig .ey-br__r::after{animation-delay:.4s}
+.mo .ey--sig .ey-b__t{animation-duration:.65s;animation-delay:.25s}
+.mo .ey--still :is(.ey-br,.ey-br__r,.ey-b__t),.mo .ey--still .ey-br__r::after{animation:none}
 .mo .ey--brk.in .ey-br,.mo .ey--brk.in .ey-br__r,.mo .ey--brk.in .ey-br__r::after,.mo .ey--brk.in .ey-b__t{animation-play-state:running}
 
 }

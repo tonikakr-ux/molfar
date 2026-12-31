@@ -8,7 +8,8 @@
 
   /* --- мітки секцій: квадрат → дужки. Текст мітки обгортається, поверх кладуться дві дужки,
      які на появі розходяться з червоного квадрата до країв мітки. Без JS лишається звичайний квадрат. --- */
-  $$('.ey').forEach(function (ey) {
+  var sig = false;
+  $$('.ey').sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; }).forEach(function (ey) {
     if (ey.querySelector('.ey-b')) return;
     var box = document.createElement('span'); box.className = 'ey-b';
     var txt = document.createElement('span'); txt.className = 'ey-b__t';
@@ -17,6 +18,9 @@
     brk.innerHTML = '<span class="ey-br ey-br--l"><span class="ey-br__r"></span></span><span class="ey-br ey-br--r"><span class="ey-br__r"></span></span>';
     box.appendChild(txt); box.appendChild(brk); ey.appendChild(box);
     ey.classList.add('ey--brk');
+    /* повна анімація — лише в першої мітки сторінки; у футері, формі й панелі кошторису дужки стоять одразу */
+    if (ey.closest('.ft, .fd, .quiz__ey')) ey.classList.add('ey--still');
+    else if (!sig) { sig = true; ey.classList.add('ey--sig'); }
   });
 
   /* --- дужки: розбити рамку на 4 кути, щоб кожен креслився окремо --- */
