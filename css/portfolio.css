@@ -25,9 +25,9 @@
   @media (min-width:768px) and (max-width:899px){html body.pl-page .header__div--v2{display:none!important}}
 }
 
-/* ---------- 2. Таби на всю ширину екрана: як у «Технологіях» на головній (.tx__tabs), активна клітинка біла ---------- */
+/* ---------- 2. Таби на ширину хедера: як у «Технологіях» на головній (.tx__tabs), активна клітинка біла ---------- */
 .pl{position:relative;background:var(--dark-bg-color);color:var(--inverse-text-color)}
-.pl-bar{position:sticky;top:0;z-index:5;background:var(--gray-12-bg-color)}
+.pl-bar{position:sticky;top:0;z-index:5;padding:0 var(--pad-x) var(--space-6);background:var(--dark-bg-color)}
 .pl-tabs{display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));background:var(--gray-12-bg-color);scrollbar-width:none}
 .pl-tabs::-webkit-scrollbar{display:none}
 .pl-page .pl-tab{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:var(--space-1);padding:var(--space-4) var(--space-2);background:var(--gray-12-bg-color);color:var(--gray-78-text-color);font-size:16px;line-height:var(--line-height-base);white-space:nowrap;transition:background-color .25s var(--mo-ease),color .25s var(--mo-ease)}
@@ -76,10 +76,10 @@ html:not(.mo) .pl-more{display:none}
 /* ---------- 4. Відгуки: секція з головної, на такому самому світло-сірому тлі ---------- */
 .pl-page .testimonials__section{padding:var(--space-30) 0;background:var(--bg-color);color:var(--main-text-color)}
 
-/* планшет: праворуч місце під бічну панель (.dock), щоб вона не накривала останній таб */
-@media (min-width:768px) and (max-width:1279px){.pl-tabs{padding-right:var(--space-14,56px)}}
+/* вузький планшет: бічна панель (.dock) не торкається цифри в останньому табі */
+@media (min-width:768px) and (max-width:899px){.pl-tabs{padding-right:var(--space-3)}}
 @media (max-width:767px){
-  .pl-tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}
+  .pl-tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max-content;margin-right:calc(-1 * var(--pad-x));overflow-x:auto}
   .pl-page .pl-tab{padding:var(--space-4) var(--space-5)}
   .pl-more{padding-bottom:var(--space-16)}
   .pl-page .testimonials__section{padding:var(--space-16) 0}
