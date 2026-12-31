@@ -1,0 +1,19 @@
+/* Molfar — кнопка «Показати ще» у фірмових дужках: довантажує список на тій самій сторінці.
+   Розмір — як у кнопок M (48px, шрифт 16). Де стоїть: portfolio.html (темне тло), списки статей blog/ (світле, .more-btn--light).
+   Не для переходів на інші сторінки й не для заявок: там .split. */
+.more-btn{position:relative;display:flex;align-items:flex-start;gap:var(--space-1);box-sizing:border-box;min-height:var(--btn-m);margin:0;padding:14px var(--space-5);border:0;border-radius:0;background:none;color:var(--inverse-text-color);cursor:pointer}
+.more-btn__l{font-family:var(--font-accent);font-size:16px;font-weight:400;line-height:var(--line-height-base);text-transform:uppercase}
+.more-btn__n{font-family:var(--font-main,inherit);font-size:12px;line-height:var(--line-height-base);vertical-align:baseline;color:var(--logo-signal-tail-color)}
+.more-btn::before,.more-btn::after{content:"";position:absolute;top:var(--space-1);bottom:var(--space-1);width:8px;box-sizing:border-box;border:2px solid var(--main-color);transition:transform .45s var(--mo-ease)}
+.more-btn::before{left:0;border-right:0}
+.more-btn::after{right:0;border-left:0}
+.more-btn--light{color:var(--main-text-color)}
+.more-btn--light .more-btn__n{color:var(--main-color-hover)}
+.more-btn:focus-visible{outline:2px solid var(--main-color);outline-offset:2px}
+.more-btn[hidden]{display:none}
+.more-btn[aria-busy="true"]{opacity:.5;cursor:progress}
+@media (hover:hover) and (pointer:fine){
+  .more-btn:hover::before{transform:translateX(-12px)}
+  .more-btn:hover::after{transform:translateX(12px)}
+}
+@media (prefers-reduced-motion:reduce){.more-btn::before,.more-btn::after{transition:none}}

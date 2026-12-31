@@ -54,7 +54,9 @@
 /* ---------- Сітка статей: картка головної без змін ---------- */
 .bp-list{display:grid;gap:var(--space-10)}
 .bp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-1)}
-.bp-more{display:none}
+/* «Показати ще» (css/more-btn.css): кнопку ставить js/blog.js, без JS лишаються номери сторінок */
+.bp-more{margin:0 auto}
+.bp-list.is-more .bp-pager{display:none}
 
 /* ---------- Закріплена стаття: та сама картка, горизонтально ---------- */
 .bp-featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -81,7 +83,7 @@
 .bp-sub__a{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:48px;border-bottom:2px solid currentColor;font-size:20px;line-height:var(--line-height-base);color:var(--inverse-text-color);text-decoration:none;transition:color .25s var(--mo-ease)}
 
 /* ---------- Фокус і ховери ---------- */
-.bp-filter a:focus-visible,.bp-pager__a:focus-visible,.bp-more:focus-visible{outline:2px solid var(--border-strong-color);outline-offset:2px}
+.bp-filter a:focus-visible,.bp-pager__a:focus-visible{outline:2px solid var(--border-strong-color);outline-offset:2px}
 .bp-sub__a:focus-visible{outline:2px solid var(--white-border-color);outline-offset:4px}
 @media (hover:hover) and (pointer:fine){
   .bp-ask__go:hover{background:var(--main-color-hover)}
@@ -117,7 +119,6 @@
   .bp-grid,.bp-featured{grid-template-columns:minmax(0,1fr)}
   .bp-grid{gap:var(--space-4)}
   .bp-grid.is-short > :nth-child(n+7){display:none}
-  .bp-more{display:block;margin:0;padding:var(--space-4) var(--space-5);border:0;border-radius:0;background:var(--second-bg-color);color:var(--main-text-color);font-family:inherit;font-size:16px;line-height:var(--line-height-base);cursor:pointer}
   .bp-featured .bl-card__body{padding:var(--space-5)}
   .bp-featured .bl-card__img{aspect-ratio:4 / 3;min-height:0}
   .bp-list{gap:var(--space-8)}
