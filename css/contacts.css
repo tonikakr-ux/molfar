@@ -14,9 +14,9 @@
 .ct-page .ct-sec :is(h3,p){margin:0}
 .ct-page [hidden]{display:none!important}
 .ct-page button.split{margin:0;padding:0;border:0;font:inherit;text-align:left;cursor:pointer}
-.ct-page button.split:disabled{cursor:default;background:var(--gray-36-bg-color)}
-.ct-page button.split:disabled .l{background:var(--gray-36-bg-color)!important;color:var(--gray-63-text-color)}
-.ct-page button.split:disabled .t{background:var(--gray-36-bg-color);color:var(--gray-63-text-color)}
+.ct-page button.split:disabled{cursor:default;background:var(--gray-20-bg-color)}
+.ct-page button.split:disabled .l{background:var(--gray-20-bg-color)!important;color:var(--gray-63-text-color)}
+.ct-page button.split:disabled .t{background:var(--gray-20-bg-color);color:var(--gray-63-text-color)}
 .ct-page button.split:disabled::before{display:none}
 .ct-page .ct-sec :is(a,button):focus-visible{outline:2px solid var(--main-color);outline-offset:2px}
 .ct-ghost{margin:0;padding:var(--space-4) var(--space-5);border:0;background:var(--second-bg-color);color:var(--main-text-color);font:inherit;font-size:16px;line-height:var(--line-height-base);white-space:nowrap;cursor:pointer;transition:background .25s var(--mo-ease),color .25s var(--mo-ease)}

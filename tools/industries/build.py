@@ -62,7 +62,7 @@ def page(k):
     H=re.sub(r'<meta name="description" content="[^"]*">',lambda m:f'<meta name="description" content="{html.escape(d["lead"])}">',H)
     H=re.sub(r'<link rel="canonical"[^>]*>',f'<link rel="canonical" href="{url}">',H)
     H=re.sub(r'(<script type="application/ld\+json">.*?</script>\n?)+',lambda m:''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>\n' for x in ld),H,count=1,flags=re.S)
-    H=H.replace('</head>','<link rel="stylesheet" href="css/industry.css?v=20261231a">\n</head>')
+    H=H.replace('</head>','<link rel="stylesheet" href="css/industry.css?v=20261231e">\n</head>')
     H=re.sub(r'<!-- Сторінка підпослуги.*?-->','<!-- Сторінка галузі, згенерована за шаблоном (claude/INDUSTRY_PAGE.md). -->',H)
     H=re.sub(r'<body[^>]*>',f'<body class="au-page sv-page in-page" data-industry="{n}">',H)
     H=H.replace('<li><a href="development.html" aria-current="page">','<li><a href="development.html">')
