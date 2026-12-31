@@ -1,0 +1,35 @@
+/* Molfar — плитки (.tg): спокійний тип секції, мозаїка як в «Експертизі». Сітка 4 колонки, лінії на всю ширину екрана.
+   .tg--dark — на чорному. .tg__i--xl — велика плитка 2×2, біла: головне в секції. Без JS. */
+.ab-page .page__div > section.tg{--x:var(--gray-84-border-color);--hv:var(--card-bg-color);--d:var(--second-text-color);padding:var(--ab-y) 0;background:var(--bg-color);color:var(--main-text-color);overflow-x:clip}
+.ab-page .page__div > section.tg--dark{--x:var(--divider-dark-color);--hv:var(--gray-12-bg-color);--d:var(--gray-78-text-color);background:var(--dark-bg-color);color:var(--inverse-text-color)}
+body .page__div .tg--dark .au-head > h2{color:var(--inverse-text-color)}
+body .page__div .tg--dark .au-head > h2 > span{color:var(--gray-63-text-color)}
+.ab-page .tg__l{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(280px,auto);margin:var(--space-12) 0 0;padding:0;border-left:1px solid var(--x);list-style:none}
+.tg__l::before,.tg__l::after{content:"";position:absolute;left:-100vw;right:-100vw;height:1px;background:var(--x);pointer-events:none}
+.tg__l::before{top:0}.tg__l::after{bottom:0}
+.tg__i{position:relative;display:flex;flex-direction:column;box-sizing:border-box;padding:var(--space-8);border-right:1px solid var(--x);border-bottom:1px solid var(--x);transition:background .25s var(--mo-ease)}
+.tg__i::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--main-color);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--mo-ease)}
+.tg__y{font-family:var(--font-accent);font-size:56px;line-height:100%;letter-spacing:-.04em;white-space:nowrap}
+.ab-page .tg__i h3{margin:auto 0 0;padding-top:var(--space-8);font-size:20px;font-weight:400;line-height:var(--line-height-base);text-transform:uppercase}
+.ab-page .tg__i p{margin:var(--space-3) 0 0;font-size:14px;line-height:var(--line-height-long);color:var(--d)}
+.tg__i--xl{grid-column:3 / span 2;grid-row:1 / span 2;background:var(--card-bg-color);color:var(--main-text-color)}
+.tg__i--xl .tg__y{margin-left:-8px;font-size:216px}
+.ab-page .tg__m{margin:auto 0 0;padding:0;list-style:none}
+.tg__m > li{padding:var(--space-4) 0;border-top:1px solid var(--gray-84-border-color);font-family:var(--font-accent);font-size:20px;line-height:var(--line-height-base);text-transform:uppercase}
+.tg__m > li:last-child{padding-bottom:0}
+@media (hover:hover) and (pointer:fine){.tg__i:hover::before{transform:none}.tg__i:not(.tg__i--xl):hover{background:var(--hv)}}
+@media (max-width:1439px){.tg__i--xl .tg__y{font-size:15vw}}
+@media (max-width:1279px){
+  .ab-page .tg__l{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(240px,auto)}
+  .tg__i--xl{grid-column:1 / -1;grid-row:auto;min-height:440px}
+  .tg__i--xl .tg__y{font-size:216px}
+}
+@media (max-width:767px){
+  .ab-page .tg__l{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;margin-top:var(--space-8)}
+  .tg__i{padding:var(--space-6) var(--space-5)}
+  .tg__y{font-size:40px}
+  .ab-page .tg__i h3{padding-top:var(--space-6)}
+  .tg__i--xl{min-height:360px}
+  .tg__i--xl .tg__y{margin-left:-4px;font-size:32vw}
+  .tg__m > li{font-size:16px}
+}

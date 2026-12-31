@@ -1,0 +1,128 @@
+/* Molfar — «сцени»: великі секції з одним прийомом і рухом. Разом із js/scenes.js.
+   .sc-c — «Колонки» (цінності, «Чому Molfar»): активна ширшає й перевертається, як «Моделі співпраці».
+   .sc-t — «Обличчя» (команда): колонки, активна ширшає, як «Моделі співпраці»; решта команди — рухома стрічка. */
+
+/* ---------- Колонки ---------- */
+/* спільна сцена для «Цінностей» і «Чому Molfar», механіка «Моделей співпраці»: активна завжди одна.
+   Світла: активна колонка чорна. Темна (.sc-c--dark): активна біла. */
+.ab-page .page__div > section.sc-c{padding:var(--ab-y) 0;background:var(--bg-color);overflow-x:clip}
+.sc-c{--x:var(--gray-84-border-color);--on-bg:var(--dark-bg-color);--on-fg:var(--inverse-text-color);--on-d:var(--gray-78-text-color)}
+.ab-page .page__div > section.sc-c--dark{background:var(--dark-bg-color);color:var(--inverse-text-color)}
+.sc-c--dark{--x:var(--divider-dark-color);--on-bg:var(--card-bg-color);--on-fg:var(--main-text-color);--on-d:var(--second-text-color)}
+.ab-page .sc-c__l{position:relative;display:flex;height:600px;margin:var(--space-12) 0 0;padding:0;border-left:1px solid var(--x);list-style:none}
+.sc-c__l::before,.sc-c__l::after{content:"";position:absolute;left:-100vw;right:-100vw;height:1px;background:var(--x);pointer-events:none}
+.sc-c__l::before{top:0}.sc-c__l::after{bottom:0}
+.sc-c__i{position:relative;isolation:isolate;flex:1 1 0;min-width:0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding:var(--space-8);border-right:1px solid var(--x);overflow:hidden;cursor:pointer;transition:flex-grow .7s var(--mo-ease),color .45s var(--mo-ease)}
+.sc-c__i::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--on-bg);clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--mo-ease)}
+.sc-c__i::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--main-color);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--mo-ease)}
+.sc-c__i.is-on{flex-grow:2.3;color:var(--on-fg)}
+.sc-c__i.is-on::before{clip-path:inset(0)}
+.sc-c__i.is-on::after{transform:none}
+.sc-c__k{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:var(--space-4);align-items:start;font-family:var(--font-accent);font-size:16px;line-height:24px;text-transform:uppercase}
+.sc-c__k button{position:relative;width:24px;height:24px;margin:0;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.sc-c__k button:focus-visible{outline:2px solid var(--main-color);outline-offset:4px}
+.sc-c__k button::before,.sc-c__k button::after{content:"";position:absolute;left:4px;right:4px;top:11px;height:2px;background:currentColor;transition:transform .45s var(--mo-ease)}
+.sc-c__k button::after{transform:rotate(90deg)}
+.is-on .sc-c__k button::after{transform:none}
+.ab-page .sc-c__i h3{align-self:end;margin:0;font-size:24px;font-weight:400;line-height:100%;letter-spacing:-.02em;text-transform:uppercase;transition:font-size .7s var(--mo-ease)}
+.sc-c__i h3 span{display:block;white-space:nowrap}
+.ab-page .sc-c__i.is-on h3{font-size:56px;letter-spacing:-.04em}
+.sc-c__m{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--mo-ease)}
+.is-on .sc-c__m{grid-template-rows:1fr}
+.sc-c__m > div{min-height:0;overflow:hidden}
+.ab-page .sc-c__m p{width:440px;max-width:100%;margin:var(--space-8) 0 0;padding-top:var(--space-6);border-top:1px solid var(--gray-36-border-color);font-size:16px;line-height:var(--line-height-long);color:var(--on-d);opacity:0}
+.ab-page .is-on .sc-c__m p{opacity:1;transition:opacity .25s .35s}
+
+/* ---------- Обличчя ---------- */
+.ab-page .page__div > section.sc-t{padding:var(--ab-y) 0;background:var(--card-bg-color);overflow-x:clip}
+.ab-page .sc-t__l{display:flex;height:640px;margin:var(--space-12) 0 0;padding:0;list-style:none}
+.sc-t__i{position:relative;isolation:isolate;flex:1 1 0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:var(--bg-color);color:var(--main-text-color);transition:flex-grow .7s var(--mo-ease),color .45s var(--mo-ease)}
+.sc-t__i + .sc-t__i{border-left:1px solid var(--border-color)}
+.sc-t__i.is-on{flex-grow:1.9;color:var(--inverse-text-color)}
+.sc-t__i::after{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:2px;background:var(--main-color);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--mo-ease)}
+.sc-t__i.is-on::after{transform:none}
+.sc-t__ph{position:relative;min-height:0;overflow:hidden;background:var(--second-bg-color)}
+.sc-t__ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1);transition:filter .7s var(--mo-ease),transform .9s var(--mo-ease);transform:scale(1.08)}
+.is-on .sc-t__ph img{filter:none;transform:none}
+.sc-t__ph span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-accent);font-size:128px;line-height:100%;letter-spacing:-.04em;color:var(--gray-78-text-color);transition:color .45s var(--mo-ease)}
+.sc-t__x{position:relative;padding:var(--space-8)}
+.sc-t__x::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--dark-bg-color);clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--mo-ease)}
+.is-on .sc-t__x::before{clip-path:inset(0)}
+.ab-page .sc-t__x h3{margin:0;font-size:20px;font-weight:400;line-height:var(--line-height-base);text-transform:uppercase;transition:font-size .7s var(--mo-ease)}
+.ab-page .is-on .sc-t__x h3{font-size:32px}
+.sc-t__m{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--mo-ease)}
+.is-on .sc-t__m{grid-template-rows:1fr}
+.sc-t__m > div{display:flex;justify-content:space-between;align-items:end;gap:var(--space-5);min-height:0;overflow:hidden}
+.ab-page .sc-t__m p{margin:0;padding-top:var(--space-3);font-size:16px;line-height:var(--line-height-long);color:var(--gray-78-text-color)}
+.sc-t__s{flex:none;display:flex;gap:var(--space-1)}
+.sc-t__s a{display:grid;place-items:center;width:48px;height:48px;background:var(--gray-20-bg-color);color:var(--inverse-text-color);transition:background .25s var(--mo-ease)}
+.sc-t__s a:focus-visible{outline:2px solid var(--main-color);outline-offset:-2px}
+.sc-t__s svg{display:block}
+/* стрічка з іменами */
+.sc-t__q{display:grid;margin-top:var(--space-16);border-top:1px solid var(--border-color)}
+.sc-t__q > div{display:flex;border-bottom:1px solid var(--border-color);overflow-x:auto;scrollbar-width:none;cursor:grab}
+.sc-t__q > div::-webkit-scrollbar{display:none}
+.sc-t__q > div.is-drag{cursor:grabbing;user-select:none}
+.ab-page .sc-t__q ul{flex:none;display:flex;margin:0;padding:0;list-style:none}
+.sc-t__q a{display:flex;align-items:baseline;gap:var(--space-4);padding:var(--space-7) var(--space-8);color:var(--main-text-color);text-decoration:none;white-space:nowrap;transition:background .25s var(--mo-ease),color .25s var(--mo-ease)}
+.sc-t__q b{font-family:var(--font-accent);font-size:40px;font-weight:400;line-height:var(--line-height-base);letter-spacing:-.5px;text-transform:uppercase}
+.sc-t__q span{font-size:14px;line-height:var(--line-height-base);color:var(--second-text-color);transition:color .25s var(--mo-ease)}
+.sc-t__j{display:flex;align-items:center;gap:var(--space-5);margin-top:var(--space-8)}
+.sc-t__j .split{margin-left:auto}
+.sc-t__p{flex:none;display:grid;place-items:center;width:48px;height:48px;margin:0;padding:0;border:0;background:var(--dark-bg-color);color:var(--inverse-text-color);cursor:pointer;transition:background .25s var(--mo-ease)}
+.sc-t__p:focus-visible{outline:2px solid var(--main-color);outline-offset:2px}
+.sc-t__p svg{display:block}
+.sc-t__p .b,.sc-t__p.is-off .a{display:none}
+.sc-t__p.is-off .b{display:block}
+.ab-page .sc-t__j p{margin:0;font-family:var(--font-accent);font-size:20px;line-height:var(--line-height-base);text-transform:uppercase}
+
+@media (hover:hover) and (pointer:fine){
+  .sc-t__s a:hover,.sc-t__p:hover{background:var(--main-color)}
+  .sc-t__q a:hover{background:var(--dark-bg-color);color:var(--inverse-text-color)}
+  .sc-t__q a:hover span{color:var(--gray-78-text-color)}
+}
+@media (max-width:1279px){
+  .ab-page .sc-c__l{height:520px}
+  .ab-page .sc-t__l{height:520px}
+  .sc-t__x{padding:var(--space-6)}
+  .sc-t__ph span{font-size:96px}
+  .ab-page .is-on .sc-t__x h3{font-size:24px}
+}
+@media (max-width:767px){
+  .ab-page .sc-t__l{flex-direction:column;height:auto;margin-top:var(--space-8)}
+  .sc-t__i,.sc-t__i.is-on{flex:none;grid-template-rows:auto auto}
+  .sc-t__i + .sc-t__i{border-left:0;border-top:1px solid var(--border-color)}
+  .sc-t__ph{height:120px;transition:height .7s var(--mo-ease)}
+  .is-on .sc-t__ph{height:340px}
+  .sc-t__ph span{font-size:80px}
+  .sc-t__x{padding:var(--space-5)}
+  .sc-t__q{margin-top:var(--space-12)}
+  .sc-t__q a{gap:var(--space-3);padding:var(--space-5)}
+  .sc-t__q b{font-size:24px}
+  .sc-t__j{flex-wrap:wrap}
+  .sc-t__j p{flex:1}
+  .sc-t__j .split{flex:1 0 100%;margin-left:0}
+}
+/* колонки: розміри підібрано під найдовше слово, «Партнерство»; ≤1023 — акордеон */
+@media (max-width:1439px){
+  .sc-c__i{padding:var(--space-6)}
+  .ab-page .sc-c__i h3{font-size:20px}
+  .ab-page .sc-c__i.is-on h3{font-size:48px}
+}
+@media (max-width:1279px){.sc-c__i{padding:var(--space-6) var(--space-5)}.ab-page .sc-c__i.is-on h3{font-size:40px}}
+@media (max-width:1023px){
+  .ab-page .sc-c__l{flex-direction:column;height:auto;border-right:1px solid var(--x)}
+  .sc-c__i,.sc-c__i.is-on{flex:none;grid-template-rows:auto auto auto;border-right:0}
+  .sc-c__i + .sc-c__i{border-top:1px solid var(--x)}
+  .ab-page .sc-c__i h3{margin-top:var(--space-6);font-size:24px;transition:font-size .7s var(--mo-ease),margin .7s var(--mo-ease)}
+  .ab-page .sc-c__i.is-on h3{margin-top:var(--space-16);font-size:56px}
+  .sc-c__i h3 span{display:inline}
+}
+@media (max-width:767px){
+  .ab-page .sc-c__l{margin-top:var(--space-8)}
+  .sc-c__i,.sc-c__i.is-on{padding:var(--space-6) var(--space-5)}
+  .ab-page .sc-c__i.is-on h3{font-size:min(44px,10vw)}
+}
+@media (prefers-reduced-motion:reduce){
+  .sc-c *,.sc-t *,.sc-c *::before,.sc-c *::after,.sc-t *::before,.sc-t *::after{transition:none!important}
+}
