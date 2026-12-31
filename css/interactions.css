@@ -119,9 +119,7 @@ details.fq .fq-n{transition:background .25s var(--mo-ease),color .25s var(--mo-e
 @media (hover:hover) and (pointer:fine){
 details.fq:not([open]):hover .fq-n{background:var(--gray-84-bg-color);color:var(--dark-text-color)}
 }
-details.fq > summary svg{transition:color .25s var(--mo-ease)}
 @media (hover:hover) and (pointer:fine){
-details.fq > summary:hover svg{color:var(--accent-text-color)}
 }
 
 /* ---------- SEO «Читати більше» ---------- */

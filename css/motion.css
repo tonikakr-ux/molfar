@@ -64,14 +64,18 @@
 
 /* ---- дужки з плюсом: фокус ---- */
 /* наведення: чотири кути сходяться на 4px до плюса, як фокус видошукача; відкрито — лишаються зведеними й червоними */
-svg.c path{transform:none;transition:transform var(--mo-el) var(--mo-ease),stroke var(--mo-micro) var(--mo-ease)}
-details[open] > summary svg.c path{stroke:var(--accent-text-color);transform:translate(var(--fx),var(--fy))}
+svg.c path{transform:none;transition:transform var(--mo-el) var(--mo-ease)}
+/* колір один на дужки й знак: задається на .brk, обидва SVG беруть currentColor */
+.brk{color:var(--main-text-color);transition:color var(--mo-micro) var(--mo-ease)}
+details[open] > summary .brk{color:var(--accent-text-color)}
+details[open] > summary svg.c path{transform:translate(var(--fx),var(--fy))}
 svg.c path{--fx:4px;--fy:4px}
 svg.c path:nth-child(2){--fx:-4px}
 svg.c path:nth-child(3){--fx:-4px;--fy:-4px}
 svg.c path:nth-child(4){--fy:-4px}
 @media (hover:hover) and (pointer:fine){
-summary:hover svg.c path{stroke:var(--accent-text-color);transform:translate(var(--fx),var(--fy))}
+summary:hover .brk{color:var(--accent-text-color)}
+summary:hover svg.c path{transform:translate(var(--fx),var(--fy))}
 summary:active svg.c path{transform:translate(calc(var(--fx) * 1.5),calc(var(--fy) * 1.5))}
 }
 .brk-s{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center;color:var(--main-text-color)}
@@ -90,7 +94,7 @@ summary:active svg.c path{transform:translate(calc(var(--fx) * 1.5),calc(var(--f
 
 /* ---- менше руху ---- */
 @media (prefers-reduced-motion:reduce){
-  svg.c path,.mo-plus,.fl input,.fl textarea,.qf input,.dd-btn{transition:none!important}
+  svg.c path,.brk,.mo-plus,.fl input,.fl textarea,.qf input,.dd-btn{transition:none!important}
   .tk-grid.mo-swap .tl-tile{animation:none}
 }
 

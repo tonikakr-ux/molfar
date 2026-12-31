@@ -219,7 +219,7 @@ def foot(up, scripts=""):
 </div>
 
 <script src="{up}js/main.js?v={MAIN}"></script>
-<script src="{up}js/motion.js?v=20261231b"></script>
+<script src="{up}js/motion.js?v=20261231c"></script>
 <script src="{up}js/menu.js?v=20261228m"></script>
 <script src="{up}js/ai.js?v=20261228a"></script>
 <script src="{up}js/blog.js?v={VER}"></script>
