@@ -56,6 +56,16 @@
 .cg--time .cg__c.is-on .cg__n{color:var(--inverse-text-color)}
 .cg--time .cg__d{color:var(--gray-78-text-color)}
 
+/* на темній секції активна комірка біла */
+.cg--dark{--x:var(--divider-dark-color)}
+.cg--dark .cg__c{color:var(--inverse-text-color)}
+.cg--dark .cg__c::before{background:var(--card-bg-color)}
+.cg--dark .cg__n{color:var(--gray-63-text-color)}
+.cg--dark.cg--time > li::before{background:var(--inverse-text-color)}
+.cg--dark.cg--time > li:has(.is-on)::before{background:var(--main-color)}
+.cg--dark .cg__c.is-on,.cg--dark.cg--time .cg__c.is-on .cg__n{color:var(--main-text-color)}
+.cg--dark .cg__m .cg__d{border-color:var(--gray-84-border-color);color:var(--second-text-color)}
+
 @media (max-width:1279px){.cg--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1023px){
   .cg{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -66,6 +76,7 @@
   .cg__c:not(.is-on) .cg__d{color:var(--muted-text-color)}
   .cg__c:not(.is-on) .cg__tg li{background:var(--tile);color:var(--main-text-color)}
 }
+@media (max-width:1023px){.cg--dark .cg__c:not(.is-on) .cg__m .cg__d{border-color:var(--x);color:var(--gray-63-text-color)}}
 @media (max-width:767px){
   .cg{grid-template-columns:minmax(0,1fr)}
   .cg__c:not(.cg__c--all){padding:var(--space-6) var(--space-5)}
