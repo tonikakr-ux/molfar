@@ -83,8 +83,7 @@
 /* 5. Кейси: секція головної на темному, без перемикання теми */
 .in-page .cases__pf{padding:var(--sv-y) 0;background:var(--dark-bg-color);color:var(--inverse-text-color)}
 
-/* 6. Специфіка: шість плиток */
-.in-spec .sv-scope__top{margin-bottom:var(--space-4)}
+/* 6. Специфіка: шість комірок, css/cells.css */
 
 /* 12. Інші галузі: секція «Галузі» з головної (.ind-track), нових стилів немає */
 
