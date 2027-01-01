@@ -58,19 +58,8 @@
 @media (min-width:1024px){.ab-tc{margin:0;padding:0}}
 
 /* ---------- 5. Експертиза ---------- */
-/* сірий фон сторінки, плитки білі (28.12.2026) */
-.ab-exp__i{background:var(--card-bg-color)}
-.ab-exp__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--border-color);border-left:1px solid var(--border-color)}
-.ab-exp__g > li{display:grid;border-right:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
-.ab-exp__i{position:relative;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-6);color:var(--main-text-color);text-decoration:none;transition:background .25s}
-.ab-exp__i::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--main-color);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--mo-ease)}
-.ab-exp__t{font-size:20px;font-weight:400;line-height:var(--line-height-base);text-transform:uppercase}
-.ab-exp__d{font-size:14px;line-height:var(--line-height-long);color:var(--second-text-color)}
-.ab-exp__go{display:grid;margin-top:auto;padding-top:var(--space-6);justify-content:end;color:var(--main-text-color);transition:color .25s}
-.ab-exp__go svg{display:block}
-.ab-exp__i--all{background:var(--dark-bg-color);color:var(--inverse-text-color)}
-.ab-exp__i--all .ab-exp__d{color:var(--gray-63-text-color)}
-.ab-exp__i--all .ab-exp__go{color:var(--accent-text-color)}
+/* комірки — css/cells.css */
+.ab-exp{overflow-x:clip}
 
 /* ---------- 6. Географія: карта з квадратів ---------- */
 .ab-geo{background:var(--dark-bg-color);color:var(--inverse-text-color)}
@@ -98,15 +87,10 @@
 .ab-aw__t{font-size:16px;font-weight:500;line-height:var(--line-height-base)}
 
 /* ---------- Ховери (лише миша) і фокус ---------- */
-@media (hover:hover) and (pointer:fine){
-  .ab-exp__i:not(.ab-exp__i--all):hover{background:var(--card-hover-bg-color)}
-  .ab-exp__i:hover .ab-exp__go{color:var(--accent-text-color)}
-}
 .ab-page .ab-sec :is(a,button):focus-visible{outline:2px solid var(--main-color);outline-offset:2px}
 
 /* ---------- Адаптив ---------- */
 @media (max-width:1279px){
-  .ab-exp__g{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ab-aw{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ab-aw__i:nth-child(3){border-left:0}
   .ab-aw__i:nth-child(n+3){border-top:1px solid var(--border-color)}
@@ -119,8 +103,6 @@
 }
 @media (max-width:767px){
   .ab-sec > .wrap{gap:var(--space-8)}
-  .ab-exp__i{padding:var(--space-5) var(--space-4)}
-  .ab-exp__t{font-size:16px;overflow-wrap:anywhere}
   .ab-geo__b{font-size:16px;padding:var(--space-4) 0}
   .ab-geo__b2{gap:var(--space-8)}
   .ab-map{width:calc(100% + 2 * var(--pad-x));margin-inline:calc(-1 * var(--pad-x))}
@@ -132,10 +114,6 @@
   .ab-rate .testimonials__l{width:auto}
 }
 @media (max-width:479px){
-  .ab-exp__g{grid-template-columns:minmax(0,1fr)}
-  .ab-exp__i{display:grid;grid-template-columns:minmax(0,1fr) 24px;column-gap:var(--space-4);row-gap:var(--space-2)}
-  .ab-exp__d{grid-column:1}
-  .ab-exp__go{grid-column:2;grid-row:1 / span 2;padding:0;margin:0;align-content:center}
   .ab-aw{grid-template-columns:minmax(0,1fr)}
   .ab-aw__i{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:var(--space-4)}
   .ab-aw__i + .ab-aw__i{border-left:0;border-top:1px solid var(--border-color)}

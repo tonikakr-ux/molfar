@@ -27,28 +27,11 @@
 
 
 /* =====================================================================
-   2. ЩО ВХОДИТЬ У ПОСЛУГУ: сітка-креслення. Лінії сітки виходять до країв екрана, на ховер згори креслиться червона лінія.
-   data-kind на секції: areas (аудити) / components (дизайн, розробка) — лише підпис плиток, розмітка та сама.
+   2. ЩО ВХОДИТЬ У ПОСЛУГУ: плоска сітка .cg (css/cells.css); тут лише відступи секції.
    ===================================================================== */
 .sv-scope{padding:var(--sv-y) 0;overflow-x:clip}
 .sv-scope .au-head > h2 > span{display:block}
 .sv-scope .wrap{display:flex;flex-direction:column;gap:var(--space-12)}
-.sv-scope__grid{--x:var(--gray-84-border-color);position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none;border-left:1px solid var(--x)}
-.sv-scope__grid::after{content:"";position:absolute;left:-100vw;right:-100vw;bottom:0;height:1px;background:var(--x);pointer-events:none}
-.sv-scope__i{position:relative;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-8) var(--space-8) var(--space-10);border-right:1px solid var(--x);transition:background .25s var(--mo-ease)}
-/* лінії сітки виходять до країв екрана; на ховер згори креслиться червона лінія (правка 21.12.2026) */
-.sv-scope__i::before{content:"";position:absolute;left:-100vw;right:-100vw;top:0;height:1px;background:var(--x);pointer-events:none}
-.sv-scope__i::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--main-color);z-index:1;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--mo-ease)}
-.sv-scope__top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);margin-bottom:var(--space-8)}
-.sv-scope__n{font-size:12px;font-weight:500;line-height:var(--line-height-base);letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--main-text-color)}
-.sv-scope__k{display:inline-flex;align-items:center;gap:var(--space-2);font-size:12px;font-weight:500;line-height:var(--line-height-base);letter-spacing:.04em;text-transform:uppercase;color:var(--muted-text-color)}
-.sv-scope__k::before{content:"";width:6px;aspect-ratio:1 / 1;background:var(--main-color)}
-.sv-scope__t{margin:0;font-family:var(--font-accent);font-weight:400;font-size:24px;line-height:var(--line-height-base);text-transform:uppercase;color:var(--main-text-color)}
-.sv-scope__d{margin:0;max-width:360px;font-size:14px;line-height:var(--line-height-long);color:var(--second-text-color)}
-@media (hover:hover) and (pointer:fine){
-  .sv-scope__i:hover{background:var(--card-bg-color)}
-  .sv-scope__i:hover::after{transform:none}
-}
 
 /* =====================================================================
    3. ЩО ВИ ОТРИМАЄТЕ: результати як аркуші з загнутим кутом на темному тлі + смуга «вартість / термін / кнопка»
@@ -151,17 +134,12 @@
 
 /* ---------- Адаптив (брейкпоінти головної: 1279 / 1023 / 767) ---------- */
 @media (max-width:1279px){
-  .sv-scope__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sv-get__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sv-buy{grid-template-columns:max-content minmax(0,1fr)}
   .sv-buy__cta{grid-column:1 / -1;justify-self:start}
 }
 @media (max-width:767px){
   .sv-scope .wrap,.sv-get .wrap,.sv-why .wrap{gap:var(--space-8)}
-  .sv-scope__grid{grid-template-columns:minmax(0,1fr)}
-  .sv-scope__i{padding:var(--space-6) var(--space-5) var(--space-8)}
-  .sv-scope__top{margin-bottom:var(--space-5)}
-  .sv-scope__t{font-size:20px}
   .sv-get__grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(300px,85%);gap:var(--space-4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--pad-x));padding:var(--space-2) var(--pad-x) 0;scroll-padding-inline:var(--pad-x)}
   .sv-get__grid::-webkit-scrollbar{display:none}
   .sv-doc{scroll-snap-align:start}
@@ -198,10 +176,4 @@
 .sv-get .sv-doc__o b { color: var(--muted-text-color); }
 @media (hover: hover) and (pointer: fine) {
 .sv-get .sv-doc:hover .sv-doc__k { background: var(--main-color); }
-}
-/* Номер плитки «Що входить у послугу» — тег із кутовими рамками, як .pf-open: без власної появи; на ховер кути сходяться до номера */
-.sv-scope__n { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 32px; height: 32px; padding: 0 var(--space-3);  }
-.sv-scope__n::before { content: ""; position: absolute; inset: 0; box-sizing: border-box; border: 1.3px solid var(--main-text-color); pointer-events: none; mask: linear-gradient(#000000 0 0) left top / 6px 6px no-repeat, linear-gradient(#000000 0 0) right top / 6px 6px no-repeat, linear-gradient(#000000 0 0) left bottom / 6px 6px no-repeat, linear-gradient(#000000 0 0) right bottom / 6px 6px no-repeat; transition: inset .45s var(--mo-ease), border-color .25s var(--mo-ease); }
-@media (hover: hover) and (pointer: fine) {
-.sv-scope__i:hover .sv-scope__n::before { inset: 4px; border-color: var(--main-color); }
 }

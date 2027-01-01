@@ -72,7 +72,7 @@ def page(k):
     H=re.sub(r'<meta name="description" content="[^"]*">',lambda m:f'<meta name="description" content="{html.escape(d["lead"])}">',H)
     H=re.sub(r'<link rel="canonical"[^>]*>',f'<link rel="canonical" href="{url}">',H)
     H=re.sub(r'(<script type="application/ld\+json">.*?</script>\n?)+',lambda m:''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>\n' for x in ld),H,count=1,flags=re.S)
-    H=H.replace('</head>','<link rel="stylesheet" href="css/industry.css?v=20261231h">\n</head>')
+    H=H.replace('</head>','<link rel="stylesheet" href="css/industry.css?v=20270101a">\n</head>')
     H=re.sub(r'<!-- Сторінка підпослуги.*?-->','<!-- Сторінка галузі, згенерована за шаблоном (claude/INDUSTRY_PAGE.md). -->',H)
     H=re.sub(r'<body[^>]*>',f'<body class="au-page sv-page in-page" data-industry="{n}">',H)
     H=H.replace('<li><a href="development.html" aria-current="page">','<li><a href="development.html">')
@@ -125,7 +125,7 @@ def page(k):
     b.append(f'''<!-- 6. СПЕЦИФІКА ГАЛУЗІ -->
 <section class="sv-scope in-spec" id="in-spec" aria-labelledby="in-spec-title"><div class="wrap">
 {head("Специфіка","Що враховуємо","ще до першого макета.","in-spec-title")}
-<ol class="sv-scope__grid">'''+''.join(f'<li class="sv-scope__i" data-mo="rise"><div class="sv-scope__top"><span class="sv-scope__n">0{i}</span></div><h3 class="sv-scope__t">{t}</h3><p class="sv-scope__d">{x}</p></li>' for i,(t,x) in enumerate(d['spec'],1))+'</ol></div></section>\n')
+<ol class="cg">'''+''.join(f'<li><div class="cg__c{" is-on" if i==1 else ""}"><h3 class="cg__t">{t}</h3><span class="cg__n" aria-hidden="true">{i}</span><div class="cg__m"><div><p class="cg__d">{x}</p></div></div></div></li>' for i,(t,x) in enumerate(d['spec'],1))+'</ol></div></section>\n')
     b.append(re.sub(r'<h2 class="up sa-h2">.*?</h2>','<h2 class="up sa-h2">Чотири кроки. <span class="process-compact__span">Без сюрпризів.</span></h2>',PROC,flags=re.S).replace('<!-- 5.','<!-- 7.'))
     b.append(f'''<!-- 8. ПОСЛУГИ ДЛЯ ГАЛУЗІ -->
 <section class="au-audits in-svc" id="in-svc" aria-labelledby="in-svc-title"><div class="wrap">
