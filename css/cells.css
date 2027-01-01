@@ -1,5 +1,5 @@
 /* Molfar — плоска сітка комірок (.cg), 01.01.2027. Макет — Н20 на полотні «Було → стало».
-   Де стоїть: «Склад послуги» (підпослуги), «Специфіка» (галузі), «Кому підходить» (partners), «Експертиза» (about).
+   Де стоїть: «Склад послуги» (підпослуги), «Специфіка» (галузі), «Кому підходить» (partners), «Експертиза» й «Історія» (about).
    Комірка: назва, номер унизу, опис або теги. Від 1024px опис відкрито лише в активної (.is-on), вона чорна;
    перемикає js/cells.js. Вужче — усе видно одразу. Остання .cg__c--all — запрошення з кнопкою.
    Колонки: 3, або 4 з .cg--4. Секція навколо — з overflow-x:clip (лінії йдуть до країв екрана). */
@@ -19,7 +19,7 @@
 .cg__n{margin-top:auto;padding-top:var(--space-6);font-family:var(--font-accent);font-size:48px;line-height:100%;letter-spacing:-.04em;color:var(--muted-text-color);transition:color .25s var(--mo-ease)}
 .cg__m{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--mo-ease)}
 .cg__m > div{min-height:0;overflow:hidden}
-.cg .cg__d,.cg .cg__m .cg__tg{margin:var(--space-4) 0 0;padding:var(--space-4) 0 0;border-top:1px solid var(--divider-dark-color)}
+.cg .cg__m .cg__d,.cg .cg__m .cg__tg{margin:var(--space-4) 0 0;padding:var(--space-4) 0 0;border-top:1px solid var(--divider-dark-color)}
 .cg__d{font-size:16px;line-height:var(--line-height-long);color:var(--gray-63-text-color)}
 .cg__tg{display:flex;flex-wrap:wrap;gap:var(--space-1);list-style:none}
 .cg__tg li{padding:var(--space-2) var(--space-3);background:var(--divider-dark-color);color:var(--inverse-text-color);font-size:12px;line-height:var(--line-height-base)}
@@ -44,9 +44,22 @@
 .cg__c--all:focus-visible .cg__b{background-size:100% 100%;color:var(--inverse-text-color)}
 @media (hover:hover) and (pointer:fine){.cg__c--all:hover .cg__b{background-size:100% 100%;color:var(--inverse-text-color)}}
 
+/* таймлайн: п'ять комірок на осі, замість номера рік, на осі позначки */
+.cg--time{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cg--time::before{background:var(--muted-text-color)}
+.cg--time > li{position:relative}
+.cg--time > li::before{content:"";position:absolute;z-index:1;left:-2px;top:-12px;width:3px;height:24px;background:var(--main-text-color);transition:background .25s var(--mo-ease)}
+.cg--time > li:has(.is-on)::before{background:var(--main-color)}
+.cg--time .cg__c{padding:var(--space-8) var(--space-6)}
+.cg--time .cg__c::after{display:none}
+.cg--time .cg__n{font-size:56px;white-space:nowrap}
+.cg--time .cg__c.is-on .cg__n{color:var(--inverse-text-color)}
+.cg--time .cg__d{color:var(--gray-78-text-color)}
+
 @media (max-width:1279px){.cg--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1023px){
   .cg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cg--time{grid-template-columns:minmax(0,1fr)}
   .cg__c{height:auto}
   .cg__m{grid-template-rows:1fr}
   .cg__c:not(.is-on) :is(.cg__d,.cg__tg){border-color:var(--x)}

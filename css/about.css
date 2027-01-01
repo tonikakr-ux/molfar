@@ -59,7 +59,7 @@
 
 /* ---------- 5. Експертиза ---------- */
 /* комірки — css/cells.css */
-.ab-exp{overflow-x:clip}
+.ab-exp,.ab-hist{overflow-x:clip}
 
 /* ---------- 6. Географія: карта з квадратів ---------- */
 .ab-geo{background:var(--dark-bg-color);color:var(--inverse-text-color)}
